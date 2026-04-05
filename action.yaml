@@ -1,5 +1,8 @@
-action: done
-gpus: 0
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
 test: false
-milestone: method_runs
-notes: "CPU-only AWM: rockylinux:9 base + pip installs via setup.sh. Positive: Qwen2.5-1.5B vs Instruct. Negative: Qwen vs TinyLlama/Llama3.2."
+milestone: none
+notes: ""
