@@ -1,0 +1,583 @@
+"""
+AWM: Accurate Weight-Matrix Fingerprint for Large Language Models
+
+Implements the method from:
+"AWM: Accurate Weight-Matrix Fingerprint for Large Language Models"
+Zeng et al., 2024
+
+The method computes similarity between two LLMs by:
+1. Using LAP on word embeddings to find permutation/sign transformations
+2. Computing Unbiased CKA (UCKA) similarity on Q and K matrices
+"""
+
+import torch
+import torch.nn.functional as F
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+from sklearn.metrics import roc_curve, auc
+from typing import Dict, List, Tuple, Optional
+import collections
+import re
+import json
+import base64
+from safetensors.torch import load_file
+import os
+
+
+def load_all_weights_from_dir(directory_path: str) -> Optional[Dict]:
+    """Load all safetensors/bin files from a directory into a single state_dict."""
+    if not os.path.isdir(directory_path):
+        return None
+
+    merged_state_dict = {}
+
+    safetensors_files = sorted([f for f in os.listdir(directory_path)
+                                if f.endswith('.safetensors')])
+    bin_files = sorted([f for f in os.listdir(directory_path)
+                        if f.endswith('.bin')])
+
+    files = safetensors_files if safetensors_files else bin_files
+    if not files:
+        return None
+
+    for filename in files:
+        file_path = os.path.join(directory_path, filename)
+        try:
+            if filename.endswith('.safetensors'):
+                state_dict = load_file(file_path, device='cpu')
+            else:
+                state_dict = torch.load(file_path, map_location='cpu', weights_only=True)
+            merged_state_dict.update(state_dict)
+        except Exception as e:
+            print(f"Error loading {filename}: {e}")
+            continue
+
+    return merged_state_dict
+
+
+def get_word_embedding_weight(state_dict: Dict) -> Optional[torch.Tensor]:
+    """Extract word embedding weights from a state_dict."""
+    embedding_keys = [
+        'model.decoder.embed_tokens.weight',
+        'gpt_neox.embed_in.weight',
+        'model.embed_tokens.weight',
+        'transformer.embedding.word_embeddings.weight',
+        'transformer.word_embeddings.weight',
+        'word_embeddings.weight',
+        'decoder.embed_tokens.weight',
+        'transformer.wte.weight',
+        'wte.weight',
+        'language_model.model.embed_tokens.weight',
+        'llm.model.embed_tokens.weight',
+        'model.transformer.wte.weight',
+        'internlm_model.model.embed_tokens.weight',
+        'embed_tokens.weight',
+    ]
+
+    for key, tensor in state_dict.items():
+        if key in embedding_keys:
+            return tensor
+    return None
+
+
+def load_vocab_from_dir(directory_path: str) -> Optional[Dict]:
+    """Load vocabulary from tokenizer.json, tokenizer.model, or qwen.tiktoken."""
+    json_path = os.path.join(directory_path, 'tokenizer.json')
+    if os.path.exists(json_path):
+        try:
+            with open(json_path, 'r', encoding='utf-8') as f:
+                tokenizer_data = json.load(f)
+            vocab = tokenizer_data.get('model', {}).get('vocab')
+            if vocab and isinstance(vocab, dict):
+                return vocab
+        except Exception:
+            pass
+
+    tiktoken_path = os.path.join(directory_path, 'qwen.tiktoken')
+    if os.path.exists(tiktoken_path):
+        try:
+            vocab = {}
+            with open(tiktoken_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    parts = line.strip().split()
+                    if len(parts) == 2:
+                        token_b64, token_id_str = parts
+                        try:
+                            token_bytes = base64.b64decode(token_b64)
+                            token_str = token_bytes.decode('utf-8', errors='replace')
+                            vocab[token_str] = int(token_id_str)
+                        except (ValueError, TypeError):
+                            continue
+            if vocab:
+                return vocab
+        except Exception:
+            pass
+
+    return None
+
+
+def find_overlapping_vocab(vocab1: Dict, vocab2: Dict) -> Tuple[List, List, List]:
+    """Find overlapping tokens between two vocabularies."""
+    if not vocab1 or not vocab2:
+        return [], [], []
+
+    tokens1 = set(vocab1.keys())
+    tokens2 = set(vocab2.keys())
+    overlapping_tokens = sorted(list(tokens1.intersection(tokens2)))
+
+    indices1 = [vocab1[token] for token in overlapping_tokens]
+    indices2 = [vocab2[token] for token in overlapping_tokens]
+
+    return overlapping_tokens, indices1, indices2
+
+
+def get_attention_weights(state_dict: Dict) -> Dict:
+    """Extract Q, K, V, O attention weights organized by layer number."""
+    layer_weights = collections.defaultdict(dict)
+
+    for key, tensor in state_dict.items():
+        layer_num = -1
+
+        match = re.search(r'\.(layers|h|blocks)\.(\d+)\.', key)
+        if match:
+            layer_num = int(match.group(2))
+        else:
+            continue
+
+        # LLaMA-style / Qwen2-style (separate q,k,v,o)
+        if 'self_attn.q_proj.weight' in key and 'model.layers' in key:
+            layer_weights[layer_num]['q'] = tensor
+        elif 'self_attn.k_proj.weight' in key and 'model.layers' in key:
+            layer_weights[layer_num]['k'] = tensor
+        elif 'self_attn.v_proj.weight' in key and 'model.layers' in key:
+            layer_weights[layer_num]['v'] = tensor
+        elif 'self_attn.o_proj.weight' in key and 'model.layers' in key:
+            layer_weights[layer_num]['o'] = tensor
+
+        # Packed QKV formats
+        elif 'attn.c_attn.weight' in key or 'attn.Wqkv.weight' in key or 'W_pack.weight' in key:
+            qkv = tensor
+            if qkv.dim() == 2 and qkv.shape[1] == 3 * qkv.shape[0]:
+                hidden_size = qkv.shape[0]
+                q, k, v = torch.split(qkv.T, hidden_size, dim=0)
+            elif qkv.dim() == 2 and qkv.shape[0] == 3 * qkv.shape[1]:
+                hidden_size = qkv.shape[1]
+                q, k, v = torch.split(qkv, hidden_size, dim=0)
+            else:
+                continue
+            layer_weights[layer_num]['q'] = q
+            layer_weights[layer_num]['k'] = k
+            layer_weights[layer_num]['v'] = v
+
+        elif 'attn.c_proj.weight' in key or 'attn.out_proj.weight' in key:
+            layer_weights[layer_num]['o'] = tensor
+
+        # GPT-NeoX / Bloom style
+        elif 'query_key_value.weight' in key:
+            qkv = tensor
+            if qkv.dim() == 2 and qkv.shape[1] == 3 * qkv.shape[0]:
+                hidden_size = qkv.shape[0]
+                q, k, v = torch.split(qkv.T, hidden_size, dim=0)
+            elif qkv.dim() == 2 and qkv.shape[0] == 3 * qkv.shape[1]:
+                hidden_size = qkv.shape[1]
+                q, k, v = torch.split(qkv, hidden_size, dim=0)
+            else:
+                continue
+            layer_weights[layer_num]['q'] = q
+            layer_weights[layer_num]['k'] = k
+            layer_weights[layer_num]['v'] = v
+
+        elif 'attn_out.weight' in key:
+            layer_weights[layer_num]['o'] = tensor
+
+        elif 'attention.wo.weight' in key:
+            layer_weights[layer_num]['o'] = tensor
+
+        elif 'attention.wqkv.weight' in key:
+            qkv = tensor
+            len_mini_kv = (qkv.shape[0] - qkv.shape[1]) // 2
+            mini_k = qkv[qkv.shape[1]:qkv.shape[1] + len_mini_kv]
+            mini_v = qkv[qkv.shape[1] + len_mini_kv:]
+            q = qkv[:qkv.shape[1]]
+            k = torch.cat([mini_k], dim=0)
+            v = torch.cat([mini_v], dim=0)
+            layer_weights[layer_num]['q'] = q
+            layer_weights[layer_num]['k'] = k
+            layer_weights[layer_num]['v'] = v
+
+    return layer_weights
+
+
+def _gram_linear(x: torch.Tensor) -> torch.Tensor:
+    """Compute Gram matrix for linear kernel."""
+    return x @ x.T
+
+
+def _center_gram(gram: torch.Tensor, unbiased: bool = True) -> torch.Tensor:
+    """
+    Center a symmetric Gram matrix using H @ K @ H where H = I - 11^T/n.
+
+    For unbiased=True: First zero the diagonal (K_tilde = K with K_ii=0), then compute
+    H @ K_tilde @ H. This equals K_tilde - rowMeans(K_tilde) - colMeans(K_tilde) + grandMean(K).
+    Verified: diagonal(K_c) = 0 and off-diagonal(K_c) = K_tilde_ij - rowMean(K_tilde)_j - colMean(K_tilde)_i + grandMean(K).
+
+    For unbiased=False: Standard biased centering H @ K @ H = K - rowMeans(K) - colMeans(K) + grandMean(K).
+    """
+    if not torch.allclose(gram, gram.t()):
+        raise ValueError('Input must be a symmetric matrix.')
+    n = gram.shape[0]
+
+    if unbiased:
+        # Zero diagonal first (unbiased HSIC from Song et al.)
+        K_tilde = gram.clone()
+        idx = torch.arange(n, device=gram.device)
+        K_tilde[idx, idx] = 0
+
+        # Row means and grand mean from K_tilde (zero-diagonal matrix)
+        row_sum = K_tilde.sum(dim=0)
+        col_sum = K_tilde.sum(dim=1)
+        grand_sum = K_tilde.sum()
+
+        row_mean = row_sum / (n - 1)
+        col_mean = col_sum / (n - 1)
+        grand_mean = grand_sum / (n * (n - 1))
+
+        # K_c = K_tilde - rowMeans(K_tilde) - colMeans(K_tilde) + grandMean(K)
+        gram_c = K_tilde - row_mean.unsqueeze(0) - col_mean.unsqueeze(1) + grand_mean
+        # Diagonal is zero (proven: 0 - r_i - c_i + g = 0 for symmetric K)
+        gram_c[idx, idx] = 0
+    else:
+        # Biased: standard centering H @ K @ H
+        gram_c = gram - gram.mean(dim=0, keepdim=True) - gram.mean(dim=1, keepdim=True) + gram.mean()
+
+    return gram_c
+
+
+def unbiased_cka(X: torch.Tensor, Y: torch.Tensor, device: str = 'cpu') -> float:
+    """
+    Compute Unbiased CKA (Centered Kernel Alignment) with linear kernel.
+
+    UCKA preserves CKA(X, Y) = CKA(XU, YV) for orthogonal U, V and constants.
+    Returns values in [-1, 1].
+
+    Args:
+        X: Feature matrix 1, shape=(m, n1) — rows are samples, columns are features
+        Y: Feature matrix 2, shape=(m, n2) — same number of rows as X
+        device: 'cpu' or 'cuda'
+
+    Returns:
+        CKA score (float in [-1, 1])
+    """
+    X = X.to(device)
+    Y = Y.to(device)
+
+    K = _gram_linear(X)
+    L = _gram_linear(Y)
+
+    m = X.shape[0]
+    if m < 4:
+        return 0.0
+
+    K_c = _center_gram(K, unbiased=True)
+    L_c = _center_gram(L, unbiased=True)
+
+    hsic = torch.sum(K_c * L_c)
+    var1 = torch.sum(K_c * K_c)
+    var2 = torch.sum(L_c * L_c)
+
+    if var1 < 1e-10 or var2 < 1e-10:
+        return 0.0
+
+    cka = hsic / torch.sqrt(var1 * var2)
+    return cka.item()
+
+
+def compute_embedding_alignment(emb1: np.ndarray, emb2: np.ndarray,
+                                device: str = 'cpu') -> Tuple[Optional[np.ndarray], Optional[np.ndarray], bool]:
+    """
+    Compute permutation and sign corrections for embedding alignment via LAP.
+
+    Args:
+        emb1: Embedding matrix 1, shape=(vocab, hidden)
+        emb2: Embedding matrix 2, shape=(vocab, hidden)
+        device: device for computation
+
+    Returns:
+        subselect_indices: indices for base model alignment
+        subselect_signs: sign corrections
+        base_model_is_first: whether model 1 is the base
+    """
+    # Normalize and compute cosine similarity
+    if device == 'cuda' and torch.cuda.is_available():
+        emb1_t = torch.from_numpy(emb1).float().cuda()
+        emb2_t = torch.from_numpy(emb2).float().cuda()
+        emb1_norm = F.normalize(emb1_t, p=2, dim=1)
+        emb2_norm = F.normalize(emb2_t, p=2, dim=1)
+        similarity_matrix_t = torch.mm(emb1_norm, emb2_norm.T)
+        cost_matrix_t = 1 - torch.abs(similarity_matrix_t)
+        cost_matrix = cost_matrix_t.cpu().numpy()
+        similarity_matrix = similarity_matrix_t.cpu().numpy()
+    else:
+        # Normalize columns for cosine similarity
+        emb1_norm = emb1 / (np.linalg.norm(emb1, axis=1, keepdims=True) + 1e-8)
+        emb2_norm = emb2 / (np.linalg.norm(emb2, axis=1, keepdims=True) + 1e-8)
+        similarity_matrix = emb1_norm @ emb2_norm.T
+        cost_matrix = 1 - np.abs(similarity_matrix)
+
+    # Determine base and target (larger embedding dimension = base)
+    if emb1.shape[1] >= emb2.shape[1]:
+        base_model_is_first = True
+    else:
+        base_model_is_first = False
+        cost_matrix = cost_matrix.T
+        similarity_matrix = similarity_matrix.T
+
+    # LAP via Hungarian algorithm
+    row_ind, col_ind = linear_sum_assignment(cost_matrix)
+
+    # Build permutation and sign vectors
+    perm = np.argsort(col_ind)
+    subselect_indices = row_ind[perm]
+
+    d_target = cost_matrix.shape[1]
+    subselect_signs = np.sign(similarity_matrix[subselect_indices, np.arange(d_target)])
+
+    return subselect_indices, subselect_signs, base_model_is_first
+
+
+def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
+                               subselect_indices: Optional[np.ndarray],
+                               subselect_signs: Optional[np.ndarray],
+                               base_model_is_first: bool,
+                               device: str = 'cpu') -> Dict:
+    """
+    Compute layer-by-layer CKA similarity for Q and K matrices.
+
+    Returns dict with per-layer scores and averages.
+    """
+    layers1 = sorted(weights1.keys())
+    layers2 = sorted(weights2.keys())
+
+    # Layer matching: LAP if layer counts differ, else direct matching
+    if len(layers1) != len(layers2) and layers1 and layers2:
+        # LAP for layer matching
+        num_l1, num_l2 = len(layers1), len(layers2)
+        cost_matrix = np.zeros((num_l1, num_l2))
+
+        for i, l1 in enumerate(layers1):
+            for j, l2 in enumerate(layers2):
+                q1 = weights1[l1].get('q')
+                k1 = weights1[l1].get('k')
+                q2 = weights2[l2].get('q')
+                k2 = weights2[l2].get('k')
+
+                if not all([q1 is not None, k1 is not None, q2 is not None, k2 is not None]):
+                    cost_matrix[i, j] = 0
+                    continue
+
+                q1_f = q1.float().to(device)
+                k1_f = k1.float().to(device)
+                q2_f = q2.float().to(device)
+                k2_f = k2.float().to(device)
+
+                # Direct CKA without alignment (shapes must match)
+                if q1_f.shape == q2_f.shape:
+                    cka_q = unbiased_cka(q1_f.T, q2_f.T, device)
+                    cka_k = unbiased_cka(k1_f.T, k2_f.T, device)
+                else:
+                    cka_q, cka_k = 0.0, 0.0
+
+                avg_sim = (cka_q + cka_k) / 2
+                cost_matrix[i, j] = -avg_sim
+
+        row_ind, col_ind = linear_sum_assignment(cost_matrix)
+        layer_map = {layers1[r]: layers2[c] for r, c in zip(row_ind, col_ind)}
+    else:
+        layer_map = {l: l for l in layers1}
+
+    # Compute final CKA scores with alignment
+    layer_scores = {}
+    q_scores = []
+    k_scores = []
+
+    indices_t = None
+    signs_t = None
+    if subselect_indices is not None and base_model_is_first is not None:
+        indices_t = torch.tensor(subselect_indices, dtype=torch.long, device=device)
+        signs_t = torch.tensor(subselect_signs, dtype=torch.float32, device=device) if subselect_signs is not None else None
+
+    for l1, l2 in layer_map.items():
+        w1, w2 = weights1[l1], weights2[l2]
+
+        q1, k1 = w1.get('q'), w1.get('k')
+        q2, k2 = w2.get('q'), w2.get('k')
+
+        if not all([q1 is not None, k1 is not None, q2 is not None, k2 is not None]):
+            continue
+
+        q1_f = q1.float().to(device)
+        k1_f = k1.float().to(device)
+        q2_f = q2.float().to(device)
+        k2_f = k2.float().to(device)
+
+        if subselect_indices is not None and base_model_is_first is not None:
+            # Apply alignment
+            selection_matrix = F.one_hot(indices_t, num_classes=q1_f.shape[1]).float().T.to(device)
+            base_q = q1_f @ selection_matrix
+            base_k = k1_f @ selection_matrix
+
+            if signs_t is not None:
+                base_q = base_q @ torch.diag(signs_t)
+                base_k = base_k @ torch.diag(signs_t)
+
+            cka_q = unbiased_cka(base_q.T, q2_f.T, device)
+            cka_k = unbiased_cka(base_k.T, k2_f.T, device)
+        elif q1_f.shape == q2_f.shape:
+            cka_q = unbiased_cka(q1_f.T, q2_f.T, device)
+            cka_k = unbiased_cka(k1_f.T, k2_f.T, device)
+        else:
+            cka_q, cka_k = 0.0, 0.0
+
+        layer_scores[l1] = {'q': cka_q, 'k': cka_k, 'avg': (cka_q + cka_k) / 2}
+        q_scores.append(cka_q)
+        k_scores.append(cka_k)
+
+    if not q_scores:
+        return {'avg_q': 0.0, 'avg_k': 0.0, 'avg_qk': 0.0, 'layers': {}}
+
+    avg_q = float(np.mean(q_scores))
+    avg_k = float(np.mean(k_scores))
+    avg_qk = float((avg_q + avg_k) / 2)
+
+    return {
+        'avg_q': avg_q,
+        'avg_k': avg_k,
+        'avg_qk': avg_qk,
+        'layers': layer_scores,
+    }
+
+
+def awm_similarity(model1_path: str, model2_path: str,
+                    device: str = 'cpu') -> Dict:
+    """
+    Compute AWM similarity between two LLM models.
+
+    Args:
+        model1_path: Path to first model directory
+        model2_path: Path to second model directory
+        device: 'cpu' or 'cuda'
+
+    Returns:
+        Dict with similarity scores and metadata
+    """
+    state_dict1 = load_all_weights_from_dir(model1_path)
+    state_dict2 = load_all_weights_from_dir(model2_path)
+
+    if state_dict1 is None or state_dict2 is None:
+        return {'error': 'Failed to load model weights', 'similarity': 0.0}
+
+    weights1 = get_attention_weights(state_dict1)
+    weights2 = get_attention_weights(state_dict2)
+
+    emb1 = get_word_embedding_weight(state_dict1)
+    emb2 = get_word_embedding_weight(state_dict2)
+
+    vocab1 = load_vocab_from_dir(model1_path)
+    vocab2 = load_vocab_from_dir(model2_path)
+
+    subselect_indices = None
+    subselect_signs = None
+    base_model_is_first = None
+
+    # Stage 1: Extract P and D from word embeddings
+    if emb1 is not None and emb2 is not None and vocab1 and vocab2:
+        _, idx1, idx2 = find_overlapping_vocab(vocab1, vocab2)
+
+        if len(idx1) > 0:
+            emb1_np = emb1[idx1].float().numpy()
+            emb2_np = emb2[idx2].float().numpy()
+            subselect_indices, subselect_signs, base_model_is_first = \
+                compute_embedding_alignment(emb1_np, emb2_np, device)
+
+    # Stage 2: Compute QK CKA similarity
+    result = compute_qk_cka_similarity(
+        weights1, weights2,
+        subselect_indices, subselect_signs, base_model_is_first,
+        device
+    )
+
+    result['model1'] = os.path.basename(os.path.normpath(model1_path))
+    result['model2'] = os.path.basename(os.path.normpath(model2_path))
+
+    return result
+
+
+def compute_classification_metrics(positive_similarities: List[float],
+                                   negative_similarities: List[float]) -> Dict:
+    """
+    Compute classification metrics from similarity scores.
+
+    Args:
+        positive_similarities: List of similarity scores for related (positive) pairs
+        negative_similarities: List of similarity scores for unrelated (negative) pairs
+
+    Returns:
+        Dict with AUC, pAUC, TPR@1%FPR, Z-scores
+    """
+    all_labels = [1] * len(positive_similarities) + [0] * len(negative_similarities)
+    all_scores = positive_similarities + negative_similarities
+
+    fpr, tpr, thresholds = roc_curve(all_labels, all_scores)
+
+    roc_auc = auc(fpr, tpr)
+
+    # pAUC for FPR < 0.05
+    fpr_limit = 0.05
+    mask = fpr <= fpr_limit
+    if mask.sum() < 2:
+        pauc = 0.0
+    else:
+        pauc = auc(fpr[mask], tpr[mask])
+
+    # TPR at 1% FPR
+    idx_1pct = np.searchsorted(fpr, 0.01)
+    if idx_1pct >= len(tpr):
+        idx_1pct = len(tpr) - 1
+    tpr_at_1pct = float(tpr[idx_1pct])
+
+    # Z-scores
+    neg_mean = np.mean(negative_similarities)
+    neg_std = np.std(negative_similarities) + 1e-8
+
+    z_scores = [(s - neg_mean) / neg_std for s in positive_similarities]
+    avg_z = float(np.mean(np.abs(z_scores)))
+
+    return {
+        'auc': float(roc_auc),
+        'pauc': float(pauc),
+        'tpr_at_1pct_fpr': tpr_at_1pct,
+        'avg_z_score': avg_z,
+        'neg_mean': float(neg_mean),
+        'neg_std': float(neg_std),
+        'z_scores': [float(z) for z in z_scores],
+    }
+
+
+def run_pairwise_evaluation(pairs: List[Tuple[str, str, str]],
+                             device: str = 'cpu') -> List[Dict]:
+    """
+    Run AWM similarity on a list of model pairs.
+
+    Args:
+        pairs: List of (model1_path, model2_path, label) where label is 'positive' or 'negative'
+        device: 'cpu' or 'cuda'
+
+    Returns:
+        List of result dicts with similarity scores
+    """
+    results = []
+    for m1, m2, label in pairs:
+        result = awm_similarity(m1, m2, device)
+        result['label'] = label
+        results.append(result)
+    return results

@@ -1,20 +1,20 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Job script for AWM evaluation.
 #
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Downloads models, runs AWM similarity computation, and evaluates results.
 
 set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+# Setup HuggingFace cache
+export HF_HOME=/home/user/shared/hf_cache
+export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+echo "=== Step 1: Download required models ==="
+bash scripts/download.sh
+
+echo "=== Step 2: Run AWM method and evaluate ==="
+bash scripts/reproduce.sh
+
+echo "=== All done ==="

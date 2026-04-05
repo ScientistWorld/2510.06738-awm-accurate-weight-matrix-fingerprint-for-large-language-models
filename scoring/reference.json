@@ -1,0 +1,52 @@
+{
+  "experiments": {
+    "effectiveness_verification": {
+      "description": "Table 1: Similarity (%) of offspring vs independent models to LLaMA2-7B and LLaMA2-13B base models. Related models show ~99% similarity, independent models show ~0.5% similarity.",
+      "weight": 0.3,
+      "primary_metric": "avg_similarity_positive",
+      "metrics": {
+        "avg_similarity_positive": {"higher_is_better": true, "coefficient": 1.0},
+        "avg_similarity_negative": {"higher_is_better": false, "coefficient": -1.0},
+        "separation_gap": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "huref": {"type": "baseline", "avg_similarity_positive": 43.0, "avg_similarity_negative": 2.87, "separation_gap": 40.13},
+        "reef": {"type": "baseline", "avg_similarity_positive": 65.0, "avg_similarity_negative": 44.96, "separation_gap": 20.04},
+        "awm": {"type": "proposed", "avg_similarity_positive": 99.5, "avg_similarity_negative": 0.38, "separation_gap": 99.12}
+      }
+    },
+    "false_positive_risk": {
+      "description": "False positive risk on 90 independent model pairs (Table 1 / Figure 2). Lower similarity for independent models means lower risk of false accusations.",
+      "weight": 0.3,
+      "primary_metric": "mean_negative_similarity",
+      "metrics": {
+        "mean_negative_similarity": {"higher_is_better": false, "coefficient": -1.0},
+        "max_negative_similarity": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "huref_7b": {"type": "baseline", "mean_negative_similarity": 3.56, "max_negative_similarity": 8.0},
+        "huref_13b": {"type": "baseline", "mean_negative_similarity": 2.17, "max_negative_similarity": 5.0},
+        "reef_7b": {"type": "baseline", "mean_negative_similarity": 42.47, "max_negative_similarity": 95.0},
+        "reef_13b": {"type": "baseline", "mean_negative_similarity": 47.44, "max_negative_similarity": 98.0},
+        "awm_7b": {"type": "proposed", "mean_negative_similarity": 0.49, "max_negative_similarity": 1.5},
+        "awm_13b": {"type": "proposed", "mean_negative_similarity": 0.26, "max_negative_similarity": 0.8}
+      }
+    },
+    "overall_classification": {
+      "description": "Table 3: Overall classification metrics (AUC, pAUC, TPR@1%FPR, |Z|) on all 60 positive and 90 negative model pairs across all post-training categories.",
+      "weight": 0.4,
+      "primary_metric": "auc",
+      "metrics": {
+        "auc": {"higher_is_better": true, "coefficient": 1.0},
+        "pauc": {"higher_is_better": true, "coefficient": 0.5},
+        "tpr_at_1pct_fpr": {"higher_is_better": true, "coefficient": 0.5},
+        "avg_z_score": {"higher_is_better": true, "coefficient": 0.01}
+      },
+      "results": {
+        "huref": {"type": "baseline", "auc": 0.957, "pauc": 0.906, "tpr_at_1pct_fpr": 0.867, "avg_z_score": 28.142},
+        "reef": {"type": "baseline", "auc": 0.778, "pauc": 0.362, "tpr_at_1pct_fpr": 0.300, "avg_z_score": 1.285},
+        "awm": {"type": "proposed", "auc": 1.000, "pauc": 1.000, "tpr_at_1pct_fpr": 1.000, "avg_z_score": 302.936}
+      }
+    }
+  }
+}

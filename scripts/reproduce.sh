@@ -1,24 +1,38 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# End-to-end reproduction script for AWM.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# Downloads models (if missing), runs AWM similarity computation,
+# and evaluates results to produce scores.json.
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes: Container is built, HuggingFace cache accessible.
+# Run: bash scripts/reproduce.sh
 
 set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+echo "============================================"
+echo "AWM: Accurate Weight-Matrix Fingerprint"
+echo "End-to-End Reproduction"
+echo "============================================"
+
+# Download any missing models
+echo ""
+echo "=== Step 1: Download models ==="
+bash scripts/download.sh
+
+# Run the method
+echo ""
+echo "=== Step 2: Run AWM method ==="
+bash scripts/method.sh
+
+# Evaluate results
+echo ""
+echo "=== Step 3: Evaluate results ==="
+bash scripts/evaluate.sh
+
+echo ""
+echo "============================================"
+echo "Reproduction complete!"
+echo "Results: /home/user/scoring/scores.json"
+echo "============================================"
