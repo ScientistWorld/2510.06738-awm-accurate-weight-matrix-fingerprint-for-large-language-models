@@ -1,0 +1,111 @@
+{
+  "paper": {
+    "arxiv_id": "2510.06738",
+    "title": "AWM: Accurate Weight-Matrix Fingerprint for Large Language Models",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-ai-ml",
+      "area-llm",
+      "category-evaluation",
+      "method-fingerprinting",
+      "secondary-domain-ai-ml",
+      "secondary-area-llm",
+      "secondary-category-safety",
+      "secondary-method-ip-protection",
+      "selection-category-evaluation"
+    ]
+  },
+  "reproduction": {
+    "milestone": "method_runs",
+    "status": "done",
+    "error": null,
+    "scaffold": "claude-code",
+    "model": "MiniMax-M2.7",
+    "profile": "minimax-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 80,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "gpu_budget": 80,
+    "duration_sec": 3141.7,
+    "cost_usd": 21.98,
+    "input_tokens": 4645857,
+    "output_tokens": 31422,
+    "cached_input_tokens": 2065806,
+    "cache_creation_tokens": 194580,
+    "reasoning_tokens": null,
+    "total_input_tokens": 6906243,
+    "num_turns": 106,
+    "duration_api_ms": 1964953,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 0,
+    "time_breakdown": {
+      "working": 1351.970026731491,
+      "waiting": 40.771350145339966,
+      "building": 1477.83234167099
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "claude-code",
+      "model": "MiniMax-M2.7",
+      "profile": "minimax-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1775422299.51182,
+      "finished_at": 1775425441.2073538,
+      "status": "done",
+      "error": null,
+      "milestone": "method_runs",
+      "gpu_budget": 80,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 1351.970026731491,
+        "waiting": 40.771350145339966,
+        "building": 1477.83234167099
+      },
+      "cost_usd": 21.9798266,
+      "input_tokens": 4645857,
+      "output_tokens": 31422,
+      "cached_input_tokens": 2065806,
+      "cache_creation_tokens": 194580,
+      "reasoning_tokens": null,
+      "total_input_tokens": 6906243,
+      "num_turns": 106,
+      "duration_api_ms": 1964953,
+      "tool_uses": {
+        "Glob": 24,
+        "Read": 45,
+        "Edit": 15,
+        "Agent": 1,
+        "Bash": 17,
+        "Write": 13,
+        "Grep": 2,
+        "TodoWrite": 1
+      },
+      "gpu_jobs": [],
+      "progress_log": "### [2026-04-04] - method_runs\n- Implemented AWM (Accurate Weight-Matrix Fingerprint) method from scratch\n  - Unbiased CKA (UCKA) with linear kernel\n  - LAP-based embedding alignment (Hungarian algorithm)\n  - Layer matching for different layer counts\n  - Q/K matrix similarity computation\n- Set up environment (container.def with CUDA base, setup.sh with Python packages)\n- Filled in all briefing files (problem.md, method.md, evaluation.md, overview.md)\n- Filled in scoring/ files (reference.json, TARGETS.md, DIRECTION.md, CONSTRAINTS.md)\n- Wrote evaluation code (eval/evaluate.py)\n- Wrote all scripts (download.sh, method.sh, evaluate.sh, reproduce.sh, baseline.sh, run.sh)\n- Submitted first GPU job to download models and run evaluation\n\n### [2026-04-04] - none (initial)\n- Read the paper thoroughly\n- Identified key components: LAP, UCKA, embedding alignment\n- Cloned paper's GitHub repository for reference\n- Analyzed paper's experimental setup and reported numbers"
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

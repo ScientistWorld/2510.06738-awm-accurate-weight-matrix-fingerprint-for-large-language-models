@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: method_runs
-notes: "First AWM evaluation: download models (Qwen2.5-1.5B, TinyLlama-1.1B, Llama-3.2-1B), run AWM similarity on positive/negative pairs, compute AUC/pAUC/TPR metrics."
+notes: "CPU-only AWM: rockylinux:9 base + pip installs via setup.sh. Positive: Qwen2.5-1.5B vs Instruct. Negative: Qwen vs TinyLlama/Llama3.2."

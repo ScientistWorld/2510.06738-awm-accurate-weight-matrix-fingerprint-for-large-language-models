@@ -36,16 +36,26 @@ download_if_missing() {
         2>&1 | tail -5
 }
 
-# Positive pair models (same family, same size)
+# Positive pair: same family, same architecture (hidden_dim=1536, heads=12)
 echo ""
-echo "--- Positive pair models (Qwen family) ---"
+echo "--- Positive pair: Qwen2.5-1.5B base + instruct ---"
 download_if_missing "Qwen/Qwen2.5-1.5B" "/home/user/shared/models/Qwen2.5-1.5B"
+# Qwen2.5-1.5B-Instruct already exists at Qwen2.5-1.5B-Instruct
 
-# Negative pair models (different families)
+# Additional Qwen models for more positive pairs
 echo ""
-echo "--- Negative pair models (independent families) ---"
+echo "--- Additional Qwen models (same family) ---"
+download_if_missing "Qwen/Qwen2-1.8B" "/home/user/shared/models/Qwen2-1.8B"
+download_if_missing "Qwen/Qwen2.5-3B" "/home/user/shared/models/Qwen2.5-3B"
+
+# Negative pairs: different families (to test that unrelated models score low)
+# These have different hidden dimensions so they'll test the dimension-mismatch path
+echo ""
+echo "--- Negative pair models (different families, different architectures) ---"
 download_if_missing "TinyLlama/TinyLlama-1.1B-Chat-v1.0" "/home/user/shared/models/TinyLlama-1.1B"
 download_if_missing "meta-llama/Llama-3.2-1B" "/home/user/shared/models/Llama-3.2-1B"
+# GPT-2 has hidden=768, heads=12 — same head count as Qwen2.5-1.5B (12 heads) but different hidden dim
+download_if_missing "openai-community/gpt2" "/home/user/shared/models/gpt2"
 
 echo ""
 echo "=== Download complete ==="

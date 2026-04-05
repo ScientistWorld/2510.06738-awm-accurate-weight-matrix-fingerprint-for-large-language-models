@@ -1,13 +1,11 @@
 #!/bin/bash
-# Install Python packages into the container overlay.
+# Install Python packages into the container.
 set -e
 
-# Core ML dependencies using uv (pre-installed in container)
-uv pip install --system \
+pip3 install --no-cache-dir --break-system-packages \
     torch \
     numpy \
     scipy \
     scikit-learn \
-    transformers \
     safetensors \
     huggingface_hub

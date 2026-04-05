@@ -421,17 +421,30 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
         k2_f = k2.float().to(device)
 
         if subselect_indices is not None and base_model_is_first is not None:
-            # Apply alignment
-            selection_matrix = F.one_hot(indices_t, num_classes=q1_f.shape[1]).float().T.to(device)
-            base_q = q1_f @ selection_matrix
-            base_k = k1_f @ selection_matrix
+            # Apply alignment: permutation was computed assuming the LARGER embedding = base
+            # subselect_indices point into the base model's columns
+            if base_model_is_first:
+                # Model 1 is base (larger embedding): align model 1 Q/K to model 2 Q/K
+                base_q, base_k = q1_f, k1_f
+                target_q, target_k = q2_f, k2_f
+                base_hidden = q1_f.shape[1]
+            else:
+                # Model 2 is base (larger embedding): align model 2 Q/K to model 1 Q/K
+                base_q, base_k = q2_f, k2_f
+                target_q, target_k = q1_f, k1_f
+                base_hidden = q2_f.shape[1]
+
+            # Apply permutation and sign corrections to the base model's Q/K
+            selection_matrix = F.one_hot(indices_t, num_classes=base_hidden).float().T.to(device)
+            aligned_q = base_q @ selection_matrix
+            aligned_k = base_k @ selection_matrix
 
             if signs_t is not None:
-                base_q = base_q @ torch.diag(signs_t)
-                base_k = base_k @ torch.diag(signs_t)
+                aligned_q = aligned_q @ torch.diag(signs_t)
+                aligned_k = aligned_k @ torch.diag(signs_t)
 
-            cka_q = unbiased_cka(base_q.T, q2_f.T, device)
-            cka_k = unbiased_cka(base_k.T, k2_f.T, device)
+            cka_q = unbiased_cka(aligned_q.T, target_q.T, device)
+            cka_k = unbiased_cka(aligned_k.T, target_k.T, device)
         elif q1_f.shape == q2_f.shape:
             cka_q = unbiased_cka(q1_f.T, q2_f.T, device)
             cka_k = unbiased_cka(k1_f.T, k2_f.T, device)
