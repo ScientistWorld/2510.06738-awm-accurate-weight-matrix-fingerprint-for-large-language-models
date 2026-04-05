@@ -59,6 +59,8 @@ negative_pairs = [
     ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'),  # Different family
     ('Qwen2.5-1.5B-Instruct', 'Llama-3.2-1B'),  # Different family
     ('TinyLlama-1.1B', 'Llama-3.2-1B'),  # Both different from Qwen
+    # Test pair with available models (cross-family negative test)
+    ('Qwen2.5-1.5B-Instruct', 'Qwen3-1.7B'),  # Different Qwen families (2.5 vs 3.x)
 ]
 
 # Build final pair list

@@ -1,8 +1,8 @@
 #!/bin/bash
-# Install Python packages into the container.
+# Install Python packages into Apptainer container.
 set -e
 
-pip3 install --no-cache-dir --break-system-packages \
+python3 -m pip install --no-cache-dir --break-system-packages \
     torch \
     numpy \
     scipy \

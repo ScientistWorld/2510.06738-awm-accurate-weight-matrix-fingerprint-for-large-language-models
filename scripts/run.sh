@@ -1,8 +1,7 @@
 #!/bin/bash
-# Job script for AWM evaluation.
+# Job script for AWM evaluation - test run.
 #
-# Downloads models, runs AWM similarity computation, and evaluates results.
-# Time limit: 24 hours. Should complete well within this limit.
+# Tests AWM method with already-downloaded models (no internet needed).
 
 set -e
 
@@ -13,21 +12,17 @@ export HF_HOME=/home/user/shared/hf_cache
 export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
 
 echo "=========================================="
-echo "AWM Evaluation - Job Start"
+echo "AWM Test Run - Job Start"
 echo "=========================================="
 echo "Date: $(date)"
 echo ""
 
-# Step 1: Download models (idempotent — skips if already present)
-echo "=== Step 1: Download required models ==="
-bash scripts/download.sh
-
-echo ""
-echo "=== Step 2: Run AWM method ==="
+# Test with available models only (skip download - compute nodes have no internet)
+echo "=== Step 1: Test AWM method ==="
 bash scripts/method.sh
 
 echo ""
-echo "=== Step 3: Evaluate results ==="
+echo "=== Step 2: Evaluate results ==="
 bash scripts/evaluate.sh
 
 echo ""
