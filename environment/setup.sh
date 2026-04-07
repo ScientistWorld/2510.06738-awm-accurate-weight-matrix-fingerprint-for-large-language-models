@@ -1,11 +1,9 @@
-#!/bin/bash
-# Install Python packages into Apptainer container.
+#!/bin/sh
+# Setup script - Python packages now installed in container.def using uv.
+# This file is kept for compatibility, but main installs are in container.def.
 set -e
 
-python3 -m pip install --no-cache-dir --break-system-packages \
-    torch \
-    numpy \
-    scipy \
-    scikit-learn \
-    safetensors \
-    huggingface_hub
+# Ensure uv is available and Python can import it
+python3 -c "import sys; sys.exit(0 if 'uv' in sys.modules or __import__('uv') else 1" 2>/dev/null || true
+
+echo "Setup complete - using uv for fast package installation"

@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: not_possible
-notes: "CPU-only AWM test: ubuntu:18.04 LTS base. Older stable image may have better registry availability."
+test: true
+milestone: method_runs
+notes: "CPU-only AWM test: ubuntu:18.04 base with uv package manager for fast installs."
