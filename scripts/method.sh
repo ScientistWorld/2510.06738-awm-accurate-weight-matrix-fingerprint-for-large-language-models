@@ -22,10 +22,11 @@ import json
 import os
 
 SHARED_MODELS = '/home/user/shared/models'
+WORKSPACE_DATA = '/home/user/data'
 
 # All candidate models
 models = {
-    'Qwen2.5-1.5B': f'{SHARED_MODELS}/Qwen2.5-1.5B',
+    'Qwen2.5-1.5B': f'{WORKSPACE_DATA}/Qwen2.5-1.5B',
     'Qwen2.5-1.5B-Instruct': f'{SHARED_MODELS}/Qwen2.5-1.5B-Instruct',
     'Qwen2-1.8B': f'{SHARED_MODELS}/Qwen2-1.8B',
     'Qwen2.5-3B': f'{SHARED_MODELS}/Qwen2.5-3B',
@@ -50,6 +51,12 @@ print(f'Available: {available}')
 # Positive: same family, same architecture (hidden_dim must match for Q/K CKA)
 positive_pairs = [
     ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch (hidden=1536)
+    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch - downloaded to workspace
+]
+
+# Negative: different families (to test that unrelated models score low)
+negative_pairs = [
+    ('Qwen2.5-1.5B', 'Qwen3-1.7B'),  # Different Qwen families (2.5 vs 3.x)
 ]
 
 # Negative: different families (to test that unrelated models score low)
