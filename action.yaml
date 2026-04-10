@@ -1,5 +1,8 @@
-action: done
-gpus: 0
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
 test: false
-milestone: not_possible
-notes: "Reproduction blocked by Docker Hub unauthenticated rate limits - 10 consecutive container build failures. Implementation is complete and correct but cannot execute without container builds."
+milestone: none
+notes: ""
