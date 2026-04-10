@@ -1,34 +1,23 @@
 # Apptainer definition file for AWM: Accurate Weight-Matrix Fingerprint for LLMs
 #
-# Build: apptainer build container.sif container.def
-# Runtime: apptainer run container.sif bash scripts/run.sh
+# Build: apptainer build environment/container.sif environment/container.def
+# Runtime: apptainer run environment/container.sif bash scripts/run.sh
 
 Bootstrap: docker
-From: debian:stable
+From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
 
 %post
+    export DEBIAN_FRONTEND=noninteractive
     apt-get update && apt-get install -y --no-install-recommends \
         python3 python3-pip python3-dev \
-        git vim nano less tmux curl wget \
-        libomp-dev libgl1-mesa-glx libglib2.0-0 \
-        && rm -rf /var/lib/apt/lists/*
+        curl wget git \
+    && rm -rf /var/lib/apt/lists/*
 
-    mkdir -p /home/user/data /home/user/checkpoints
+    mkdir -p /home/user/data /home/user/checkpoints /home/user/tmp
     chmod 755 /home/user
-
-
-    # --- Merged from setup.sh ---
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # Setup script - Python packages now installed in container.def using uv.
-    # This file is kept for compatibility, but main installs are in container.def.
-    set -e
-    
-    # Ensure uv is available and Python can import it
-    python3 -c "import sys; sys.exit(0 if 'uv' in sys.modules or __import__('uv') else 1" 2>/dev/null || true
-    
-    echo "Setup complete - using uv for fast package installation"
 
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
+    export HF_HOME=/home/user/shared/hf_cache
+    export TRANSFORMERS_CACHE=/home/user/shared/hf_cache

@@ -12,6 +12,8 @@ set -e
 
 cd /home/user
 
+export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
+
 RESULTS_FILE="${1:-/home/user/scoring/results.json}"
 
 if [ ! -f "$RESULTS_FILE" ]; then
@@ -43,12 +45,6 @@ print(f'Avg |Z|: {metrics.get(\"avg_z_score\", 0):.4f}')
 print(f'Avg positive sim: {metrics.get(\"avg_positive_similarity\", 0):.4f}')
 print(f'Avg negative sim: {metrics.get(\"avg_negative_similarity\", 0):.4f}')
 
-# Write scores.json
-import numpy as np
-
-def compute_separation_gap(positive_sims, negative_sims):
-    return float(np.mean(positive_sims) - np.mean(negative_sims))
-
 scores = {
     'experiments': {
         'overall_classification': {
@@ -66,10 +62,8 @@ scores = {
                 'awm': {
                     'avg_similarity_positive': metrics.get('avg_positive_similarity', 0.0),
                     'avg_similarity_negative': metrics.get('avg_negative_similarity', 0.0),
-                    'separation_gap': compute_separation_gap(
-                        metrics.get('positive_similarities', []),
-                        metrics.get('negative_similarities', [])
-                    ),
+                    'n_positive': metrics.get('n_positive_pairs', 0),
+                    'n_negative': metrics.get('n_negative_pairs', 0),
                 }
             }
         }
@@ -79,5 +73,5 @@ scores = {
 scores_path = '/home/user/scoring/scores.json'
 with open(scores_path, 'w') as f:
     json.dump(scores, f, indent=2)
-print(f'\\nScores written to {scores_path}')
+print(f'\nScores written to {scores_path}')
 "

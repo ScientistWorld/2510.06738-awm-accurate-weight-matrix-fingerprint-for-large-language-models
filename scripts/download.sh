@@ -1,8 +1,8 @@
 #!/bin/bash
 # Download all models needed for AWM evaluation.
 #
-# Estimated total download size: ~8 GB
-# Models go to /home/user/shared/models/ (shared across papers)
+# Estimated total download size: ~3 GB
+# Models go to /home/user/data/ (workspace) or /home/user/shared/models/ (shared)
 # HuggingFace cache at /home/user/shared/hf_cache
 #
 # Run on a node with internet access BEFORE building the container
@@ -15,10 +15,10 @@ cd /home/user
 
 export HF_HOME=/home/user/shared/hf_cache
 export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
+export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 
 echo "=== Downloading models for AWM fingerprinting evaluation ==="
 
-# Helper function
 download_if_missing() {
     local model_id="$1"
     local local_dir="$2"
@@ -30,34 +30,35 @@ download_if_missing() {
         fi
     fi
     echo "  [DOWNLOAD] $model_id -> $local_dir"
-    huggingface-cli download "$model_id" \
-        --local-dir "$local_dir" \
-        --local-dir-use-symlinks False \
-        2>&1 | tail -5
+    python3 -c "
+import os
+from huggingface_hub import snapshot_download
+os.makedirs('$local_dir', exist_ok=True)
+snapshot_download(
+    repo_id='$model_id',
+    local_dir='$local_dir',
+    allow_patterns=['*.safetensors', '*.bin', 'tokenizer*', '*.json', '*.md', '*.txt', '.gitattributes'],
+)
+print('  [DONE] $model_id')
+" 2>&1 | tail -5
 }
 
-# Positive pair: same family, same architecture (hidden_dim=1536, heads=12)
+# Positive pair: Qwen2.5-1.5B base vs instruct (same family, same arch)
 echo ""
-echo "--- Positive pair: Qwen2.5-1.5B base + instruct ---"
-download_if_missing "Qwen/Qwen2.5-1.5B" "/home/user/shared/models/Qwen2.5-1.5B"
-# Qwen2.5-1.5B-Instruct already exists at Qwen2.5-1.5B-Instruct
+echo "--- Positive pair ---"
+download_if_missing "Qwen/Qwen2.5-1.5B" "/home/user/data/Qwen2.5-1.5B"
+# Qwen2.5-1.5B-Instruct already exists at /home/user/shared/models/Qwen2.5-1.5B-Instruct
 
-# Additional Qwen models for more positive pairs
+# Additional positive pairs: Qwen3-1.7B (different sub-version, same architecture family)
 echo ""
-echo "--- Additional Qwen models (same family) ---"
-download_if_missing "Qwen/Qwen2-1.8B" "/home/user/shared/models/Qwen2-1.8B"
-download_if_missing "Qwen/Qwen2.5-3B" "/home/user/shared/models/Qwen2.5-3B"
+echo "--- Additional positive pair (different sub-version) ---"
+download_if_missing "Qwen/Qwen3-1.7B" "/home/user/shared/models/Qwen3-1.7B"
 
-# Negative pairs: different families (to test that unrelated models score low)
-# These have different hidden dimensions so they'll test the dimension-mismatch path
+# Negative pairs: different families (unrelated models)
 echo ""
-echo "--- Negative pair models (different families, different architectures) ---"
-download_if_missing "TinyLlama/TinyLlama-1.1B-Chat-v1.0" "/home/user/shared/models/TinyLlama-1.1B"
-download_if_missing "meta-llama/Llama-3.2-1B" "/home/user/shared/models/Llama-3.2-1B"
-# GPT-2 has hidden=768, heads=12 — same head count as Qwen2.5-1.5B (12 heads) but different hidden dim
-download_if_missing "openai-community/gpt2" "/home/user/shared/models/gpt2"
+echo "--- Negative pair: TinyLlama ---"
+download_if_missing "TinyLlama/TinyLlama-1.1B-Chat-v1.0" "/home/user/data/TinyLlama-1.1B"
 
 echo ""
 echo "=== Download complete ==="
-echo "Models available at /home/user/shared/models/"
-ls -la /home/user/shared/models/ 2>/dev/null | head -20
+ls -la /home/user/data/ 2>/dev/null

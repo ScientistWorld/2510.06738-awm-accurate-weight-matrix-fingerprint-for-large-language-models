@@ -1,9 +1,16 @@
-#!/bin/sh
-# Setup script - Python packages now installed in container.def using uv.
-# This file is kept for compatibility, but main installs are in container.def.
+#!/bin/bash
+# Setup script - Python package installation for compute node.
+# This runs inside the Apptainer container at build time.
 set -e
 
-# Ensure uv is available and Python can import it
-python3 -c "import sys; sys.exit(0 if 'uv' in sys.modules or __import__('uv') else 1" 2>/dev/null || true
+export UV_SYSTEM_PYTHON=1
+export UV_BREAK_SYSTEM_PACKAGES=1
 
-echo "Setup complete - using uv for fast package installation"
+# Install Python packages needed for AWM fingerprinting
+# Install torch with CUDA support (GPU version for compute nodes)
+pip3 install --no-cache-dir \
+    torch \
+    --index-url https://download.pytorch.org/whl/cu121 \
+    numpy scipy scikit-learn safetensors huggingface_hub
+
+echo "Setup complete - AWM dependencies installed"

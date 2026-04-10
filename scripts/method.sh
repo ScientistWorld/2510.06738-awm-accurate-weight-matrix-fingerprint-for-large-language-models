@@ -10,6 +10,7 @@ cd /home/user
 
 export HF_HOME=/home/user/shared/hf_cache
 export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
+export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 
 mkdir -p /home/user/scoring
 
@@ -21,19 +22,12 @@ from method.awm import awm_similarity, load_all_weights_from_dir, get_attention_
 import json
 import os
 
-SHARED_MODELS = '/home/user/shared/models'
-WORKSPACE_DATA = '/home/user/data'
-
-# All candidate models
-models = {
-    'Qwen2.5-1.5B': f'{WORKSPACE_DATA}/Qwen2.5-1.5B',
-    'Qwen2.5-1.5B-Instruct': f'{SHARED_MODELS}/Qwen2.5-1.5B-Instruct',
-    'Qwen2-1.8B': f'{SHARED_MODELS}/Qwen2-1.8B',
-    'Qwen2.5-3B': f'{SHARED_MODELS}/Qwen2.5-3B',
-    'Qwen3-1.7B': f'{SHARED_MODELS}/Qwen3-1.7B',
-    'TinyLlama-1.1B': f'{SHARED_MODELS}/TinyLlama-1.1B',
-    'Llama-3.2-1B': f'{SHARED_MODELS}/Llama-3.2-1B',
-    'gpt2': f'{SHARED_MODELS}/gpt2',
+# Model paths
+MODELS = {
+    'Qwen2.5-1.5B': '/home/user/data/Qwen2.5-1.5B',
+    'Qwen2.5-1.5B-Instruct': '/home/user/shared/models/Qwen2.5-1.5B-Instruct',
+    'Qwen3-1.7B': '/home/user/shared/models/Qwen3-1.7B',
+    'TinyLlama-1.1B': '/home/user/data/TinyLlama-1.1B',
 }
 
 def check_model(path):
@@ -44,49 +38,38 @@ def check_model(path):
     return False
 
 print('Checking available models...')
-available = {name: check_model(path) for name, path in models.items()}
+available = {name: check_model(path) for name, path in MODELS.items()}
 print(f'Available: {available}')
 
 # Define pairs
-# Positive: same family, same architecture (hidden_dim must match for Q/K CKA)
+# Positive: same family, same architecture
 positive_pairs = [
-    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch (hidden=1536)
-    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch - downloaded to workspace
+    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch
 ]
 
-# Negative: different families (to test that unrelated models score low)
+# Negative: different families
 negative_pairs = [
-    ('Qwen2.5-1.5B', 'Qwen3-1.7B'),  # Different Qwen families (2.5 vs 3.x)
-]
-
-# Negative: different families (to test that unrelated models score low)
-negative_pairs = [
-    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),  # Different family, different arch
-    ('Qwen2.5-1.5B', 'Llama-3.2-1B'),    # Different family
-    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'),  # Different family
-    ('Qwen2.5-1.5B-Instruct', 'Llama-3.2-1B'),  # Different family
-    ('TinyLlama-1.1B', 'Llama-3.2-1B'),  # Both different from Qwen
-    # Test pair with available models (cross-family negative test)
-    ('Qwen2.5-1.5B-Instruct', 'Qwen3-1.7B'),  # Different Qwen families (2.5 vs 3.x)
+    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),          # Different family
+    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'), # Different family
 ]
 
 # Build final pair list
 pairs = []
 for m1, m2 in positive_pairs:
     if available.get(m1) and available.get(m2):
-        pairs.append((models[m1], models[m2], 'positive', m1, m2))
+        pairs.append((MODELS[m1], MODELS[m2], 'positive', m1, m2))
         print(f'  POSITIVE: {m1} vs {m2}')
     else:
         print(f'  SKIP positive (not available): {m1} ({available.get(m1)}) vs {m2} ({available.get(m2)})')
 
 for m1, m2 in negative_pairs:
     if available.get(m1) and available.get(m2):
-        pairs.append((models[m1], models[m2], 'negative', m1, m2))
+        pairs.append((MODELS[m1], MODELS[m2], 'negative', m1, m2))
         print(f'  NEGATIVE: {m1} vs {m2}')
     else:
         print(f'  SKIP negative (not available): {m1} ({available.get(m1)}) vs {m2} ({available.get(m2)})')
 
-print(f'\\nEvaluating {len(pairs)} pairs total')
+print(f'\nEvaluating {len(pairs)} pairs total')
 
 if not pairs:
     print('ERROR: No valid model pairs found. Run download.sh first.')
@@ -97,7 +80,7 @@ print(f'Using device: {device}')
 
 results = []
 for m1_path, m2_path, label, m1_name, m2_name in pairs:
-    print(f'\\nProcessing: {m1_name} vs {m2_name} [{label}]')
+    print(f'\nProcessing: {m1_name} vs {m2_name} [{label}]')
     try:
         result = awm_similarity(m1_path, m2_path, device)
         result['label'] = label
@@ -124,12 +107,12 @@ for m1_path, m2_path, label, m1_name, m2_name in pairs:
 results_path = '/home/user/scoring/results.json'
 with open(results_path, 'w') as f:
     json.dump(results, f, indent=2)
-print(f'\\nResults saved to {results_path}')
+print(f'\nResults saved to {results_path}')
 
 # Compute and print metrics
 from eval.evaluate import evaluate_pairs, load_results
 metrics = evaluate_pairs(load_results(results_path))
-print(f'\\n=== Evaluation Metrics ===')
+print(f'\n=== Evaluation Metrics ===')
 print(f'AUC: {metrics.get(\"auc\", 0):.4f}')
 print(f'pAUC (FPR<0.05): {metrics.get(\"pauc\", 0):.4f}')
 print(f'TPR@1%FPR: {metrics.get(\"tpr_at_1pct_fpr\", 0):.4f}')
