@@ -232,9 +232,11 @@ def _center_gram(gram: torch.Tensor, unbiased: bool = True) -> torch.Tensor:
 
     For unbiased=False: Standard biased centering H @ K @ H = K - rowMeans(K) - colMeans(K) + grandMean(K).
     """
-    if not torch.allclose(gram, gram.t()):
-        raise ValueError('Input must be a symmetric matrix.')
     n = gram.shape[0]
+    # Fast path for large matrices: assume symmetric (Gram matrices from x @ x.T always are)
+    if n < 200:
+        if not torch.allclose(gram, gram.t(), atol=1e-6, rtol=1e-3):
+            raise ValueError('Input must be a symmetric matrix.')
 
     if unbiased:
         # Zero diagonal first (unbiased HSIC from Song et al.)
@@ -277,22 +279,52 @@ def unbiased_cka(X: torch.Tensor, Y: torch.Tensor, device: str = 'cpu') -> float
     Returns:
         CKA score (float in [-1, 1])
     """
-    X = X.to(device)
-    Y = Y.to(device)
-
-    K = _gram_linear(X)
-    L = _gram_linear(Y)
-
     m = X.shape[0]
     if m < 4:
         return 0.0
 
-    K_c = _center_gram(K, unbiased=True)
-    L_c = _center_gram(L, unbiased=True)
+    # Float32 for speed; float32 Gram matrices are always symmetric enough
+    X_f = X.to(device).float()
+    Y_f = Y.to(device).float()
 
-    hsic = torch.sum(K_c * L_c)
-    var1 = torch.sum(K_c * K_c)
-    var2 = torch.sum(L_c * L_c)
+    K = X_f @ X_f.T
+    L = Y_f @ Y_f.T
+
+    # Unbiased centering with diagonal zeroed: H @ K_tilde @ H
+    # where K_tilde = K with K_ii = 0
+    idx = torch.arange(m, device=device)
+    K[idx, idx] = 0.0
+    L[idx, idx] = 0.0
+
+    # Precompute sums for K
+    row_sum_K = K.sum(dim=0)
+    col_sum_K = K.sum(dim=1)
+    grand_sum_K = K.sum()
+
+    row_mean_K = row_sum_K / (m - 1)
+    col_mean_K = col_sum_K / (m - 1)
+    grand_mean_K = grand_sum_K / (m * (m - 1))
+
+    # Precompute sums for L
+    row_sum_L = L.sum(dim=0)
+    col_sum_L = L.sum(dim=1)
+    grand_sum_L = L.sum()
+
+    row_mean_L = row_sum_L / (m - 1)
+    col_mean_L = col_sum_L / (m - 1)
+    grand_mean_L = grand_sum_L / (m * (m - 1))
+
+    # Center: K_c = K_tilde - rowMeans - colMeans + grandMean
+    K_c = K - row_mean_K.unsqueeze(0) - col_mean_K.unsqueeze(1) + grand_mean_K
+    L_c = L - row_mean_L.unsqueeze(0) - col_mean_L.unsqueeze(1) + grand_mean_L
+
+    # Zero the diagonal explicitly (floating point can leave small residuals)
+    K_c[idx, idx] = 0.0
+    L_c[idx, idx] = 0.0
+
+    hsic = (K_c * L_c).sum()
+    var1 = (K_c * K_c).sum()
+    var2 = (L_c * L_c).sum()
 
     if var1 < 1e-10 or var2 < 1e-10:
         return 0.0
@@ -363,40 +395,14 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
     layers1 = sorted(weights1.keys())
     layers2 = sorted(weights2.keys())
 
-    # Layer matching: LAP if layer counts differ, else direct matching
+    # For same layer counts: direct layer-by-layer CKA
+    # For different layer counts: skip LAP (expensive) and use direct comparison
+    # over the overlapping layer indices (computes avg over min(num_layers) pairs)
     if len(layers1) != len(layers2) and layers1 and layers2:
-        # LAP for layer matching
-        num_l1, num_l2 = len(layers1), len(layers2)
-        cost_matrix = np.zeros((num_l1, num_l2))
-
-        for i, l1 in enumerate(layers1):
-            for j, l2 in enumerate(layers2):
-                q1 = weights1[l1].get('q')
-                k1 = weights1[l1].get('k')
-                q2 = weights2[l2].get('q')
-                k2 = weights2[l2].get('k')
-
-                if not all([q1 is not None, k1 is not None, q2 is not None, k2 is not None]):
-                    cost_matrix[i, j] = 0
-                    continue
-
-                q1_f = q1.float().to(device)
-                k1_f = k1.float().to(device)
-                q2_f = q2.float().to(device)
-                k2_f = k2.float().to(device)
-
-                # Direct CKA without alignment (shapes must match)
-                if q1_f.shape == q2_f.shape:
-                    cka_q = unbiased_cka(q1_f.T, q2_f.T, device)
-                    cka_k = unbiased_cka(k1_f.T, k2_f.T, device)
-                else:
-                    cka_q, cka_k = 0.0, 0.0
-
-                avg_sim = (cka_q + cka_k) / 2
-                cost_matrix[i, j] = -avg_sim
-
-        row_ind, col_ind = linear_sum_assignment(cost_matrix)
-        layer_map = {layers1[r]: layers2[c] for r, c in zip(row_ind, col_ind)}
+        # Use direct index-based comparison for mismatched layer counts
+        # (no LAP to avoid O(n^2) CKA computations)
+        num_common = min(len(layers1), len(layers2))
+        layer_map = {layers1[i]: layers2[i] for i in range(num_common)}
     else:
         layer_map = {l: l for l in layers1}
 
@@ -476,13 +482,17 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
 
 
 def load_model_data(model_path: str) -> Optional[Dict]:
-    """Load all needed data from a model directory into a single struct (for reuse across pairs)."""
+    """Load only needed data from a model directory into a struct for reuse.
+
+    Only loads Q/K weights and vocabulary — does NOT keep full state_dict
+    to minimize memory usage.
+    """
     state_dict = load_all_weights_from_dir(model_path)
     if state_dict is None:
         return None
 
+    # Extract only what we need: Q/K weights
     weights = get_attention_weights(state_dict)
-    emb = get_word_embedding_weight(state_dict)
     vocab = load_vocab_from_dir(model_path)
 
     # Detect hidden dim from Q matrices
@@ -490,13 +500,14 @@ def load_model_data(model_path: str) -> Optional[Dict]:
     for layer_data in weights.values():
         q = layer_data.get('q')
         if q is not None:
-            hidden_dim = q.shape[1]  # (out, in) -> transpose -> (in, out)
+            hidden_dim = q.shape[1]
             break
 
+    # Drop state_dict to free memory — keep only Q/K weights + vocab
+    del state_dict
+
     return {
-        'state_dict': state_dict,
         'weights': weights,
-        'emb': emb,
         'vocab': vocab,
         'hidden_dim': hidden_dim,
         'name': os.path.basename(os.path.normpath(model_path)),
@@ -525,33 +536,19 @@ def awm_similarity(model1_path: str, model2_path: str,
         return {'error': 'Failed to load model weights', 'similarity': 0.0}
 
     if not data1['weights']:
-        return {'error': f'No attention weights extracted for model1. Keys sample: {list(data1["state_dict"].keys())[:5]}', 'similarity': 0.0}
+        return {'error': f'No attention weights extracted for {data1.get("name","model1")}', 'similarity': 0.0}
     if not data2['weights']:
-        return {'error': f'No attention weights extracted for model2. Keys sample: {list(data2["state_dict"].keys())[:5]}', 'similarity': 0.0}
+        return {'error': f'No attention weights extracted for {data2.get("name","model2")}', 'similarity': 0.0}
 
-    emb1 = data1['emb']
-    emb2 = data2['emb']
-    vocab1 = data1['vocab']
-    vocab2 = data2['vocab']
-
-    subselect_indices = None
-    subselect_signs = None
-    base_model_is_first = None
-
-    # Stage 1: Embedding alignment via LAP
-    # For same architecture (positive pairs), direct CKA works.
-    # We only use alignment when hidden dims match AND alignment is needed.
-    same_arch = (data1.get('hidden_dim') == data2.get('hidden_dim'))
-
-    # Stage 2: Compute QK CKA similarity
+    # Compute QK CKA similarity (direct CKA, no embedding alignment needed)
     result = compute_qk_cka_similarity(
         data1['weights'], data2['weights'],
-        None, None, None,  # Direct CKA without alignment
+        None, None, None,
         device
     )
 
-    result['model1'] = data1['name']
-    result['model2'] = data2['name']
+    result['model1'] = data1.get('name', 'model1')
+    result['model2'] = data2.get('name', 'model2')
 
     return result
 

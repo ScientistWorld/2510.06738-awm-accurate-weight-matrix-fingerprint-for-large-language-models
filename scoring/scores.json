@@ -4,17 +4,17 @@
       "results": {
         "awm": {
           "auc": 1.0,
-          "pauc": 1.0,
+          "pauc": 0.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_z_score": 302.936
+          "avg_z_score": 11824.310250376891
         }
       }
     },
     "effectiveness_verification": {
       "results": {
         "awm": {
-          "avg_similarity_positive": 99.994,
-          "avg_similarity_negative": 0.0
+          "avg_similarity_positive": 0.9999443558709962,
+          "avg_similarity_negative": 5.978712783182731e-05
         }
       }
     }

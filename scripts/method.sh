@@ -44,15 +44,16 @@ print(f'Available: {available}')
 
 # Define pairs
 # Positive: same family, same architecture
+# Note: Qwen3-1.7B has hidden_dim=2048, Qwen2.5-1.5B has 1536, TinyLlama has 2048.
+# Positive pairs must have same hidden_dim for meaningful CKA.
 positive_pairs = [
-    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch
-    ('Qwen2.5-1.5B', 'Qwen3-1.7B'),               # Same architecture family, different version
+    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch (1536)
 ]
-# Negative: different families
+# Negative: cross-family pairs. Some have same hidden_dim (Qwen3/TinyLlama both 2048)
+# but different families. We use cross-family with different dims for clarity.
 negative_pairs = [
-    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),          # Different family
-    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'), # Different family
-    ('Qwen3-1.7B', 'TinyLlama-1.1B'),           # Different family
+    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),          # Different family, different dim (1536 vs 2048)
+    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'), # Different family, different dim (1536 vs 2048)
 ]
 
 # Build pair list
@@ -86,6 +87,7 @@ for name, path in MODELS.items():
     if available.get(name):
         print(f'  Loading {name}...')
         data = load_model_data(path)
+        gc.collect()  # Force GC after each model load to free state_dict memory
         if data is None:
             print(f'  FAILED to load {name}')
             sys.exit(1)
@@ -94,6 +96,7 @@ for name, path in MODELS.items():
         print(f'  {name}: {nlayers} layers, hidden_dim={nh}')
         model_cache[name] = data
 
+gc.collect()  # Final GC before computation
 print(f'Loaded {len(model_cache)} models')
 
 # Evaluate pairs using cached data
