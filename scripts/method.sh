@@ -75,7 +75,7 @@ if not pairs:
     print('ERROR: No valid model pairs found. Run download.sh first.')
     sys.exit(1)
 
-device = 'cuda' if __import__('torch').cuda.is_available() else 'cpu'
+device = 'cpu'
 print(f'Using device: {device}')
 
 results = []

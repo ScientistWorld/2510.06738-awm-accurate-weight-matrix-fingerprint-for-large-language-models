@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: method_runs
-notes: "Fixed: vocab subsampling (max 5000 tokens) in find_overlapping_vocab to prevent OOM, and shape mismatch handling (returns None when hidden dims differ). Expected: positive sim ~99%, negative sim ~0-1%, AUC=1.0."
+notes: "Force CPU-only computation to avoid CUDA device-side assertion errors. 1 positive + 2 negative pairs. Expected: positive sim ~99%, negative sim ~0-1%, AUC=1.0."

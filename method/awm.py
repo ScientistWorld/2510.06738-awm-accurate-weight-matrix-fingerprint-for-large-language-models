@@ -497,6 +497,11 @@ def awm_similarity(model1_path: str, model2_path: str,
     weights1 = get_attention_weights(state_dict1)
     weights2 = get_attention_weights(state_dict2)
 
+    if not weights1:
+        return {'error': f'No attention weights extracted for model1. Keys sample: {list(state_dict1.keys())[:5]}', 'similarity': 0.0}
+    if not weights2:
+        return {'error': f'No attention weights extracted for model2. Keys sample: {list(state_dict2.keys())[:5]}', 'similarity': 0.0}
+
     emb1 = get_word_embedding_weight(state_dict1)
     emb2 = get_word_embedding_weight(state_dict2)
 
