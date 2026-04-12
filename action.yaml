@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
+action: submit
+gpus: 0
 test: false
 milestone: method_runs
-notes: ""
+notes: "Audit passed, hardcoded avg_z_score fixed, expanded to 2+3=5 pairs. Expect: AUC=1.0, positive sim ~99.99%, negatives ~0-1%, actual computed avg_z_score."

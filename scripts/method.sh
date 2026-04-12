@@ -43,12 +43,16 @@ available = {name: check_model(path) for name, path in MODELS.items()}
 print(f'Available: {available}')
 
 # Define pairs
+# Positive: same family, same architecture
 positive_pairs = [
-    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),
+    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch
+    ('Qwen2.5-1.5B', 'Qwen3-1.7B'),               # Same architecture family, different version
 ]
+# Negative: different families
 negative_pairs = [
-    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),
-    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'),
+    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),          # Different family
+    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'), # Different family
+    ('Qwen3-1.7B', 'TinyLlama-1.1B'),           # Different family
 ]
 
 # Build pair list

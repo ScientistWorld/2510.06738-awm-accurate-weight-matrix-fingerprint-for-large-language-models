@@ -1,36 +1,29 @@
 #!/bin/bash
-# Job script for AWM evaluation on GPU.
-#
-# Downloads missing models, runs AWM method on model pairs,
-# and evaluates classification performance.
+# Job script for AWM evaluation on CPU (no GPU needed for 1.5B models).
+# Runs end-to-end: method -> evaluate -> scores.json.
 
 set -e
 
 cd /home/user
 
-# Setup HuggingFace cache
 export HF_HOME=/home/user/shared/hf_cache
 export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
-export PYTHONUNBUFFERED=1
+export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 
 echo "=========================================="
 echo "AWM Evaluation Job - Start"
 echo "=========================================="
 echo "Date: $(date)"
-echo "Python: $(which python3)"
-echo "PyTorch: $(python3 -c 'import torch; print(torch.__version__, torch.cuda.is_available())')"
-echo ""
 
-# Download missing models
-echo "=== Step 1: Download missing models ==="
-bash scripts/download.sh
+mkdir -p /home/user/scoring
 
+# Run method on model pairs
 echo ""
-echo "=== Step 2: Run AWM method ==="
+echo "=== Running AWM method ==="
 bash scripts/method.sh
 
 echo ""
-echo "=== Step 3: Evaluate results ==="
+echo "=== Running evaluation ==="
 bash scripts/evaluate.sh
 
 echo ""
