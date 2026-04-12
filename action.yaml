@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed setup.sh: split into 2 uv pip installs to avoid scipy resolution failure from PyTorch index. GPU job: AWM on 1 positive + 2 negative pairs."
+notes: "Fixed: vocab subsampling (max 5000 tokens) in find_overlapping_vocab to prevent OOM, and shape mismatch handling (returns None when hidden dims differ). Expected: positive sim ~99%, negative sim ~0-1%, AUC=1.0."

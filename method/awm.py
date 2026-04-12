@@ -116,8 +116,9 @@ def load_vocab_from_dir(directory_path: str) -> Optional[Dict]:
     return None
 
 
-def find_overlapping_vocab(vocab1: Dict, vocab2: Dict) -> Tuple[List, List, List]:
-    """Find overlapping tokens between two vocabularies."""
+def find_overlapping_vocab(vocab1: Dict, vocab2: Dict,
+                          max_tokens: int = 5000) -> Tuple[List, List, List]:
+    """Find overlapping tokens between two vocabularies, subsampled for memory efficiency."""
     if not vocab1 or not vocab2:
         return [], [], []
 
@@ -125,10 +126,18 @@ def find_overlapping_vocab(vocab1: Dict, vocab2: Dict) -> Tuple[List, List, List
     tokens2 = set(vocab2.keys())
     overlapping_tokens = sorted(list(tokens1.intersection(tokens2)))
 
-    indices1 = [vocab1[token] for token in overlapping_tokens]
-    indices2 = [vocab2[token] for token in overlapping_tokens]
+    if len(overlapping_tokens) <= max_tokens:
+        indices1 = [vocab1[token] for token in overlapping_tokens]
+        indices2 = [vocab2[token] for token in overlapping_tokens]
+        return overlapping_tokens, indices1, indices2
 
-    return overlapping_tokens, indices1, indices2
+    # Subsample evenly spaced tokens for memory efficiency
+    step = len(overlapping_tokens) // max_tokens
+    sampled = overlapping_tokens[::step][:max_tokens]
+    indices1 = [vocab1[token] for token in sampled]
+    indices2 = [vocab2[token] for token in sampled]
+
+    return sampled, indices1, indices2
 
 
 def get_attention_weights(state_dict: Dict) -> Dict:
@@ -300,37 +309,33 @@ def compute_embedding_alignment(emb1: np.ndarray, emb2: np.ndarray,
     Args:
         emb1: Embedding matrix 1, shape=(vocab, hidden)
         emb2: Embedding matrix 2, shape=(vocab, hidden)
-        device: device for computation
+        device: device for computation ('cpu' or 'cuda')
 
     Returns:
-        subselect_indices: indices for base model alignment
+        subselect_indices: indices for base model alignment (into the larger-dim embedding)
         subselect_signs: sign corrections
-        base_model_is_first: whether model 1 is the base
+        base_model_is_first: whether model 1 is the base (has larger hidden dim)
     """
-    # Normalize and compute cosine similarity
-    if device == 'cuda' and torch.cuda.is_available():
-        emb1_t = torch.from_numpy(emb1).float().cuda()
-        emb2_t = torch.from_numpy(emb2).float().cuda()
-        emb1_norm = F.normalize(emb1_t, p=2, dim=1)
-        emb2_norm = F.normalize(emb2_t, p=2, dim=1)
-        similarity_matrix_t = torch.mm(emb1_norm, emb2_norm.T)
-        cost_matrix_t = 1 - torch.abs(similarity_matrix_t)
-        cost_matrix = cost_matrix_t.cpu().numpy()
-        similarity_matrix = similarity_matrix_t.cpu().numpy()
-    else:
-        # Normalize columns for cosine similarity
-        emb1_norm = emb1 / (np.linalg.norm(emb1, axis=1, keepdims=True) + 1e-8)
-        emb2_norm = emb2 / (np.linalg.norm(emb2, axis=1, keepdims=True) + 1e-8)
-        similarity_matrix = emb1_norm @ emb2_norm.T
-        cost_matrix = 1 - np.abs(similarity_matrix)
+    # Handle mismatched hidden dimensions: use the SMALLER hidden dim as the target
+    # and subsample the larger embedding to match
+    h1, h2 = emb1.shape[1], emb2.shape[1]
 
-    # Determine base and target (larger embedding dimension = base)
-    if emb1.shape[1] >= emb2.shape[1]:
-        base_model_is_first = True
-    else:
-        base_model_is_first = False
-        cost_matrix = cost_matrix.T
-        similarity_matrix = similarity_matrix.T
+    if h1 != h2:
+        # Different architectures — can't do embedding alignment with mismatched dims
+        # Skip alignment; CKA on Q/K will be computed without permutation/sign correction
+        return None, None, None
+
+    # Same hidden dimension — proceed with alignment
+    # Normalize embeddings for cosine similarity
+    emb1_norm = emb1 / (np.linalg.norm(emb1, axis=1, keepdims=True) + 1e-8)
+    emb2_norm = emb2 / (np.linalg.norm(emb2, axis=1, keepdims=True) + 1e-8)
+
+    # Compute on CPU (already normalized numpy arrays — no GPU needed for this size)
+    similarity_matrix = emb1_norm @ emb2_norm.T
+    cost_matrix = 1 - np.abs(similarity_matrix)
+
+    # Determine base: larger embedding dim = base (they're equal here since h1==h2)
+    base_model_is_first = True
 
     # LAP via Hungarian algorithm
     row_ind, col_ind = linear_sum_assignment(cost_matrix)
