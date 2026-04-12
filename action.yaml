@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "core_claim achieved: AUC=1.0, pAUC=1.0, TPR@1%FPR=1.0, positive sim=99.994%, negative sim=0%. Results match paper's core claim. Environment complete and validated."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
