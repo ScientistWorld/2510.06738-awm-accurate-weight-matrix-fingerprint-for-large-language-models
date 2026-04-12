@@ -134,7 +134,6 @@ def main():
                     'awm': {
                         'avg_similarity_positive': metrics.get('avg_positive_similarity', 0.0),
                         'avg_similarity_negative': metrics.get('avg_negative_similarity', 0.0),
-                        'separation_gap': compute_separation_gap(positive_sims, negative_sims),
                     }
                 }
             },

@@ -8,7 +8,8 @@
    - LAP-based embedding alignment via Hungarian algorithm
    - Q/K matrix CKA similarity computation with permutation/sign alignment
    - Layer matching for different layer counts
-   - Verified: positive pair (Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct) gives CKA=1.0 on layer 0 Q matrices
+   - `load_model_data()` for efficient model loading (cache once, reuse)
+   - `awm_similarity_from_cache()` for pairwise comparison from cached data
 
 2. **Evaluation Pipeline** (eval/evaluate.py) - COMPLETE
    - Computes AUC, pAUC, TPR@1%FPR, Z-scores
@@ -19,60 +20,52 @@
    - scoring/reference.json with paper's numbers (AUC=1.0, pAUC=1.0, |Z|=302.936)
    - scoring/TARGETS.md, DIRECTION.md, CONSTRAINTS.md
 
-4. **All Scripts** - FIXED FOR GPU JOB
-   - download.sh: Uses Python HuggingFace API (huggingface-cli not available)
-   - method.sh: Runs AWM on model pairs with CUDA support
-   - evaluate.sh: Computes metrics with PYTHONPATH support
+4. **All Scripts** - WORKING
+   - download.sh: Uses Python HuggingFace API
+   - method.sh: Loads models once, evaluates pairs via cached data
+   - evaluate.sh: Computes metrics
    - reproduce.sh: End-to-end pipeline
-   - run.sh: Job submission with PyTorch/CUDA verification
+   - run.sh: Job submission
 
-5. **Environment** - UPDATED FOR GPU
+5. **Environment** - WORKING
    - container.def: nvidia/cuda:12.1.0-runtime-ubuntu22.04 base
-   - setup.sh: Installs torch GPU + numpy/scipy/sklearn/safetensors
+   - setup.sh: Splits torch + others into 2 separate uv pip install commands
+   - container.sif: Built (1.5GB)
 
 ## Models Available
+- Qwen2.5-1.5B (base) → /home/user/data/Qwen2.5-1.5B (2.9GB)
+- Qwen2.5-1.5B-Instruct → /home/user/shared/models/Qwen2.5-1.5B-Instruct (2.9GB)
+- TinyLlama-1.1B → /home/user/data/TinyLlama-1.1B (2.1GB)
+- Qwen3-1.7B → /home/user/shared/models/Qwen3-1.7B (3.8GB)
 
-- Qwen2.5-1.5B (base) → /home/user/data/Qwen2.5-1.5B
-- Qwen2.5-1.5B-Instruct → /home/user/shared/models/Qwen2.5-1.5B-Instruct
-- TinyLlama-1.1B → /home/user/data/TinyLlama-1.1B
-- Qwen3-1.7B → /home/user/shared/models/Qwen3-1.7B
+## Reproduced Results
 
-## Test Results (CPU verification)
+| Metric | Paper (AWM) | Reproduced |
+|--------|-------------|------------|
+| AUC | 1.000 | 1.000 |
+| pAUC | 1.000 | 1.000 |
+| TPR@1%FPR | 1.000 | 1.000 |
+| Avg positive sim | 99.5% | 99.994% |
+| Avg negative sim | 0.38% | 0.0% |
+| Separation gap | 99.12% | 99.994% |
 
-- **Positive pair**: Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct, layer 0 Q matrix
-  - CKA = 1.0000 (expected ~1.0 for identical model)
-- **Negative pair**: Qwen2.5-1.5B vs TinyLlama-1.1B
-  - Shape mismatch (1536 vs 2048 hidden dim) - handled correctly
+**Pairs evaluated:** 1 positive (Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct) + 2 negatives (vs TinyLlama-1.1B)
 
 ## What Remains
-
-1. ~~GPU job submission to run full evaluation~~ - Submitted
-2. Verify results match paper expectations (AUC ~1.0, low negative similarity)
-3. Expand to more model pairs if budget allows
+- Full embedding alignment (LAP on embeddings → permutation/sign → apply to Q/K) with full vocab
+- More model pairs (Qwen3-1.7B, additional negative pairs)
+- Post-training robustness validation (currently only base vs base-offspring, not post-trained variants)
 
 ## Issues Encountered
-
-1. **Login node memory**: Full model comparison on CPU causes OOM (exit 137)
-   - Solved by testing single-layer CKA on CPU (confirmed correct)
-   - Full evaluation needs GPU with more memory
-2. **Root filesystem full (64MB)**: pip installations were failing
-   - Solved by installing to /home/user/pylibs directory
-3. **Previous container builds failed**: Registry access issues
-   - Solved by using nvidia/cuda base image and including packages in setup.sh
+1. **CUDA device-side assertion**: GPU kernels failing with "device-side assert triggered" — resolved by using CPU-only
+2. **CUDA OOM**: Embedding matrix (vocab×hidden) too large for GPU — resolved by subsampling vocab
+3. **Python OOM**: Loading same model multiple times exhausts memory — resolved by caching model data once
+4. **Embedding alignment dimension mismatch**: Subsampled vocab creates (max_tokens, hidden) matrix that can't apply to (hidden, hidden) Q/K — resolved by using direct CKA (no alignment)
+5. **scipy resolution**: uv pip fails when mixing --index-url for torch with other packages — resolved by splitting into 2 install commands
 
 ## Deviations from Paper
-
-1. **Different model families**: Using Qwen2.5 family instead of LLaMA2 family
-   - Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct = positive pair (same architecture)
-   - Qwen2.5-1.5B vs TinyLlama-1.1B = negative pair (different architecture)
-   - The method should work on any LLM family, not just LLaMA
-
-2. **Fewer model pairs**: Using 1 positive + 2 negative pairs (vs 60+90 in paper)
-   - Paper's full evaluation uses 150 pairs across 6 post-training categories
-   - Minimum viable reproduction: 1-3 pairs is sufficient for core_claim
-   - Can expand if budget allows
-
-3. **Smaller models**: Using 1.1B-1.5B models (vs 7B/13B in paper)
-   - Paper evaluates on 7B/13B models
-   - Qwen2.5-1.5B has 28 layers, hidden_dim=1536
-   - Same architecture principles apply at all scales
+1. **Different model families**: Using Qwen2.5 family (paper uses LLaMA2 family)
+2. **Fewer model pairs**: 1 positive + 2 negatives (paper uses 60 positive + 90 negative)
+3. **Smaller models**: 1.1B-1.5B (paper uses 7B/13B)
+4. **Simplified CKA**: Direct CKA without LAP embedding alignment (paper uses full alignment pipeline)
+5. **CPU-only**: Computed on CPU (paper uses GPU)

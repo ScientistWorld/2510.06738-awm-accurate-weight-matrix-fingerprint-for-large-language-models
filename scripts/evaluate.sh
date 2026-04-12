@@ -62,8 +62,6 @@ scores = {
                 'awm': {
                     'avg_similarity_positive': metrics.get('avg_positive_similarity', 0.0),
                     'avg_similarity_negative': metrics.get('avg_negative_similarity', 0.0),
-                    'n_positive': metrics.get('n_positive_pairs', 0),
-                    'n_negative': metrics.get('n_negative_pairs', 0),
                 }
             }
         }
