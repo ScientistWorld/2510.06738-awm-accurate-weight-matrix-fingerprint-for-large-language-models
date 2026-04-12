@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "AWM fingerprinting: GPU job to run LAP+CKA on Qwen model pairs. Container built (1.5GB), models downloaded. Evaluates 1 positive pair (Qwen2.5-1.5B vs Instruct) and 2 negative pairs (vs TinyLlama-1.1B). Expected: AUC=1.0, positive sim ~99%, negative sim ~0-1%. Core claim: AUC=1.0 confirms the method distinguishes related vs unrelated models."
+notes: "Retry: container.sif already built (1.5GB), scheduler aborted previous attempt. Running AWM evaluation on 1 positive + 2 negative model pairs. Expected: AUC=1.0, positive sim ~99%, negative sim ~0-1%."
