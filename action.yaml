@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: none
-notes: ""
+milestone: method_runs
+notes: "AWM fingerprinting: GPU job to run LAP+CKA on Qwen model pairs. Container built (1.5GB), models downloaded. Evaluates 1 positive pair (Qwen2.5-1.5B vs Instruct) and 2 negative pairs (vs TinyLlama-1.1B). Expected: AUC=1.0, positive sim ~99%, negative sim ~0-1%. Core claim: AUC=1.0 confirms the method distinguishes related vs unrelated models."
