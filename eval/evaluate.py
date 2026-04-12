@@ -107,12 +107,15 @@ def main():
     results = load_results(results_path)
     metrics = evaluate_pairs(results)
 
-    # Output
+    # Output raw metrics
     print(json.dumps(metrics, indent=2))
 
-    # Also save to scores.json format
+    # Also save to scores.json format (aligned with reference.json structure)
     scores_path = '/home/user/scoring/scores.json'
     os.makedirs(os.path.dirname(scores_path), exist_ok=True)
+
+    positive_sims = metrics.get('positive_similarities', [])
+    negative_sims = metrics.get('negative_similarities', [])
 
     scores = {
         'experiments': {
@@ -123,8 +126,6 @@ def main():
                         'pauc': metrics.get('pauc', 0.0),
                         'tpr_at_1pct_fpr': metrics.get('tpr_at_1pct_fpr', 0.0),
                         'avg_z_score': metrics.get('avg_z_score', 0.0),
-                        'avg_positive_similarity': metrics.get('avg_positive_similarity', 0.0),
-                        'avg_negative_similarity': metrics.get('avg_negative_similarity', 0.0),
                     }
                 }
             },
@@ -133,10 +134,15 @@ def main():
                     'awm': {
                         'avg_similarity_positive': metrics.get('avg_positive_similarity', 0.0),
                         'avg_similarity_negative': metrics.get('avg_negative_similarity', 0.0),
-                        'separation_gap': compute_separation_gap(
-                            metrics.get('positive_similarities', []),
-                            metrics.get('negative_similarities', [])
-                        ),
+                        'separation_gap': compute_separation_gap(positive_sims, negative_sims),
+                    }
+                }
+            },
+            'false_positive_risk': {
+                'results': {
+                    'awm': {
+                        'mean_negative_similarity': metrics.get('avg_negative_similarity', 0.0),
+                        'max_negative_similarity': float(max(negative_sims)) if negative_sims else 0.0,
                     }
                 }
             }

@@ -8,7 +8,8 @@ export UV_BREAK_SYSTEM_PACKAGES=1
 
 # Install Python packages needed for AWM fingerprinting
 # Install torch with CUDA support (GPU version for compute nodes)
-pip3 install --no-cache-dir \
+# Using uv for faster installation (pre-installed in container)
+uv pip install --system \
     torch \
     --index-url https://download.pytorch.org/whl/cu121 \
     numpy scipy scikit-learn safetensors huggingface_hub
