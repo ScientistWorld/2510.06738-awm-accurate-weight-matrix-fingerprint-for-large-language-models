@@ -1,0 +1,24 @@
+{
+  "experiments": {
+    "overall_classification": {
+      "results": {
+        "awm": {
+          "auc": 0.5,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_z_score": 0.0
+        }
+      }
+    },
+    "effectiveness_verification": {
+      "results": {
+        "awm": {
+          "avg_similarity_positive": 0.0,
+          "avg_similarity_negative": 0.0,
+          "n_positive": 1,
+          "n_negative": 2
+        }
+      }
+    }
+  }
+}
