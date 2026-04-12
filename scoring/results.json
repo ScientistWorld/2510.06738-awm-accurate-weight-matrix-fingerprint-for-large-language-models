@@ -6,7 +6,7 @@
     "avg_qk": 0.0,
     "avg_q": 0.0,
     "avg_k": 0.0,
-    "error": "CUDA out of memory. Tried to allocate 85.67 GiB. GPU 0 has a total capacity of 79.18 GiB of which 75.10 GiB is free. Including non-PyTorch memory, this process has 4.07 GiB memory in use. Of the allocated memory 3.47 GiB is allocated by PyTorch, and 5.87 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    "error": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
   },
   {
     "model1": "Qwen2.5-1.5B",
@@ -15,7 +15,7 @@
     "avg_qk": 0.0,
     "avg_q": 0.0,
     "avg_k": 0.0,
-    "error": "mat1 and mat2 shapes cannot be multiplied (9587x1536 and 2048x9587)"
+    "error": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
   },
   {
     "model1": "Qwen2.5-1.5B-Instruct",
@@ -24,6 +24,6 @@
     "avg_qk": 0.0,
     "avg_q": 0.0,
     "avg_k": 0.0,
-    "error": "mat1 and mat2 shapes cannot be multiplied (9587x1536 and 2048x9587)"
+    "error": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
   }
 ]
