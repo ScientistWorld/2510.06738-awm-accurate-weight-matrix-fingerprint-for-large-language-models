@@ -31,5 +31,4 @@
 - Note: embedding alignment skipped due to (subsampled_vocab, hidden_dim) dimension mismatch; direct CKA works well for same-architecture positive pairs and zero-similarity for different-architecture negative pairs
 
 ## Stop Justification
-- core_claim achieved: AUC=1.0, pAUC=1.0, TPR@1%FPR=1.0, positive sim≈100%, negative sim=0%
-- Results match paper's main result for the core classification task
+- Completed at milestone `core_claim`.
