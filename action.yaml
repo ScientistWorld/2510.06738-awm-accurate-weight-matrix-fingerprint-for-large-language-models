@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Retry: container.sif already built (1.5GB), scheduler aborted previous attempt. Running AWM evaluation on 1 positive + 2 negative model pairs. Expected: AUC=1.0, positive sim ~99%, negative sim ~0-1%."
+notes: "Fixed setup.sh: split into 2 uv pip installs to avoid scipy resolution failure from PyTorch index. GPU job: AWM on 1 positive + 2 negative pairs."

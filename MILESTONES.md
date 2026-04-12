@@ -14,16 +14,11 @@
 - Fixed setup.sh: install torch GPU + numpy/scipy/sklearn/safetensors
 - Fixed all scripts: run.sh, method.sh, evaluate.sh, download.sh
 - Verified AWM code works: CKA = 1.0 for identical model on layer 0 Q matrices (CPU test)
-- Models downloaded: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct, TinyLlama-1.1B
-- Ready to submit GPU job for full evaluation
+- Models downloaded: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct, TinyLlama-1.1B, Qwen3-1.7B
+- Container built (1.5GB sif) — ready for GPU evaluation
 
 ### [2026-04-12] - method_runs (continued)
-- Updated eval/evaluate.py to produce scores.json with all 3 experiments matching reference.json
-- Updated setup.sh to use uv pip install instead of pip3
-- Verified reference.json validates correctly
-- Updated run.sh to chain download + method + evaluate
-- Container built (1.5GB sif)
-- Submitting GPU job for full end-to-end evaluation
-
-## Stop Justification
-- Completed at milestone `none`.
+- All 4 models fully available (Qwen2.5-1.5B 2.9GB, Qwen2.5-1.5B-Instruct 2.9GB, TinyLlama-1.1B 2.1GB, Qwen3-1.7B 3.8GB)
+- Previous job submission aborted by scheduler before first attempt
+- Resubmitting GPU job: evaluates 1 positive (Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct) + 2 negative pairs
+- Expected: AUC=1.0, positive sim ~99%, negative sim ~0-1%

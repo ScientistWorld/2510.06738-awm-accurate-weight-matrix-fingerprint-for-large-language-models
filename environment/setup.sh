@@ -11,7 +11,9 @@ export UV_BREAK_SYSTEM_PACKAGES=1
 # Using uv for faster installation (pre-installed in container)
 uv pip install --system \
     torch \
-    --index-url https://download.pytorch.org/whl/cu121 \
+    --index-url https://download.pytorch.org/whl/cu121
+
+uv pip install --system \
     numpy scipy scikit-learn safetensors huggingface_hub
 
 echo "Setup complete - AWM dependencies installed"
