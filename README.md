@@ -316,14 +316,12 @@ For a scientist reproducing this: use any available open-source LLM models. The 
 
 </details>
 
+### Iteration 1: MiniMax-M2.7
+- **Milestone**: `method_runs` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
 
----
-
-# Reproduction Milestones
-
-**Current: method_runs**
-
-## Progress Log
+<details>
+<summary>Progress Log</summary>
 
 ### [2026-04-10] - none
 - Paper analyzed: AWM (Accurate Weight-Matrix Fingerprint for LLMs)
@@ -335,7 +333,25 @@ For a scientist reproducing this: use any available open-source LLM models. The 
 - Fixed setup.sh: install torch GPU + numpy/scipy/sklearn/safetensors
 - Fixed all scripts: run.sh, method.sh, evaluate.sh, download.sh
 - Verified AWM code works: CKA = 1.0 for identical model on layer 0 Q matrices (CPU test)
-- Models downloaded: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct, TinyLlama-1.1B, Qwen3-1.7B
+- Models downloaded: Qwen2.5-1.5B, Qwen2.5-1.5B-Instruct, TinyLlama-1.1B
 - Ready to submit GPU job for full evaluation
 
+### [2026-04-12] - method_runs (continued)
+- Updated eval/evaluate.py to produce scores.json with all 3 experiments matching reference.json
+- Updated setup.sh to use uv pip install instead of pip3
+- Verified reference.json validates correctly
+- Updated run.sh to chain download + method + evaluate
+- Container built (1.5GB sif)
+- Submitting GPU job for full end-to-end evaluation
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: method_runs**
+
 ## Stop Justification
+- Completed at milestone `none`.

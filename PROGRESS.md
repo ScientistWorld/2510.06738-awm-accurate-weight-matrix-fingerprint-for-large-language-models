@@ -46,7 +46,7 @@
 
 ## What Remains
 
-1. GPU job submission to run full evaluation
+1. ~~GPU job submission to run full evaluation~~ - Submitted
 2. Verify results match paper expectations (AUC ~1.0, low negative similarity)
 3. Expand to more model pairs if budget allows
 
