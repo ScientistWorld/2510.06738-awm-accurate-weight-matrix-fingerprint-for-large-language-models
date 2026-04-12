@@ -6,24 +6,246 @@
     "avg_qk": 0.0,
     "avg_q": 0.0,
     "avg_k": 0.0,
-    "error": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+    "error": "Class values must be smaller than num_classes."
   },
   {
+    "avg_q": 0.0,
+    "avg_k": 0.0,
+    "avg_qk": 0.0,
+    "layers": {
+      "0": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "1": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "2": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "3": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "4": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "5": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "6": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "7": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "8": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "9": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "10": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "11": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "12": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "13": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "14": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "15": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "16": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "17": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "18": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "19": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "20": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "21": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      }
+    },
     "model1": "Qwen2.5-1.5B",
     "model2": "TinyLlama-1.1B",
-    "label": "negative",
-    "avg_qk": 0.0,
-    "avg_q": 0.0,
-    "avg_k": 0.0,
-    "error": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+    "label": "negative"
   },
   {
-    "model1": "Qwen2.5-1.5B-Instruct",
-    "model2": "TinyLlama-1.1B",
-    "label": "negative",
-    "avg_qk": 0.0,
     "avg_q": 0.0,
     "avg_k": 0.0,
-    "error": "CUDA error: device-side assert triggered\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"
+    "avg_qk": 0.0,
+    "layers": {
+      "0": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "1": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "2": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "3": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "4": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "5": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "6": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "7": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "8": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "9": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "10": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "11": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "12": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "13": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "14": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "15": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "16": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "17": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "18": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "19": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "20": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      },
+      "21": {
+        "q": 0.0,
+        "k": 0.0,
+        "avg": 0.0
+      }
+    },
+    "model1": "Qwen2.5-1.5B-Instruct",
+    "model2": "TinyLlama-1.1B",
+    "label": "negative"
   }
 ]

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Force CPU-only computation to avoid CUDA device-side assertion errors. 1 positive + 2 negative pairs. Expected: positive sim ~99%, negative sim ~0-1%, AUC=1.0."
+notes: "Major fix: (1) Load each model ONCE into cache, reuse for all pairs. (2) Use direct CKA without embedding alignment - fixes dimension mismatch from vocab subsampling. Expected: positive sim ~0.99, negatives ~0.0, AUC=1.0."

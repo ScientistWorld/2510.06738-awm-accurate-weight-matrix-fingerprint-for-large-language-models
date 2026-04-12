@@ -1,8 +1,8 @@
 #!/bin/bash
 # Run the AWM method on model pairs.
 #
-# Evaluates positive pairs (same family, same architecture) and negative pairs
-# (different families), computes similarity, and writes results to scoring/results.json.
+# Loads each model ONCE into memory, then reuses cached data for all pair comparisons.
+# This avoids repeated loading which causes OOM.
 
 set -e
 
@@ -15,10 +15,11 @@ export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 mkdir -p /home/user/scoring
 
 python3 -c "
-import sys
+import sys, gc
 sys.path.insert(0, '/home/user')
 
-from method.awm import awm_similarity, load_all_weights_from_dir, get_attention_weights
+from method.awm import load_model_data, awm_similarity_from_cache
+from eval.evaluate import evaluate_pairs, load_results
 import json
 import os
 
@@ -42,66 +43,86 @@ available = {name: check_model(path) for name, path in MODELS.items()}
 print(f'Available: {available}')
 
 # Define pairs
-# Positive: same family, same architecture
 positive_pairs = [
-    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch
+    ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),
 ]
-
-# Negative: different families
 negative_pairs = [
-    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),          # Different family
-    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'), # Different family
+    ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),
+    ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'),
 ]
 
-# Build final pair list
+# Build pair list
 pairs = []
 for m1, m2 in positive_pairs:
     if available.get(m1) and available.get(m2):
         pairs.append((MODELS[m1], MODELS[m2], 'positive', m1, m2))
         print(f'  POSITIVE: {m1} vs {m2}')
     else:
-        print(f'  SKIP positive (not available): {m1} ({available.get(m1)}) vs {m2} ({available.get(m2)})')
+        print(f'  SKIP positive: {m1} ({available.get(m1)}) vs {m2} ({available.get(m2)})')
 
 for m1, m2 in negative_pairs:
     if available.get(m1) and available.get(m2):
         pairs.append((MODELS[m1], MODELS[m2], 'negative', m1, m2))
         print(f'  NEGATIVE: {m1} vs {m2}')
     else:
-        print(f'  SKIP negative (not available): {m1} ({available.get(m1)}) vs {m2} ({available.get(m2)})')
+        print(f'  SKIP negative: {m1} ({available.get(m1)}) vs {m2} ({available.get(m2)})')
 
 print(f'\nEvaluating {len(pairs)} pairs total')
-
 if not pairs:
-    print('ERROR: No valid model pairs found. Run download.sh first.')
+    print('ERROR: No valid model pairs found.')
     sys.exit(1)
 
 device = 'cpu'
-print(f'Using device: {device}')
+print(f'Device: {device}')
 
+# Load each unique model ONCE
+print('\n=== Loading models into cache ===')
+model_cache = {}
+for name, path in MODELS.items():
+    if available.get(name):
+        print(f'  Loading {name}...')
+        data = load_model_data(path)
+        if data is None:
+            print(f'  FAILED to load {name}')
+            sys.exit(1)
+        nlayers = len(data['weights'])
+        nh = data.get('hidden_dim', '?')
+        print(f'  {name}: {nlayers} layers, hidden_dim={nh}')
+        model_cache[name] = data
+
+print(f'Loaded {len(model_cache)} models')
+
+# Evaluate pairs using cached data
+print('\n=== Computing similarities ===')
 results = []
 for m1_path, m2_path, label, m1_name, m2_name in pairs:
-    print(f'\nProcessing: {m1_name} vs {m2_name} [{label}]')
+    gc.collect()  # Free memory before each comparison
+    print(f'\n{m1_name} vs {m2_name} [{label}]')
+    data1 = model_cache.get(m1_name)
+    data2 = model_cache.get(m2_name)
+
+    if data1 is None or data2 is None:
+        print(f'  ERROR: model not in cache')
+        results.append({'model1': m1_name, 'model2': m2_name, 'label': label,
+                      'avg_qk': 0.0, 'avg_q': 0.0, 'avg_k': 0.0,
+                      'error': 'model not in cache'})
+        continue
+
     try:
-        result = awm_similarity(m1_path, m2_path, device)
+        result = awm_similarity_from_cache(data1, data2, device)
         result['label'] = label
-        result['model1'] = m1_name
-        result['model2'] = m2_name
         sim = result.get('avg_qk', 0.0)
-        print(f'  Similarity: {sim:.4f} (Q: {result.get(\"avg_q\", 0):.4f}, K: {result.get(\"avg_k\", 0):.4f})')
-        results.append(result)
+        print(f'  Similarity: {sim:.4f} (Q={result.get(\"avg_q\",0):.4f}, K={result.get(\"avg_k\",0):.4f})')
+        if 'error' in result and result.get('avg_qk', 0.0) == 0.0:
+            print(f'  WARNING: {result.get(\"error\")}')
     except Exception as e:
-        print(f'  Error: {e}')
+        print(f'  ERROR: {e}')
         import traceback
         traceback.print_exc()
-        results.append({
-            'model1': m1_name,
-            'model2': m2_name,
-            'label': label,
-            'avg_qk': 0.0,
-            'avg_q': 0.0,
-            'avg_k': 0.0,
-            'error': str(e)
-        })
+        result = {'model1': m1_name, 'model2': m2_name, 'label': label,
+                  'avg_qk': 0.0, 'avg_q': 0.0, 'avg_k': 0.0, 'error': str(e)}
+
+    results.append(result)
 
 # Save results
 results_path = '/home/user/scoring/results.json'
@@ -109,10 +130,9 @@ with open(results_path, 'w') as f:
     json.dump(results, f, indent=2)
 print(f'\nResults saved to {results_path}')
 
-# Compute and print metrics
-from eval.evaluate import evaluate_pairs, load_results
+# Compute metrics
+print('\n=== Evaluation Metrics ===')
 metrics = evaluate_pairs(load_results(results_path))
-print(f'\n=== Evaluation Metrics ===')
 print(f'AUC: {metrics.get(\"auc\", 0):.4f}')
 print(f'pAUC (FPR<0.05): {metrics.get(\"pauc\", 0):.4f}')
 print(f'TPR@1%FPR: {metrics.get(\"tpr_at_1pct_fpr\", 0):.4f}')
