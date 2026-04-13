@@ -388,6 +388,3 @@ For a scientist reproducing this: use any available open-source LLM models. The 
 # Reproduction Milestones
 
 **Current: method_runs**
-
-## Stop Justification
-- Completed at milestone `method_runs`.
