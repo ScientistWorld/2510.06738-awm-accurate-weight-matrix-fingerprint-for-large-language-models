@@ -1,10 +1,11 @@
 #!/bin/bash
 # End-to-end reproduction script for AWM.
 #
-# Downloads models (if missing), runs AWM similarity computation,
+# Verifies model artifacts are present, runs AWM similarity computation,
 # and evaluates results to produce scores.json.
 #
-# Assumes: Container is built, HuggingFace cache accessible.
+# Assumes: Container is built and scripts/download.sh has already been run on
+# an internet-enabled node. Compute nodes do not have internet access.
 # Run: bash scripts/reproduce.sh
 
 set -e
@@ -16,10 +17,29 @@ echo "AWM: Accurate Weight-Matrix Fingerprint"
 echo "End-to-End Reproduction"
 echo "============================================"
 
-# Download any missing models
+# Verify required models are present. Downloads must happen before submission.
 echo ""
-echo "=== Step 1: Download models ==="
-bash scripts/download.sh
+echo "=== Step 1: Verify model artifacts ==="
+missing=0
+for model_dir in \
+    /home/user/data/Qwen2.5-1.5B \
+    /home/user/shared/models/Qwen2.5-1.5B-Instruct \
+    /home/user/shared/models/Qwen3-1.7B \
+    /home/user/data/TinyLlama-1.1B-intermediate \
+    /home/user/data/TinyLlama-1.1B
+do
+    if find "$model_dir" -maxdepth 1 \( -name "*.safetensors" -o -name "*.bin" \) -print -quit 2>/dev/null | grep -q .; then
+        echo "  [OK] $model_dir"
+    else
+        echo "  [MISSING] $model_dir"
+        missing=1
+    fi
+done
+
+if [ "$missing" -ne 0 ]; then
+    echo "Required model files are missing. Run scripts/download.sh on an internet-enabled node before submitting compute jobs."
+    exit 1
+fi
 
 # Run the method
 echo ""

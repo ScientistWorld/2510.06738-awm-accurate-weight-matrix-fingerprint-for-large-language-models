@@ -8,13 +8,13 @@ All metrics are computed on a dataset of model pairs (positive = related, negati
 
 1. **AUC (Area Under ROC Curve)**: Area under the receiver operating characteristic curve. Range [0, 1], higher is better. Perfect discrimination = 1.0.
 
-2. **pAUC (Partial AUC)**: AUC restricted to FPR < 0.05. Range [0, 0.05], higher is better. Measures discrimination at very low false positive rates.
+2. **pAUC (Partial AUC)**: AUC restricted to FPR < 0.05 and normalized by the 0.05 FPR interval. Range [0, 1], higher is better. Measures discrimination at very low false positive rates.
 
 3. **TPR@1%FPR (True Positive Rate at 1% False Positive Rate)**: The probability of correctly identifying a related pair when operating at a 1% false positive rate. Range [0, 1], higher is better.
 
 ### Similarity Score Metrics
 
-4. **Similarity (%)**: The raw similarity score between a model pair. Range [0, 100], where 100 means identical weights. Related pairs should score high (~99-100%), independent pairs should score near zero.
+4. **Similarity (%)**: The raw similarity score between a model pair. Range [0, 100], where 100 is maximum similarity. Related pairs should score high (~99-100%), independent pairs should score near zero.
 
 5. **|Z| (Absolute Z-Score)**: How many standard deviations a positive pair's similarity is above the mean of negative pairs. Higher is better (more separable).
 
