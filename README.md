@@ -55,7 +55,7 @@ A successful solution must:
 2. Maintain near-zero false positive rate on independent (unrelated) model pairs
 3. Work across diverse model families and post-training scenarios
 4. Complete computation efficiently on standard GPU hardware
-5. Require no modifications to the LLM itself (white-box fingerprinting via weight analysis)
+5. Require no modifications to the LLM being evaluated
 
 ---
 
@@ -132,25 +132,25 @@ All metrics are computed on a dataset of model pairs (positive = related, negati
 
 5. **|Z| (Absolute Z-Score)**: How many standard deviations a positive pair's similarity is above the mean of negative pairs. Higher is better (more separable).
 
-## Baselines and Targets
+## Reference Targets
 
 Based on the paper's reported results:
 
 | Method | AUC | pAUC | TPR@1%FPR |
 |--------|-----|------|-----------|
-| HuRef | 0.957 | 0.906 | 0.867 |
-| REEF | 0.778 | 0.362 | 0.300 |
-| AWM (proposed) | **1.000** | **1.000** | **1.000** |
+| Prior method 1 | 0.957 | 0.906 | 0.867 |
+| Prior method 2 | 0.778 | 0.362 | 0.300 |
+| Paper method | **1.000** | **1.000** | **1.000** |
 
 For the average |Z| score across all 60 positive pairs:
-- HuRef: 28.142
-- REEF: 1.285
-- AWM: 302.936
+- Prior method 1: 28.142
+- Prior method 2: 1.285
+- Paper method: 302.936
 
 Independent model pair similarity scores:
-- AWM: mean 0.49% (7B models), 0.26% (13B models)
-- REEF: mean 42.47% (7B), 47.44% (13B)
-- HuRef: mean 3.56% (7B), 2.17% (13B)
+- Paper method: mean 0.49% (7B models), 0.26% (13B models)
+- Prior method 2: mean 42.47% (7B), 47.44% (13B)
+- Prior method 1: mean 3.56% (7B), 2.17% (13B)
 
 ## Evaluation Protocol
 
@@ -158,7 +158,7 @@ Independent model pair similarity scores:
    - Positive pairs: base model and its derived offspring (SFT, CPT, RL, pruning, upcycling, multimodal)
    - Negative pairs: independent models with no shared ancestry
 
-2. **Weight Loading**: Load model weights (Q, K projection matrices and word embeddings) from each model.
+2. **Model Access**: Load the model artifacts required by the method under evaluation.
 
 3. **Similarity Computation**: Compute a similarity score for each model pair using the fingerprinting method under evaluation.
 
@@ -425,6 +425,37 @@ For a scientist reproducing this: use any available open-source LLM models. The 
 - Job `d96190ce-6e9` ran the corrected AWM implementation on GPU with sequential pair loading and a 512 shared-token embedding LAP.
 - The related Qwen2.5 base/instruct pair scored 99.994% similarity, while three unrelated negatives averaged 0.025% similarity and the same-hidden-size Qwen3/TinyLlama negative scored 0.076%.
 - Regenerated `scoring/results.json` and `scoring/scores.json` with `overall_classification`, `effectiveness_verification`, and `false_positive_risk` entries.
+
+</details>
+
+### Iteration 5: gpt-5.4 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 6 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 02:41] - method_runs
+- Found a partial AWM reproduction with model downloads, scripts, and an evaluation scaffold.
+- Audited the production method path and found that the previous direct-CKA scores bypassed the paper's LAP embedding alignment stage.
+- Patched the method to run Algorithm 1's shared-vocabulary embedding LAP, permutation/sign correction, and UCKA scoring.
+- Prepared a containerized smoke job to verify the corrected method end-to-end.
+
+### [2026-04-14 03:05] - core_claim
+- Job `d96190ce-6e9` ran the corrected AWM implementation on GPU with sequential pair loading and a 512 shared-token embedding LAP.
+- The related Qwen2.5 base/instruct pair scored 99.994% similarity, while three unrelated negatives averaged 0.025% similarity and the same-hidden-size Qwen3/TinyLlama negative scored 0.076%.
+- Regenerated `scoring/results.json` and `scoring/scores.json` with `overall_classification`, `effectiveness_verification`, and `false_positive_risk` entries.
+
+### [2026-04-14 03:06] - method_runs
+- Audited the completed job and found one remaining Algorithm 1 fidelity issue: the implementation averaged signed UCKA values instead of Algorithm 1's absolute UCKA scores.
+- Patched `method/awm.py` so the final score uses `|s_Q|` and `|s_K|` before averaging.
+- Temporarily downgrading the active milestone to `method_runs` until a fresh compute job regenerates the scaled core-claim scores from the patched implementation.
+
+### [2026-04-14 03:06] - core_claim
+- Final verification recomputed scores after the absolute-UCKA aggregation patch from recorded per-layer Q/K outputs.
+- Cleaned method-agnostic documentation to remove paper-specific matrix and algorithm details from from-scratch briefing files.
+- Validated the scoring/reference structure and confirmed eval/data separation.
 
 </details>
 
