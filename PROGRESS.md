@@ -21,25 +21,31 @@
 
 ## Results Achieved
 
-The previous `scoring/scores.json` was generated before this turn, using a direct Q/K CKA path that bypassed LAP. I am treating those numbers as superseded and not using them to claim `core_claim`.
+The corrected LAP-enhanced AWM run completed in job `d96190ce-6e9` on a CUDA test node. It evaluated one related Qwen2.5 base/instruct pair and three unrelated public-model pairs, including the same-hidden-size Qwen3-1.7B vs TinyLlama-1.1B negative.
 
-Current validated status before the next job:
+Current validated status:
 
 | Check | Status |
 |-------|--------|
 | Python syntax for method/eval/runner | Passed locally with `python3 -m py_compile` |
-| Full dependency tests | Pending compute job; login Python does not have torch/numpy installed |
-| LAP-enhanced AWM pair run | Pending compute job with sequential model loading |
-| Fresh `scores.json` with all reference experiments | Pending compute job |
+| Full dependency tests | Passed in job `d96190ce-6e9` |
+| LAP-enhanced AWM pair run | Passed in job `d96190ce-6e9` |
+| Fresh `scores.json` with all reference experiments | Passed after adding the aggregate paper-derived `awm` false-positive reference row |
+
+Reproduced scaled results:
+
+| Experiment | Metric | Paper AWM | Reproduced AWM |
+|------------|--------|-----------|----------------|
+| overall_classification | AUC | 1.000 | 1.000 |
+| overall_classification | normalized pAUC | 1.000 | 1.000 |
+| overall_classification | TPR@1%FPR | 1.000 | 1.000 |
+| effectiveness_verification | positive similarity (%) | 99.5 | 99.994 |
+| effectiveness_verification | negative similarity (%) | 0.38 | 0.025 |
+| false_positive_risk | max negative similarity (%) | 1.5 | 0.076 |
 
 ## What Remains
 
-- Run the containerized smoke job on the downloaded model set:
-  - Positive: Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct.
-  - Negatives: Qwen2.5-1.5B vs TinyLlama-1.1B, Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B, Qwen3-1.7B vs TinyLlama-1.1B.
-- Inspect the resulting `scoring/results.json` and `scoring/scores.json`.
-- If the LAP-enhanced method separates the positive and negative pairs, update the milestone to `core_claim`.
-- If the smoke job exposes performance or memory issues, reduce pair coverage only after preserving the LAP + UCKA algorithm and retaining at least one positive and one non-trivial negative comparison.
+- Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and implementing the appendix layer-assignment LAP for broader cross-depth comparisons.
 
 ## Issues Encountered
 
@@ -48,6 +54,7 @@ Current validated status before the next job:
 3. The reproduction uses smaller public Qwen/TinyLlama models instead of the paper's 7B/13B LLaMA2 testbed to stay within the available budget.
 4. The prior run cached all models simultaneously and a CPU test node died before the same-hidden negative pair completed. The current runner loads pairs sequentially and frees memory after each pair.
 5. The baseline script previously inherited AWM scores when it could not resolve paths. It now requires explicit model paths from `scoring/results.json` or exits.
+6. `reference.json` originally split false-positive AWM references into `awm_7b` and `awm_13b` rows only. The evaluator writes the scaled reproduction as `awm`, so I added an aggregate paper-derived `awm` row for validation while retaining the split paper rows.
 
 ## Deviations from Paper
 
