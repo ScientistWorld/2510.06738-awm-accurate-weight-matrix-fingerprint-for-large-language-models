@@ -78,36 +78,32 @@ if not os.path.exists(results_file):
     print('Run scripts/method.sh first to generate results.')
     sys.exit(1)
 
-# Load positive/negative pairs from results
+# Load positive/negative pairs from results. Baseline entries must come from
+# recomputing the baseline; do not inherit AWM similarity scores on path errors.
 with open(results_file) as f:
     results = json.load(f)
 
 # Run baseline (biased CKA) on the same pairs
 baseline_results = []
 for r in results:
-    m1_path = os.path.join(SHARED_MODELS, r.get('model1', ''))
-    m2_path = os.path.join(SHARED_MODELS, r.get('model2', ''))
+    m1_full = r.get('model1_path')
+    m2_full = r.get('model2_path')
+    if not (m1_full and os.path.isdir(m1_full)):
+        m1_full = os.path.join(SHARED_MODELS, r.get('model1', ''))
+    if not (m2_full and os.path.isdir(m2_full)):
+        m2_full = os.path.join(SHARED_MODELS, r.get('model2', ''))
 
-    # Try to reconstruct full path
-    m1_full = None
-    m2_full = None
-    for candidate in [
-        os.path.join(SHARED_MODELS, r.get('model1', '')),
-    ]:
-        if os.path.isdir(candidate):
-            m1_full = candidate
-        if os.path.isdir(os.path.join(SHARED_MODELS, r.get('model2', ''))):
-            m2_full = os.path.join(SHARED_MODELS, r.get('model2', ''))
-
-    if m1_full and m2_full:
+    if os.path.isdir(m1_full) and os.path.isdir(m2_full):
         try:
             sim = compute_baseline_similarity(m1_full, m2_full, device)
             print(f'Baseline: {r[\"model1\"]} vs {r[\"model2\"]} = {sim:.4f}')
             baseline_results.append({'label': r['label'], 'similarity': sim})
         except Exception as e:
             print(f'Error: {e}')
+            sys.exit(1)
     else:
-        baseline_results.append({'label': r['label'], 'similarity': r.get('avg_qk', 0.0)})
+        print(f'Could not resolve baseline paths for {r.get(\"model1\")} vs {r.get(\"model2\")}')
+        sys.exit(1)
 
 # Save baseline results
 with open('/home/user/scoring/baseline_results.json', 'w') as f:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run AWM method with 1 positive pair and 3 negative pairs."""
+"""Run AWM method with a scaled positive/negative model-pair panel."""
 
 import sys, gc
 sys.path.insert(0, '/home/user')
@@ -59,57 +59,56 @@ if not pairs:
     print('ERROR: No valid model pairs found.')
     sys.exit(1)
 
-device = 'cuda' if torch.cuda.is_available() else 'cpu'
+device = os.environ.get('AWM_DEVICE')
+if not device:
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(f'Device: {device}')
-
-print('\n=== Loading models into cache ===')
-model_cache = {}
-for name, path in MODELS.items():
-    if available.get(name):
-        print(f'  Loading {name}...', flush=True)
-        data = load_model_data(path)
-        gc.collect()
-        if data is None:
-            print(f'  FAILED to load {name}')
-            sys.exit(1)
-        nlayers = len(data['weights'])
-        nh = data.get('hidden_dim', '?')
-        print(f'  {name}: {nlayers} layers, hidden_dim={nh}')
-        model_cache[name] = data
-
-gc.collect()
-print(f'Loaded {len(model_cache)} models')
+print(f'Max shared tokens for embedding LAP: {os.environ.get("AWM_MAX_SHARED_TOKENS", "1000")}')
 
 print('\n=== Computing similarities ===')
 results = []
+errors = []
 for m1_path, m2_path, label, m1_name, m2_name in pairs:
     gc.collect()
     print(f'\n{m1_name} vs {m2_name} [{label}]', flush=True)
-    data1 = model_cache.get(m1_name)
-    data2 = model_cache.get(m2_name)
-
-    if data1 is None or data2 is None:
-        print(f'  ERROR: model not in cache')
-        results.append({'model1': m1_name, 'model2': m2_name, 'label': label,
-                      'avg_qk': 0.0, 'avg_q': 0.0, 'avg_k': 0.0,
-                      'error': 'model not in cache'})
-        continue
+    data1 = None
+    data2 = None
 
     try:
+        print(f'  Loading {m1_name}...', flush=True)
+        data1 = load_model_data(m1_path)
+        print(f'  Loading {m2_name}...', flush=True)
+        data2 = load_model_data(m2_path)
+        if data1 is None or data2 is None:
+            raise RuntimeError('failed to load model data')
+        print(
+            f'  {m1_name}: {len(data1["weights"])} layers, hidden_dim={data1.get("hidden_dim", "?")}; '
+            f'{m2_name}: {len(data2["weights"])} layers, hidden_dim={data2.get("hidden_dim", "?")}',
+            flush=True,
+        )
         print(f'  Computing similarity...', flush=True)
         result = awm_similarity_from_cache(data1, data2, device)
         print(f'  Done computing similarity', flush=True)
+        if 'error' in result:
+            raise RuntimeError(result['error'])
         result['label'] = label
+        result['model1_path'] = m1_path
+        result['model2_path'] = m2_path
         sim = result.get('avg_qk', 0.0)
         print(f'  Similarity: {sim:.4f} (Q={result.get("avg_q",0):.4f}, K={result.get("avg_k",0):.4f})')
-        if 'error' in result and result.get('avg_qk', 0.0) == 0.0:
-            print(f'  WARNING: {result.get("error")}')
     except Exception as e:
         print(f'  ERROR: {e}')
         import traceback
         traceback.print_exc()
-        result = {'model1': m1_name, 'model2': m2_name, 'label': label,
-                  'avg_qk': 0.0, 'avg_q': 0.0, 'avg_k': 0.0, 'error': str(e)}
+        errors.append(f'{m1_name} vs {m2_name}: {e}')
+    finally:
+        del data1, data2
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+    if errors:
+        break
 
     results.append(result)
 
@@ -117,6 +116,12 @@ results_path = '/home/user/scoring/results.json'
 with open(results_path, 'w') as f:
     json.dump(results, f, indent=2)
 print(f'\nResults saved to {results_path}')
+
+if errors:
+    print('\nEncountered pair computation errors:')
+    for err in errors:
+        print(f'  - {err}')
+    sys.exit(1)
 
 print('\n=== Evaluation Metrics ===')
 metrics = evaluate_pairs(load_results(results_path))

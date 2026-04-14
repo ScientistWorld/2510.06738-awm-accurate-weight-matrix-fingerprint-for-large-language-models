@@ -4,7 +4,7 @@
 Discriminating related (derived) from unrelated (independent) LLM model pairs.
 
 - **Metric**: AUC (higher is better), range [0, 1]
-- **Metric**: pAUC at FPR < 0.05 (higher is better), range [0, 0.05]
+- **Metric**: normalized pAUC at FPR < 0.05 (higher is better), range [0, 1]
 - **Metric**: TPR@1%FPR (higher is better), range [0, 1]
 - **Evaluation**: Compute ROC curve from similarity scores of positive and negative pairs; report AUC, pAUC, TPR at 1% FPR
 

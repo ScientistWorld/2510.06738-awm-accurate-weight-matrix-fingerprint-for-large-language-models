@@ -9,11 +9,13 @@ cd /home/user
 export HF_HOME=/home/user/shared/hf_cache
 export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
 export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
+export AWM_MAX_SHARED_TOKENS="${AWM_MAX_SHARED_TOKENS:-512}"
 
 echo "=========================================="
 echo "AWM Evaluation Job - Start"
 echo "=========================================="
 echo "Date: $(date)"
+echo "AWM_MAX_SHARED_TOKENS=${AWM_MAX_SHARED_TOKENS}"
 
 mkdir -p /home/user/scoring
 

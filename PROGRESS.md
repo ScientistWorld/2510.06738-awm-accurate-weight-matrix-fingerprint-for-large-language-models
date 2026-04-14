@@ -16,6 +16,7 @@
 3. **Scripts and environment** are ready for a smoke job:
    - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
    - `scripts/method.sh` calls `scripts/run_awm.py`.
+   - `scripts/run_awm.py` now loads each model pair sequentially, records model paths for honest baseline recomputation, and fails on pair errors rather than converting them to zero-similarity scores.
    - `environment/setup.sh` installs torch, numpy, scipy, scikit-learn, safetensors, and huggingface_hub using `uv pip install --system`.
 
 ## Results Achieved
@@ -28,7 +29,8 @@ Current validated status before the next job:
 |-------|--------|
 | Python syntax for method/eval/runner | Passed locally with `python3 -m py_compile` |
 | Full dependency tests | Pending compute job; login Python does not have torch/numpy installed |
-| LAP-enhanced AWM pair run | Pending compute job |
+| LAP-enhanced AWM pair run | Pending compute job with sequential model loading |
+| Fresh `scores.json` with all reference experiments | Pending compute job |
 
 ## What Remains
 
@@ -37,16 +39,18 @@ Current validated status before the next job:
   - Negatives: Qwen2.5-1.5B vs TinyLlama-1.1B, Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B, Qwen3-1.7B vs TinyLlama-1.1B.
 - Inspect the resulting `scoring/results.json` and `scoring/scores.json`.
 - If the LAP-enhanced method separates the positive and negative pairs, update the milestone to `core_claim`.
-- If the smoke job exposes performance or memory issues, reduce shared-token count or pair coverage while preserving the LAP + UCKA algorithm.
+- If the smoke job exposes performance or memory issues, reduce pair coverage only after preserving the LAP + UCKA algorithm and retaining at least one positive and one non-trivial negative comparison.
 
 ## Issues Encountered
 
 1. The existing implementation had dead LAP code: production paths passed `None` into Q/K scoring and therefore ran direct CKA rather than Algorithm 1. This was fixed in this turn.
 2. Local Python is intentionally minimal and lacks torch/numpy, so full tests must run through the compute container.
 3. The reproduction uses smaller public Qwen/TinyLlama models instead of the paper's 7B/13B LLaMA2 testbed to stay within the available budget.
+4. The prior run cached all models simultaneously and a CPU test node died before the same-hidden negative pair completed. The current runner loads pairs sequentially and frees memory after each pair.
+5. The baseline script previously inherited AWM scores when it could not resolve paths. It now requires explicit model paths from `scoring/results.json` or exits.
 
 ## Deviations from Paper
 
 1. **Model scale and families**: Current smoke evaluation uses 1.1B-1.7B public models instead of the paper's 7B/13B LLaMA2-centered benchmark.
 2. **Pair count**: Current smoke evaluation covers 1 positive and 3 negative pairs rather than 60 positive and 90 negative pairs.
-3. **Shared-token cap**: The LAP step caps shared vocabulary tokens at 5000 for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.
+3. **Shared-token cap**: The LAP step is configurable via `AWM_MAX_SHARED_TOKENS`; the pending smoke job uses 512 shared tokens for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.

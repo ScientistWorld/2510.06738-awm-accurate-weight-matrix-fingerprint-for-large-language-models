@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: ""
+notes: "Smoke-test the corrected AWM Algorithm 1 path with sequential pair loading, 512 shared-token LAP, Q/K UCKA scoring, and fresh scores.json covering all reference experiments."

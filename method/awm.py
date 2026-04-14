@@ -589,7 +589,8 @@ def _alignment_from_model_data(data1: Dict, data2: Dict, device: str = 'cpu'):
     if emb1 is None or emb2 is None or not vocab1 or not vocab2:
         return None, None, None
 
-    _, idx1, idx2 = find_overlapping_vocab(vocab1, vocab2, max_tokens=5000)
+    max_tokens = int(os.environ.get('AWM_MAX_SHARED_TOKENS', '1000'))
+    _, idx1, idx2 = find_overlapping_vocab(vocab1, vocab2, max_tokens=max_tokens)
     if not idx1 or not idx2:
         return None, None, None
 
