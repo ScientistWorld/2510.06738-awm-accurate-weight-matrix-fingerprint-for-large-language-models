@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Rerun AWM after tokenizer.model and asymmetric-LAP fixes, expanding the scaled panel to 2 positive and 5 negative pairs with the newly cached TinyLlama base checkpoint."
+notes: "Retry expanded AWM validation after pinning setup dependencies to avoid the prior PyTorch install timeout; runs the 2-positive/5-negative scaled panel."

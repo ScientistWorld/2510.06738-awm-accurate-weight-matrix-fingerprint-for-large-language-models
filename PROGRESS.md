@@ -63,6 +63,7 @@ Reproduced scaled results:
 8. The shared model directory is read-only in this session, so the added TinyLlama base checkpoint was cached under workspace `data/` rather than `/home/user/shared/models`.
 9. The vocabulary loader previously did not support SentencePiece-only `tokenizer.model` files despite the docstring; it now supports them when `sentencepiece` is installed.
 10. The embedding LAP alignment previously disabled itself when the first model had the smaller hidden dimension; it now aligns from the larger embedding space to the smaller one and records the model order.
+11. The first expanded-panel submission did not start because `environment/setup.sh` timed out during unpinned PyTorch installation. The setup script now installs a pinned CUDA PyTorch wheel without dependency expansion and pins the smaller runtime dependencies explicitly.
 
 ## Deviations from Paper
 
