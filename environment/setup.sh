@@ -6,13 +6,12 @@ set -e
 export UV_SYSTEM_PYTHON=1
 export UV_BREAK_SYSTEM_PACKAGES=1
 
-# Install Python packages needed for AWM fingerprinting
-# Pin the CUDA wheel and avoid dependency expansion for torch. The CUDA base
-# image supplies the runtime libraries, and resolving the full unpinned torch
-# dependency set exceeded the scheduler's 20-minute setup window.
-uv pip install --system --no-deps \
-    torch==2.2.2+cu121 \
-    --index-url https://download.pytorch.org/whl/cu121
+# The base image already provides CUDA PyTorch. Keeping torch out of setup.sh
+# avoids repeated large wheel downloads that exceeded the scheduler timeout.
+python - <<'PY'
+import torch
+print(f"Using preinstalled torch {torch.__version__}")
+PY
 
 uv pip install --system \
     numpy==1.26.4 \
@@ -27,5 +26,17 @@ uv pip install --system \
     networkx==3.2.1 \
     sympy==1.12 \
     typing_extensions==4.9.0
+
+python - <<'PY'
+import torch
+import numpy
+import scipy
+import sklearn
+import safetensors
+import huggingface_hub
+import sentencepiece
+
+print("Verified AWM Python dependencies")
+PY
 
 echo "Setup complete - AWM dependencies installed"

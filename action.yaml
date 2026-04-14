@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Retry expanded AWM validation after pinning setup dependencies to avoid the prior PyTorch install timeout; runs the 2-positive/5-negative scaled panel."
+notes: "Retry expanded AWM validation after switching to a PyTorch CUDA runtime base image so setup no longer downloads the torch wheel; runs the 2-positive/5-negative scaled panel."

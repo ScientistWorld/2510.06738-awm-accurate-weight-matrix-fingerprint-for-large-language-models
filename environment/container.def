@@ -4,13 +4,12 @@
 # Runtime: apptainer run environment/container.sif bash scripts/run.sh
 
 Bootstrap: docker
-From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
+From: pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime
 
 %post
     export DEBIAN_FRONTEND=noninteractive
     apt-get update && apt-get install -y --no-install-recommends \
-        python3 python3-pip python3-dev \
-        curl wget git \
+        ca-certificates curl wget git \
     && rm -rf /var/lib/apt/lists/*
 
     mkdir -p /home/user/data /home/user/checkpoints /home/user/tmp

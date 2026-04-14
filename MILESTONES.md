@@ -33,3 +33,7 @@
 ### [2026-04-14 03:45] - core_claim
 - The expanded-panel GPU test was not submitted because environment setup timed out while installing unpinned PyTorch dependencies.
 - Pinned `environment/setup.sh` to a specific CUDA PyTorch wheel and explicit lightweight dependencies, preserving the existing `core_claim` milestone while preparing a retry.
+
+### [2026-04-14 04:18] - core_claim
+- The pinned-wheel retry also timed out in setup before the job was submitted.
+- Switched the container base to a CUDA PyTorch runtime image and removed the large PyTorch wheel install from `setup.sh`; setup now installs only smaller runtime packages before rerunning the expanded-panel validation job.
