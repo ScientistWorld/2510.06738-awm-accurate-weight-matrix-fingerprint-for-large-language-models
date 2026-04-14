@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Rerun AWM after patching Algorithm 1 aggregation to average absolute UCKA scores; regenerate results.json and scores.json for the scaled core-claim panel."
+action: done
+milestone: core_claim
+notes: "Final verification completed; workspace is usable as a scaled core-claim gym, with documentation cleaned and scores regenerated after the absolute-UCKA aggregation patch."

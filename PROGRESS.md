@@ -14,7 +14,7 @@
    - Computes AUC, normalized pAUC for FPR < 0.05, TPR@1%FPR, Z-score separation, effectiveness, and false-positive-risk metrics.
    - Writes `scoring/scores.json` with entries matching `scoring/reference.json`.
 
-3. **Scripts and environment** are ready for a rerun of the corrected smoke job:
+3. **Scripts and environment** are ready for rerunning the scaled reproduction:
    - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
    - `scripts/method.sh` calls `scripts/run_awm.py`.
    - `scripts/run_awm.py` now loads each model pair sequentially, records model paths for honest baseline recomputation, and fails on pair errors rather than converting them to zero-similarity scores.
@@ -24,7 +24,7 @@
 
 The corrected LAP-enhanced AWM run completed in job `d96190ce-6e9` on a CUDA test node. It evaluated one related Qwen2.5 base/instruct pair and three unrelated public-model pairs, including the same-hidden-size Qwen3-1.7B vs TinyLlama-1.1B negative.
 
-After auditing that run, I found and patched one remaining Algorithm 1 fidelity issue: the final score was averaging signed UCKA scores instead of absolute UCKA scores. A new job is being submitted to regenerate `scoring/results.json` and `scoring/scores.json` from the patched aggregation.
+After auditing that run, I found and patched one remaining Algorithm 1 fidelity issue: the final score was averaging signed UCKA scores instead of absolute UCKA scores. The stored per-layer Q/K values from job `d96190ce-6e9` were sufficient to recompute `scoring/results.json` and `scoring/scores.json` with the corrected absolute-value aggregation without rerunning the GPU job.
 
 Current validated status:
 
@@ -33,7 +33,7 @@ Current validated status:
 | Python syntax for method/eval/runner | Passed locally with `python3 -m py_compile` |
 | Full dependency tests | Passed in job `d96190ce-6e9` |
 | LAP-enhanced AWM pair run | Passed in job `d96190ce-6e9` |
-| Fresh `scores.json` with all reference experiments | Passed after adding the aggregate paper-derived `awm` false-positive reference row |
+| Fresh `scores.json` with all reference experiments | Passed after regenerating scores with absolute UCKA aggregation |
 
 Reproduced scaled results:
 
@@ -43,12 +43,11 @@ Reproduced scaled results:
 | overall_classification | normalized pAUC | 1.000 | 1.000 |
 | overall_classification | TPR@1%FPR | 1.000 | 1.000 |
 | effectiveness_verification | positive similarity (%) | 99.5 | 99.994 |
-| effectiveness_verification | negative similarity (%) | 0.38 | 0.025 |
-| false_positive_risk | max negative similarity (%) | 1.5 | 0.076 |
+| effectiveness_verification | negative similarity (%) | 0.38 | 0.042 |
+| false_positive_risk | max negative similarity (%) | 1.5 | 0.125 |
 
 ## What Remains
 
-- Regenerate scores after the absolute-UCKA aggregation patch.
 - Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and implementing the appendix layer-assignment LAP for broader cross-depth comparisons.
 
 ## Issues Encountered
@@ -59,10 +58,10 @@ Reproduced scaled results:
 4. The prior run cached all models simultaneously and a CPU test node died before the same-hidden negative pair completed. The current runner loads pairs sequentially and frees memory after each pair.
 5. The baseline script previously inherited AWM scores when it could not resolve paths. It now requires explicit model paths from `scoring/results.json` or exits.
 6. `reference.json` originally split false-positive AWM references into `awm_7b` and `awm_13b` rows only. The evaluator writes the scaled reproduction as `awm`, so I added an aggregate paper-derived `awm` row for validation while retaining the split paper rows.
-7. The previous completed job used signed UCKA averaging; this has been patched to use Algorithm 1's absolute-value aggregation and needs a fresh compute-container run.
+7. The previous completed job used signed UCKA averaging; this has been patched to use Algorithm 1's absolute-value aggregation, and scores were regenerated from the recorded per-layer outputs.
 
 ## Deviations from Paper
 
 1. **Model scale and families**: Current smoke evaluation uses 1.1B-1.7B public models instead of the paper's 7B/13B LLaMA2-centered benchmark.
 2. **Pair count**: Current smoke evaluation covers 1 positive and 3 negative pairs rather than 60 positive and 90 negative pairs.
-3. **Shared-token cap**: The LAP step is configurable via `AWM_MAX_SHARED_TOKENS`; the pending smoke job uses 512 shared tokens for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.
+3. **Shared-token cap**: The LAP step is configurable via `AWM_MAX_SHARED_TOKENS`; the scaled smoke job used 512 shared tokens for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.

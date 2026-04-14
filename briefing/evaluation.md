@@ -18,25 +18,25 @@ All metrics are computed on a dataset of model pairs (positive = related, negati
 
 5. **|Z| (Absolute Z-Score)**: How many standard deviations a positive pair's similarity is above the mean of negative pairs. Higher is better (more separable).
 
-## Baselines and Targets
+## Reference Targets
 
 Based on the paper's reported results:
 
 | Method | AUC | pAUC | TPR@1%FPR |
 |--------|-----|------|-----------|
-| HuRef | 0.957 | 0.906 | 0.867 |
-| REEF | 0.778 | 0.362 | 0.300 |
-| AWM (proposed) | **1.000** | **1.000** | **1.000** |
+| Prior method 1 | 0.957 | 0.906 | 0.867 |
+| Prior method 2 | 0.778 | 0.362 | 0.300 |
+| Paper method | **1.000** | **1.000** | **1.000** |
 
 For the average |Z| score across all 60 positive pairs:
-- HuRef: 28.142
-- REEF: 1.285
-- AWM: 302.936
+- Prior method 1: 28.142
+- Prior method 2: 1.285
+- Paper method: 302.936
 
 Independent model pair similarity scores:
-- AWM: mean 0.49% (7B models), 0.26% (13B models)
-- REEF: mean 42.47% (7B), 47.44% (13B)
-- HuRef: mean 3.56% (7B), 2.17% (13B)
+- Paper method: mean 0.49% (7B models), 0.26% (13B models)
+- Prior method 2: mean 42.47% (7B), 47.44% (13B)
+- Prior method 1: mean 3.56% (7B), 2.17% (13B)
 
 ## Evaluation Protocol
 
@@ -44,7 +44,7 @@ Independent model pair similarity scores:
    - Positive pairs: base model and its derived offspring (SFT, CPT, RL, pruning, upcycling, multimodal)
    - Negative pairs: independent models with no shared ancestry
 
-2. **Weight Loading**: Load model weights (Q, K projection matrices and word embeddings) from each model.
+2. **Model Access**: Load the model artifacts required by the method under evaluation.
 
 3. **Similarity Computation**: Compute a similarity score for each model pair using the fingerprinting method under evaluation.
 

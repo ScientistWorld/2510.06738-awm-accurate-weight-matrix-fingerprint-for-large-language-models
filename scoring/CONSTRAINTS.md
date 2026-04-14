@@ -1,7 +1,7 @@
 # Scientist Constraints
 
 ## Model Access
-The scientist must use **white-box access**: the method requires access to model weight files (safetensors or pytorch_model.bin). No API access, no inference-only evaluation. The method must operate on static weight matrices, not dynamic activations.
+The scientist must use **white-box access** to local model artifacts. No API access and no inference-only evaluation are allowed.
 
 ## Data
 The scientist must use the same evaluation setup:
@@ -13,7 +13,7 @@ The scientist must use the same evaluation setup:
 ## Method
 The scientist must implement a **weight-based, training-free** fingerprinting method:
 - Must NOT fine-tune, prompt, or modify the LLM being analyzed
-- Must compute similarity from weight matrices (Q, K, embeddings, etc.)
+- Must compute similarity from saved model parameters
 - May NOT use output-based or activation-based comparisons
 
 ## Compliance Checklist

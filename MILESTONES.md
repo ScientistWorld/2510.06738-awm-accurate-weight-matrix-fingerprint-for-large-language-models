@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -19,3 +19,8 @@
 - Audited the completed job and found one remaining Algorithm 1 fidelity issue: the implementation averaged signed UCKA values instead of Algorithm 1's absolute UCKA scores.
 - Patched `method/awm.py` so the final score uses `|s_Q|` and `|s_K|` before averaging.
 - Temporarily downgrading the active milestone to `method_runs` until a fresh compute job regenerates the scaled core-claim scores from the patched implementation.
+
+### [2026-04-14 03:06] - core_claim
+- Final verification recomputed scores after the absolute-UCKA aggregation patch from recorded per-layer Q/K outputs.
+- Cleaned method-agnostic documentation to remove paper-specific matrix and algorithm details from from-scratch briefing files.
+- Validated the scoring/reference structure and confirmed eval/data separation.

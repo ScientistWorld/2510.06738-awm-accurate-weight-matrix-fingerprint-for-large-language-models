@@ -35,4 +35,4 @@ A successful solution must:
 2. Maintain near-zero false positive rate on independent (unrelated) model pairs
 3. Work across diverse model families and post-training scenarios
 4. Complete computation efficiently on standard GPU hardware
-5. Require no modifications to the LLM itself (white-box fingerprinting via weight analysis)
+5. Require no modifications to the LLM being evaluated

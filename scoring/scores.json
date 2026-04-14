@@ -6,7 +6,7 @@
           "auc": 1.0,
           "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_z_score": 2776.6124084633034
+          "avg_z_score": 1701.2635388540223
         }
       }
     },
@@ -14,16 +14,16 @@
       "results": {
         "awm": {
           "avg_similarity_positive": 99.99443516135216,
-          "avg_similarity_negative": 0.025457920643971607,
-          "separation_gap": 99.96897724070818
+          "avg_similarity_negative": 0.04154333706627299,
+          "separation_gap": 99.95289182428589
         }
       }
     },
     "false_positive_risk": {
       "results": {
         "awm": {
-          "mean_negative_similarity": 0.025457920643971607,
-          "max_negative_similarity": 0.07637376193191482
+          "mean_negative_similarity": 0.04154333706627299,
+          "max_negative_similarity": 0.12463001119881896
         }
       }
     }
