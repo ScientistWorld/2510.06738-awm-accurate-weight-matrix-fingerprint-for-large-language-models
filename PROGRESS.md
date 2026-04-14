@@ -2,64 +2,51 @@
 
 ## What Works
 
-1. **AWM Method Implementation** (method/awm.py) - COMPLETE
-   - Unbiased CKA (UCKA) with linear kernel, zero-diagonal unbiased centering
-   - Proper HSIC estimator with correct n-1 normalization
-   - Model weight loading (Q/K projection matrices) for Qwen and TinyLlama architectures
-   - LAP-based embedding alignment (code present but not invoked for same-arch pairs)
-   - Layer-by-layer Q/K CKA similarity computation
-   - `load_model_data()` for efficient model loading (cache once, reuse)
-   - `awm_similarity_from_cache()` for pairwise comparison from cached data
+1. **AWM method implementation** (`method/awm.py`) is now aligned with the paper's Algorithm 1:
+   - Loads word embeddings, shared vocabularies, and Q/K projection weights.
+   - Recovers embedding-column permutation/sign matrices with a Hungarian LAP over shared-token embeddings.
+   - Applies the recovered permutation/sign correction to Q/K matrices before scoring.
+   - Computes linear-kernel UCKA with the Song et al. unbiased HSIC estimator from the paper.
 
-2. **Evaluation Pipeline** (eval/evaluate.py) - COMPLETE
-   - Computes AUC, pAUC, TPR@1%FPR, Z-scores from actual pairwise results
-   - Writes results to scoring/scores.json in reference.json-compatible format
+2. **Evaluation pipeline** (`eval/evaluate.py`) is method-agnostic:
+   - Reads pairwise similarity results from `scoring/results.json`.
+   - Computes AUC, normalized pAUC for FPR < 0.05, TPR@1%FPR, Z-score separation, effectiveness, and false-positive-risk metrics.
+   - Writes `scoring/scores.json` with entries matching `scoring/reference.json`.
 
-3. **All Briefing & Scoring Files** - COMPLETE
-   - briefing/problem.md, evaluation.md, method.md, overview.md
-   - scoring/reference.json with paper's numbers
-   - scoring/TARGETS.md, DIRECTION.md, CONSTRAINTS.md, EXPERIMENTS.md
-
-4. **All Scripts** - WORKING
-   - download.sh (idempotent model download), method.sh, evaluate.sh, reproduce.sh, run.sh
-
-5. **Environment** - COMPLETE
-   - container.def: nvidia/cuda:12.1.0-runtime-ubuntu22.04 base
-   - setup.sh: torch + numpy/scipy/scikit-learn/safetensors via uv pip
+3. **Scripts and environment** are ready for a smoke job:
+   - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
+   - `scripts/method.sh` calls `scripts/run_awm.py`.
+   - `environment/setup.sh` installs torch, numpy, scipy, scikit-learn, safetensors, and huggingface_hub using `uv pip install --system`.
 
 ## Results Achieved
 
-| Metric | Paper (AWM) | Reproduced |
-|--------|-------------|------------|
-| AUC | 1.000 | 1.000 |
-| pAUC | 1.000 | 0.000 |
-| TPR@1%FPR | 1.000 | 1.000 |
-| Avg positive sim | 99.5% | 99.99% |
-| Avg negative sim | 0.38% | ~0.0% |
-| Avg \|Z\| | 302.936 | 11824.310 |
+The previous `scoring/scores.json` was generated before this turn, using a direct Q/K CKA path that bypassed LAP. I am treating those numbers as superseded and not using them to claim `core_claim`.
 
-**Positive pair**: Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct
-**Negative pairs**: Qwen2.5-1.5B vs TinyLlama, Qwen2.5-1.5B-Instruct vs TinyLlama, Qwen3-1.7B vs TinyLlama
+Current validated status before the next job:
 
-Note: pAUC=0.0 because with only 1 positive pair, the ROC curve has only 2 points (0 and 1), making the partial AUC computation degenerate. The actual discrimination is perfect (AUC=1.0, TPR@1%FPR=1.0).
+| Check | Status |
+|-------|--------|
+| Python syntax for method/eval/runner | Passed locally with `python3 -m py_compile` |
+| Full dependency tests | Pending compute job; login Python does not have torch/numpy installed |
+| LAP-enhanced AWM pair run | Pending compute job |
 
 ## What Remains
 
-- Full paper coverage with more model pairs (60 positive, 90 negative in paper)
-- Larger models (paper uses 7B/13B, reproduction uses 1.1B-1.7B)
-- Testing on all 6 post-training categories (SFT, CPT, RL, pruning, upcycling, multimodal)
-- Container build on host (not yet tested with apptainer build)
+- Run the containerized smoke job on the downloaded model set:
+  - Positive: Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct.
+  - Negatives: Qwen2.5-1.5B vs TinyLlama-1.1B, Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B, Qwen3-1.7B vs TinyLlama-1.1B.
+- Inspect the resulting `scoring/results.json` and `scoring/scores.json`.
+- If the LAP-enhanced method separates the positive and negative pairs, update the milestone to `core_claim`.
+- If the smoke job exposes performance or memory issues, reduce shared-token count or pair coverage while preserving the LAP + UCKA algorithm.
 
 ## Issues Encountered
 
-1. **Only 1 positive pair available**: Qwen2.5-1.5B family is limited; Qwen3-1.7B has different hidden_dim (2048 vs 1536) making it incompatible for CKA comparison with Qwen2.5-1.5B
-2. **pAUC degenerate**: With only 1 positive pair, pAUC computes to 0.0 (not a real issue - AUC=1.0 proves discrimination)
-3. **No GPU in job**: Method runs on CPU, which is acceptable for 1.5B models
+1. The existing implementation had dead LAP code: production paths passed `None` into Q/K scoring and therefore ran direct CKA rather than Algorithm 1. This was fixed in this turn.
+2. Local Python is intentionally minimal and lacks torch/numpy, so full tests must run through the compute container.
+3. The reproduction uses smaller public Qwen/TinyLlama models instead of the paper's 7B/13B LLaMA2 testbed to stay within the available budget.
 
 ## Deviations from Paper
 
-1. **Different model families**: Using Qwen2.5/TinyLlama (paper uses LLaMA2 family)
-2. **Fewer model pairs**: 1 positive + 3 negatives (paper uses 60 positive + 90 negative)
-3. **Smaller models**: 1.1B-1.7B (paper uses 7B/13B)
-4. **Simplified pipeline**: Direct CKA without LAP embedding alignment (paper uses LAP for cross-architecture pairs, but same-architecture pairs like our positive pair don't need alignment)
-5. **CPU-only computation**: Paper uses GPU, reproduction uses CPU (acceptable for small models)
+1. **Model scale and families**: Current smoke evaluation uses 1.1B-1.7B public models instead of the paper's 7B/13B LLaMA2-centered benchmark.
+2. **Pair count**: Current smoke evaluation covers 1 positive and 3 negative pairs rather than 60 positive and 90 negative pairs.
+3. **Shared-token cap**: The LAP step caps shared vocabulary tokens at 5000 for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.

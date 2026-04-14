@@ -131,7 +131,9 @@ def find_overlapping_vocab(vocab1: Dict, vocab2: Dict,
         indices2 = [vocab2[token] for token in overlapping_tokens]
         return overlapping_tokens, indices1, indices2
 
-    # Subsample evenly spaced tokens for memory efficiency
+    # Subsample evenly spaced shared tokens for memory efficiency. The paper's
+    # Appendix C.1 reports that AWM remains effective with as few as 100 shared
+    # tokens, so this preserves the core algorithm while keeping LAP cheap.
     step = len(overlapping_tokens) // max_tokens
     sampled = overlapping_tokens[::step][:max_tokens]
     indices1 = [vocab1[token] for token in sampled]
@@ -264,6 +266,23 @@ def _center_gram(gram: torch.Tensor, unbiased: bool = True) -> torch.Tensor:
     return gram_c
 
 
+def _unbiased_hsic_from_gram(K: torch.Tensor, L: torch.Tensor) -> torch.Tensor:
+    """Song et al. unbiased HSIC estimator used by AWM Eq. (12)."""
+    m = K.shape[0]
+    idx = torch.arange(m, device=K.device)
+    K = K.clone()
+    L = L.clone()
+    K[idx, idx] = 0.0
+    L[idx, idx] = 0.0
+
+    trace_term = (K * L).sum()
+    sum_k = K.sum()
+    sum_l = L.sum()
+    middle_term = (sum_k * sum_l) / ((m - 1) * (m - 2))
+    last_term = (2.0 / (m - 2)) * (K @ L).sum()
+    return (trace_term + middle_term - last_term) / (m * (m - 3))
+
+
 def unbiased_cka(X: torch.Tensor, Y: torch.Tensor, device: str = 'cpu') -> float:
     """
     Compute Unbiased CKA (Centered Kernel Alignment) with linear kernel.
@@ -290,41 +309,9 @@ def unbiased_cka(X: torch.Tensor, Y: torch.Tensor, device: str = 'cpu') -> float
     K = X_f @ X_f.T
     L = Y_f @ Y_f.T
 
-    # Unbiased centering with diagonal zeroed: H @ K_tilde @ H
-    # where K_tilde = K with K_ii = 0
-    idx = torch.arange(m, device=device)
-    K[idx, idx] = 0.0
-    L[idx, idx] = 0.0
-
-    # Precompute sums for K
-    row_sum_K = K.sum(dim=0)
-    col_sum_K = K.sum(dim=1)
-    grand_sum_K = K.sum()
-
-    row_mean_K = row_sum_K / (m - 1)
-    col_mean_K = col_sum_K / (m - 1)
-    grand_mean_K = grand_sum_K / (m * (m - 1))
-
-    # Precompute sums for L
-    row_sum_L = L.sum(dim=0)
-    col_sum_L = L.sum(dim=1)
-    grand_sum_L = L.sum()
-
-    row_mean_L = row_sum_L / (m - 1)
-    col_mean_L = col_sum_L / (m - 1)
-    grand_mean_L = grand_sum_L / (m * (m - 1))
-
-    # Center: K_c = K_tilde - rowMeans - colMeans + grandMean
-    K_c = K - row_mean_K.unsqueeze(0) - col_mean_K.unsqueeze(1) + grand_mean_K
-    L_c = L - row_mean_L.unsqueeze(0) - col_mean_L.unsqueeze(1) + grand_mean_L
-
-    # Zero the diagonal explicitly (floating point can leave small residuals)
-    K_c[idx, idx] = 0.0
-    L_c[idx, idx] = 0.0
-
-    hsic = (K_c * L_c).sum()
-    var1 = (K_c * K_c).sum()
-    var2 = (L_c * L_c).sum()
+    hsic = _unbiased_hsic_from_gram(K, L)
+    var1 = _unbiased_hsic_from_gram(K, K)
+    var2 = _unbiased_hsic_from_gram(L, L)
 
     if var1 < 1e-10 or var2 < 1e-10:
         return 0.0
@@ -333,53 +320,50 @@ def unbiased_cka(X: torch.Tensor, Y: torch.Tensor, device: str = 'cpu') -> float
     return cka.item()
 
 
-def compute_embedding_alignment(emb1: np.ndarray, emb2: np.ndarray,
+def compute_embedding_alignment(emb1: torch.Tensor, emb2: torch.Tensor,
                                 device: str = 'cpu') -> Tuple[Optional[np.ndarray], Optional[np.ndarray], bool]:
     """
     Compute permutation and sign corrections for embedding alignment via LAP.
 
     Args:
-        emb1: Embedding matrix 1, shape=(vocab, hidden)
-        emb2: Embedding matrix 2, shape=(vocab, hidden)
+        emb1: Shared-token embedding matrix 1, shape=(n_shared_tokens, hidden1)
+        emb2: Shared-token embedding matrix 2, shape=(n_shared_tokens, hidden2)
         device: device for computation ('cpu' or 'cuda')
 
     Returns:
-        subselect_indices: indices for base model alignment (into the larger-dim embedding)
-        subselect_signs: sign corrections
-        base_model_is_first: whether model 1 is the base (has larger hidden dim)
+        subselect_indices: for each target column in model 2, the matched source
+            column in model 1.
+        subselect_signs: sign corrections for the matched columns.
+        base_model_is_first: always True; Algorithm 1 aligns A to B.
     """
-    # Handle mismatched hidden dimensions: use the SMALLER hidden dim as the target
-    # and subsample the larger embedding to match
     h1, h2 = emb1.shape[1], emb2.shape[1]
+    if emb1.shape[0] < 4 or h1 < h2:
+        return None, None, True
 
-    if h1 != h2:
-        # Different architectures — can't do embedding alignment with mismatched dims
-        # Skip alignment; CKA on Q/K will be computed without permutation/sign correction
-        return None, None, None
+    # Algorithm 1 builds C over embedding columns, not token rows:
+    # C[k,l] = cos(W_A_shared[:,k], W_B_shared[:,l]).
+    emb1_t = emb1.float().to(device)
+    emb2_t = emb2.float().to(device)
+    emb1_t = F.normalize(emb1_t, p=2, dim=0, eps=1e-8)
+    emb2_t = F.normalize(emb2_t, p=2, dim=0, eps=1e-8)
+    similarity_matrix = (emb1_t.T @ emb2_t).cpu().numpy()
+    cost_matrix = -np.abs(similarity_matrix)
 
-    # Same hidden dimension — proceed with alignment
-    # Normalize embeddings for cosine similarity
-    emb1_norm = emb1 / (np.linalg.norm(emb1, axis=1, keepdims=True) + 1e-8)
-    emb2_norm = emb2 / (np.linalg.norm(emb2, axis=1, keepdims=True) + 1e-8)
-
-    # Compute on CPU (already normalized numpy arrays — no GPU needed for this size)
-    similarity_matrix = emb1_norm @ emb2_norm.T
-    cost_matrix = 1 - np.abs(similarity_matrix)
-
-    # Determine base: larger embedding dim = base (they're equal here since h1==h2)
-    base_model_is_first = True
-
-    # LAP via Hungarian algorithm
+    # LAP via Hungarian algorithm, maximizing absolute cosine similarity.
     row_ind, col_ind = linear_sum_assignment(cost_matrix)
 
-    # Build permutation and sign vectors
-    perm = np.argsort(col_ind)
-    subselect_indices = row_ind[perm]
+    if len(col_ind) != h2:
+        return None, None, True
 
-    d_target = cost_matrix.shape[1]
-    subselect_signs = np.sign(similarity_matrix[subselect_indices, np.arange(d_target)])
+    # Build target-ordered source indices and signature vector:
+    # aligned_A[:, j] = A[:, source_for_target[j]] * sign[j].
+    order = np.argsort(col_ind)
+    subselect_indices = row_ind[order].astype(np.int64)
+    target_cols = col_ind[order]
+    subselect_signs = np.sign(similarity_matrix[subselect_indices, target_cols]).astype(np.float32)
+    subselect_signs[subselect_signs == 0] = 1.0
 
-    return subselect_indices, subselect_signs, base_model_is_first
+    return subselect_indices, subselect_signs, True
 
 
 def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
@@ -395,9 +379,10 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
     layers1 = sorted(weights1.keys())
     layers2 = sorted(weights2.keys())
 
-    # For same layer counts: direct layer-by-layer CKA
-    # For different layer counts: skip LAP (expensive) and use direct comparison
-    # over the overlapping layer indices (computes avg over min(num_layers) pairs)
+    # For same layer counts: direct layer-by-layer CKA. For different layer
+    # counts, this scaled reproduction compares overlapping depth indices.
+    # The paper's appendix uses an additional layer-assignment LAP; that can be
+    # added for larger cross-depth reproductions after the core smoke job.
     if len(layers1) != len(layers2) and layers1 and layers2:
         # Use direct index-based comparison for mismatched layer counts
         # (no LAP to avoid O(n^2) CKA computations)
@@ -446,13 +431,12 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
                 base_hidden = q2_f.shape[1]
 
             # Apply permutation and sign corrections to the base model's Q/K
-            selection_matrix = F.one_hot(indices_t, num_classes=base_hidden).float().T.to(device)
-            aligned_q = base_q @ selection_matrix
-            aligned_k = base_k @ selection_matrix
+            aligned_q = base_q.index_select(1, indices_t)
+            aligned_k = base_k.index_select(1, indices_t)
 
             if signs_t is not None:
-                aligned_q = aligned_q @ torch.diag(signs_t)
-                aligned_k = aligned_k @ torch.diag(signs_t)
+                aligned_q = aligned_q * signs_t.unsqueeze(0)
+                aligned_k = aligned_k * signs_t.unsqueeze(0)
 
             cka_q = unbiased_cka(aligned_q.T, target_q.T, device)
             cka_k = unbiased_cka(aligned_k.T, target_k.T, device)
@@ -494,6 +478,7 @@ def load_model_data(model_path: str) -> Optional[Dict]:
     # Extract only what we need: Q/K weights
     weights = get_attention_weights(state_dict)
     vocab = load_vocab_from_dir(model_path)
+    emb = get_word_embedding_weight(state_dict)
 
     # Detect hidden dim from Q matrices
     hidden_dim = None
@@ -509,6 +494,7 @@ def load_model_data(model_path: str) -> Optional[Dict]:
     return {
         'weights': weights,
         'vocab': vocab,
+        'emb': emb,
         'hidden_dim': hidden_dim,
         'name': os.path.basename(os.path.normpath(model_path)),
         'path': model_path,
@@ -540,10 +526,12 @@ def awm_similarity(model1_path: str, model2_path: str,
     if not data2['weights']:
         return {'error': f'No attention weights extracted for {data2.get("name","model2")}', 'similarity': 0.0}
 
-    # Compute QK CKA similarity (direct CKA, no embedding alignment needed)
+    subselect_indices, subselect_signs, base_model_is_first = _alignment_from_model_data(data1, data2, device)
+
+    # Compute QK CKA similarity with the paper's embedding-derived LAP alignment
     result = compute_qk_cka_similarity(
         data1['weights'], data2['weights'],
-        None, None, None,
+        subselect_indices, subselect_signs, base_model_is_first,
         device
     )
 
@@ -574,28 +562,14 @@ def awm_similarity_from_cache(data1: Dict, data2: Dict, device: str = 'cpu') -> 
     if not data2.get('weights'):
         return {'error': f'No attention weights for {data2.get("name","model2")}', 'similarity': 0.0}
 
-    emb1 = data1.get('emb')
-    emb2 = data2.get('emb')
-    vocab1 = data1.get('vocab')
-    vocab2 = data2.get('vocab')
-
-    subselect_indices = None
-    subselect_signs = None
-    base_model_is_first = None
-
-    # Stage 1: Embedding alignment (only if same hidden dim AND different architectures)
-    # For same architecture (positive pairs), direct CKA works without alignment.
-    # For different architectures, we skip CKA anyway since dimensions won't match.
-    # We only use embedding alignment when we need to handle column permutations
-    # AND both models have the same hidden dim.
-    same_arch = (data1.get('hidden_dim') == data2.get('hidden_dim'))
+    subselect_indices, subselect_signs, base_model_is_first = _alignment_from_model_data(data1, data2, device)
 
     # Stage 2: Compute QK CKA similarity
-    # Direct CKA works for: same-architecture positive pairs (high similarity)
-    # and different-architecture pairs with mismatched hidden dims (near-zero similarity).
+    # This applies D^T P^T W_A^T from Algorithm 1 when a shared-token
+    # embedding LAP is available, and falls back to direct UCKA otherwise.
     result = compute_qk_cka_similarity(
         data1['weights'], data2['weights'],
-        None, None, None,  # No alignment needed for direct CKA
+        subselect_indices, subselect_signs, base_model_is_first,
         device
     )
 
@@ -603,6 +577,33 @@ def awm_similarity_from_cache(data1: Dict, data2: Dict, device: str = 'cpu') -> 
     result['model2'] = data2.get('name', 'model2')
 
     return result
+
+
+def _alignment_from_model_data(data1: Dict, data2: Dict, device: str = 'cpu'):
+    """Recover Algorithm 1's P,D alignment from shared-token embeddings."""
+    emb1 = data1.get('emb')
+    emb2 = data2.get('emb')
+    vocab1 = data1.get('vocab')
+    vocab2 = data2.get('vocab')
+
+    if emb1 is None or emb2 is None or not vocab1 or not vocab2:
+        return None, None, None
+
+    _, idx1, idx2 = find_overlapping_vocab(vocab1, vocab2, max_tokens=5000)
+    if not idx1 or not idx2:
+        return None, None, None
+
+    max1, max2 = emb1.shape[0], emb2.shape[0]
+    valid = [(i, j) for i, j in zip(idx1, idx2) if i < max1 and j < max2]
+    if len(valid) < 4:
+        return None, None, None
+
+    idx1_t = torch.tensor([i for i, _ in valid], dtype=torch.long)
+    idx2_t = torch.tensor([j for _, j in valid], dtype=torch.long)
+    shared_emb1 = emb1.index_select(0, idx1_t)
+    shared_emb2 = emb2.index_select(0, idx2_t)
+
+    return compute_embedding_alignment(shared_emb1, shared_emb2, device)
 
 
 def compute_classification_metrics(positive_similarities: List[float],
@@ -624,19 +625,15 @@ def compute_classification_metrics(positive_similarities: List[float],
 
     roc_auc = auc(fpr, tpr)
 
-    # pAUC for FPR < 0.05
+    # Normalized pAUC for FPR < 0.05, matching the paper's [0, 1] scale.
     fpr_limit = 0.05
-    mask = fpr <= fpr_limit
-    if mask.sum() < 2:
-        pauc = 0.0
-    else:
-        pauc = auc(fpr[mask], tpr[mask])
+    interp_tpr_at_limit = float(np.interp(fpr_limit, fpr, tpr))
+    fpr_clip = np.concatenate([fpr[fpr < fpr_limit], [fpr_limit]])
+    tpr_clip = np.concatenate([tpr[fpr < fpr_limit], [interp_tpr_at_limit]])
+    pauc = float(auc(fpr_clip, tpr_clip) / fpr_limit) if len(fpr_clip) >= 2 else 0.0
 
     # TPR at 1% FPR
-    idx_1pct = np.searchsorted(fpr, 0.01)
-    if idx_1pct >= len(tpr):
-        idx_1pct = len(tpr) - 1
-    tpr_at_1pct = float(tpr[idx_1pct])
+    tpr_at_1pct = float(np.interp(0.01, fpr, tpr))
 
     # Z-scores
     neg_mean = np.mean(negative_similarities)

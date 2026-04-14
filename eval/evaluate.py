@@ -51,25 +51,24 @@ def evaluate_pairs(results: List[Dict]) -> Dict:
     fpr, tpr, thresholds = roc_curve(all_labels, all_scores)
     roc_auc = auc(fpr, tpr)
 
-    # pAUC for FPR < 0.05
+    # Normalized pAUC for FPR < 0.05. The paper reports pAUC on a [0, 1]
+    # scale, so integrate the ROC curve through the limit and divide by 0.05.
     fpr_limit = 0.05
-    mask = fpr <= fpr_limit
-    if mask.sum() < 2:
-        pauc = 0.0
-    else:
-        pauc = auc(fpr[mask], tpr[mask])
+    interp_tpr_at_limit = float(np.interp(fpr_limit, fpr, tpr))
+    fpr_clip = np.concatenate([fpr[fpr < fpr_limit], [fpr_limit]])
+    tpr_clip = np.concatenate([tpr[fpr < fpr_limit], [interp_tpr_at_limit]])
+    pauc = float(auc(fpr_clip, tpr_clip) / fpr_limit) if len(fpr_clip) >= 2 else 0.0
 
     # TPR at 1% FPR
-    idx_1pct = np.searchsorted(fpr, 0.01)
-    if idx_1pct >= len(tpr):
-        idx_1pct = len(tpr) - 1
-    tpr_at_1pct = float(tpr[idx_1pct])
+    tpr_at_1pct = float(np.interp(0.01, fpr, tpr))
 
     # Z-scores
     neg_mean = float(np.mean(negative_sims))
     neg_std = float(np.std(negative_sims)) + 1e-8
     z_scores = [(s - neg_mean) / neg_std for s in positive_sims]
     avg_z = float(np.mean(np.abs(z_scores)))
+
+    scale = 100.0 if max(all_scores) <= 1.5 else 1.0
 
     return {
         'auc': float(roc_auc),
@@ -80,6 +79,10 @@ def evaluate_pairs(results: List[Dict]) -> Dict:
         'neg_std': neg_std,
         'avg_positive_similarity': float(np.mean(positive_sims)),
         'avg_negative_similarity': float(np.mean(negative_sims)),
+        'avg_positive_similarity_percent': float(np.mean(positive_sims) * scale),
+        'avg_negative_similarity_percent': float(np.mean(negative_sims) * scale),
+        'max_negative_similarity_percent': float(max(negative_sims) * scale) if negative_sims else 0.0,
+        'separation_gap_percent': float((np.mean(positive_sims) - np.mean(negative_sims)) * scale),
         'n_positive_pairs': len(positive_sims),
         'n_negative_pairs': len(negative_sims),
         'positive_similarities': [float(s) for s in positive_sims],
@@ -132,16 +135,17 @@ def main():
             'effectiveness_verification': {
                 'results': {
                     'awm': {
-                        'avg_similarity_positive': metrics.get('avg_positive_similarity', 0.0),
-                        'avg_similarity_negative': metrics.get('avg_negative_similarity', 0.0),
+                        'avg_similarity_positive': metrics.get('avg_positive_similarity_percent', 0.0),
+                        'avg_similarity_negative': metrics.get('avg_negative_similarity_percent', 0.0),
+                        'separation_gap': metrics.get('separation_gap_percent', 0.0),
                     }
                 }
             },
             'false_positive_risk': {
                 'results': {
                     'awm': {
-                        'mean_negative_similarity': metrics.get('avg_negative_similarity', 0.0),
-                        'max_negative_similarity': float(max(negative_sims)) if negative_sims else 0.0,
+                        'mean_negative_similarity': metrics.get('avg_negative_similarity_percent', 0.0),
+                        'max_negative_similarity': metrics.get('max_negative_similarity_percent', 0.0),
                     }
                 }
             }

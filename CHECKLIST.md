@@ -11,7 +11,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json` — reproduced numbers (real computed values)
+- [ ] `scoring/scores.json` — reproduced numbers from the corrected LAP-enhanced method
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
@@ -36,4 +36,4 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Milestones
 - [x] `method_runs` — AWM method executes end-to-end without errors
-- [x] `core_claim` — AWM method discriminates related from unrelated model pairs (AUC=1.0)
+- [ ] `core_claim` — AWM method discriminates related from unrelated model pairs

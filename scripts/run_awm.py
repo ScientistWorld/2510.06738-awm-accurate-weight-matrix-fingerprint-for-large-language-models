@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run AWM method with 5 pairs (2 positive + 3 negative)."""
+"""Run AWM method with 1 positive pair and 3 negative pairs."""
 
 import sys, gc
 sys.path.insert(0, '/home/user')
@@ -8,6 +8,7 @@ from method.awm import load_model_data, awm_similarity_from_cache
 from eval.evaluate import evaluate_pairs, load_results
 import json
 import os
+import torch
 
 MODELS = {
     'Qwen2.5-1.5B': '/home/user/data/Qwen2.5-1.5B',
@@ -27,12 +28,8 @@ print('Checking available models...')
 available = {name: check_model(path) for name, path in MODELS.items()}
 print(f'Available: {available}')
 
-# Note: Qwen3-1.7B has hidden_dim=2048, Qwen2.5-1.5B has 1536, TinyLlama has 2048.
-# Same hidden_dim = can compute meaningful CKA.
-# Different hidden_dim = CKA returns 0 (dimension mismatch).
-# Cross-family with same hidden_dim would be good negatives but we don't have such models.
-# So our negatives are cross-family but different hidden_dim (also zero).
-# This means positive pairs (same family, same hidden_dim=1536) will clearly separate.
+# Qwen2.5 base/instruct is the scaled positive pair. TinyLlama provides
+# unrelated negatives, including one same-hidden-size comparison with Qwen3.
 positive_pairs = [
     ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch (1536)
 ]
@@ -62,7 +59,7 @@ if not pairs:
     print('ERROR: No valid model pairs found.')
     sys.exit(1)
 
-device = 'cpu'
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(f'Device: {device}')
 
 print('\n=== Loading models into cache ===')
@@ -132,30 +129,4 @@ print(f'Avg negative sim: {metrics.get("avg_negative_similarity", 0):.4f}')
 print(f'Num positive: {metrics.get("n_positive_pairs", 0)}')
 print(f'Num negative: {metrics.get("n_negative_pairs", 0)}')
 
-scores = {
-    'experiments': {
-        'overall_classification': {
-            'results': {
-                'awm': {
-                    'auc': metrics.get('auc', 0.0),
-                    'pauc': metrics.get('pauc', 0.0),
-                    'tpr_at_1pct_fpr': metrics.get('tpr_at_1pct_fpr', 0.0),
-                    'avg_z_score': metrics.get('avg_z_score', 0.0),
-                }
-            }
-        },
-        'effectiveness_verification': {
-            'results': {
-                'awm': {
-                    'avg_similarity_positive': metrics.get('avg_positive_similarity', 0.0),
-                    'avg_similarity_negative': metrics.get('avg_negative_similarity', 0.0),
-                }
-            }
-        }
-    }
-}
-
-scores_path = '/home/user/scoring/scores.json'
-with open(scores_path, 'w') as f:
-    json.dump(scores, f, indent=2)
-print(f'Scores written to {scores_path}')
+print('Run scripts/evaluate.sh to write scoring/scores.json.')

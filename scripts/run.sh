@@ -1,5 +1,5 @@
 #!/bin/bash
-# Job script for AWM evaluation on CPU (no GPU needed for 1.5B models).
+# Job script for AWM evaluation on the downloaded 1.1B-1.7B model set.
 # Runs end-to-end: method -> evaluate -> scores.json.
 
 set -e
