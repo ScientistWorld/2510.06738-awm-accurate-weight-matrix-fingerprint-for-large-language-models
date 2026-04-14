@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -14,3 +14,8 @@
 - Job `d96190ce-6e9` ran the corrected AWM implementation on GPU with sequential pair loading and a 512 shared-token embedding LAP.
 - The related Qwen2.5 base/instruct pair scored 99.994% similarity, while three unrelated negatives averaged 0.025% similarity and the same-hidden-size Qwen3/TinyLlama negative scored 0.076%.
 - Regenerated `scoring/results.json` and `scoring/scores.json` with `overall_classification`, `effectiveness_verification`, and `false_positive_risk` entries.
+
+### [2026-04-14 03:06] - method_runs
+- Audited the completed job and found one remaining Algorithm 1 fidelity issue: the implementation averaged signed UCKA values instead of Algorithm 1's absolute UCKA scores.
+- Patched `method/awm.py` so the final score uses `|s_Q|` and `|s_K|` before averaging.
+- Temporarily downgrading the active milestone to `method_runs` until a fresh compute job regenerates the scaled core-claim scores from the patched implementation.

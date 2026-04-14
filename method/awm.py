@@ -446,9 +446,13 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
         else:
             cka_q, cka_k = 0.0, 0.0
 
-        layer_scores[l1] = {'q': cka_q, 'k': cka_k, 'avg': (cka_q + cka_k) / 2}
-        q_scores.append(cka_q)
-        k_scores.append(cka_k)
+        # Algorithm 1 aggregates |s_Q| and |s_K|. UCKA can be negative, so
+        # signed averaging would incorrectly allow layer scores to cancel.
+        abs_q = abs(cka_q)
+        abs_k = abs(cka_k)
+        layer_scores[l1] = {'q': cka_q, 'k': cka_k, 'avg': (abs_q + abs_k) / 2}
+        q_scores.append(abs_q)
+        k_scores.append(abs_k)
 
     if not q_scores:
         return {'avg_q': 0.0, 'avg_k': 0.0, 'avg_qk': 0.0, 'layers': {}}

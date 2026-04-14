@@ -2,18 +2,19 @@
 
 ## What Works
 
-1. **AWM method implementation** (`method/awm.py`) is now aligned with the paper's Algorithm 1:
+1. **AWM method implementation** (`method/awm.py`) is now aligned with the paper's Algorithm 1 core path:
    - Loads word embeddings, shared vocabularies, and Q/K projection weights.
    - Recovers embedding-column permutation/sign matrices with a Hungarian LAP over shared-token embeddings.
    - Applies the recovered permutation/sign correction to Q/K matrices before scoring.
    - Computes linear-kernel UCKA with the Song et al. unbiased HSIC estimator from the paper.
+   - Aggregates per-layer Q/K scores using absolute UCKA values, matching Algorithm 1's final `|s_Q| + |s_K|` score.
 
 2. **Evaluation pipeline** (`eval/evaluate.py`) is method-agnostic:
    - Reads pairwise similarity results from `scoring/results.json`.
    - Computes AUC, normalized pAUC for FPR < 0.05, TPR@1%FPR, Z-score separation, effectiveness, and false-positive-risk metrics.
    - Writes `scoring/scores.json` with entries matching `scoring/reference.json`.
 
-3. **Scripts and environment** are ready for a smoke job:
+3. **Scripts and environment** are ready for a rerun of the corrected smoke job:
    - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
    - `scripts/method.sh` calls `scripts/run_awm.py`.
    - `scripts/run_awm.py` now loads each model pair sequentially, records model paths for honest baseline recomputation, and fails on pair errors rather than converting them to zero-similarity scores.
@@ -22,6 +23,8 @@
 ## Results Achieved
 
 The corrected LAP-enhanced AWM run completed in job `d96190ce-6e9` on a CUDA test node. It evaluated one related Qwen2.5 base/instruct pair and three unrelated public-model pairs, including the same-hidden-size Qwen3-1.7B vs TinyLlama-1.1B negative.
+
+After auditing that run, I found and patched one remaining Algorithm 1 fidelity issue: the final score was averaging signed UCKA scores instead of absolute UCKA scores. A new job is being submitted to regenerate `scoring/results.json` and `scoring/scores.json` from the patched aggregation.
 
 Current validated status:
 
@@ -45,6 +48,7 @@ Reproduced scaled results:
 
 ## What Remains
 
+- Regenerate scores after the absolute-UCKA aggregation patch.
 - Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and implementing the appendix layer-assignment LAP for broader cross-depth comparisons.
 
 ## Issues Encountered
@@ -55,6 +59,7 @@ Reproduced scaled results:
 4. The prior run cached all models simultaneously and a CPU test node died before the same-hidden negative pair completed. The current runner loads pairs sequentially and frees memory after each pair.
 5. The baseline script previously inherited AWM scores when it could not resolve paths. It now requires explicit model paths from `scoring/results.json` or exits.
 6. `reference.json` originally split false-positive AWM references into `awm_7b` and `awm_13b` rows only. The evaluator writes the scaled reproduction as `awm`, so I added an aggregate paper-derived `awm` row for validation while retaining the split paper rows.
+7. The previous completed job used signed UCKA averaging; this has been patched to use Algorithm 1's absolute-value aggregation and needs a fresh compute-container run.
 
 ## Deviations from Paper
 

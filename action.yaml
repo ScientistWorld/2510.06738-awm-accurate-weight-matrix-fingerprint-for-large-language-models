@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Corrected AWM Algorithm 1 path ran successfully in job d96190ce-6e9; scores.json covers all reference experiments and supports the core related-vs-unrelated fingerprinting claim."
+action: submit
+gpus: 1
+test: true
+milestone: method_runs
+notes: "Rerun AWM after patching Algorithm 1 aggregation to average absolute UCKA scores; regenerate results.json and scores.json for the scaled core-claim panel."
