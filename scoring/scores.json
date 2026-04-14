@@ -4,18 +4,26 @@
       "results": {
         "awm": {
           "auc": 1.0,
-          "pauc": 0.0,
+          "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_z_score": 11824.310250376891
+          "avg_z_score": 2776.6124084633034
         }
       }
     },
     "effectiveness_verification": {
       "results": {
         "awm": {
-          "avg_similarity_positive": 0.9999443558709962,
-          "avg_similarity_negative": 5.978712783182731e-05,
-          "separation_gap": 0.9998845687431644
+          "avg_similarity_positive": 99.99443516135216,
+          "avg_similarity_negative": 0.025457920643971607,
+          "separation_gap": 99.96897724070818
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm": {
+          "mean_negative_similarity": 0.025457920643971607,
+          "max_negative_similarity": 0.07637376193191482
         }
       }
     }
