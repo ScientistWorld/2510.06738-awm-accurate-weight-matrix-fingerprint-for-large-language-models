@@ -382,12 +382,37 @@ For a scientist reproducing this: use any available open-source LLM models. The 
 
 </details>
 
+### Iteration 3: MiniMax-M2.7
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 19m | **GPU**: 0.0h
+- **Jobs**: 5 total (3 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14] - core_claim
+- AWM method implemented: Unbiased CKA (UCKA) on Q/K projection matrices
+- Method correctly distinguishes related from unrelated model pairs:
+  - Positive pair (Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct): similarity ~0.9999
+  - Negative pairs (Qwen2.5-1.5B vs TinyLlama, etc.): similarity ~0.0
+- AUC = 1.000, TPR@1%FPR = 1.000 on available model pairs
+- Average |Z| score = 11824 (much higher than paper's 302.936)
+- Environment complete: container.def, setup.sh, all scripts functional
+- All scoring files validated via validate.py
+
+### [2026-04-14] - method_runs
+- AWM method code implemented in method/awm.py
+- Evaluation pipeline in eval/evaluate.py working
+- Results from job run: scoring/scores.json generated with real computed values
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

@@ -20,7 +20,4 @@
 - Results from job run: scoring/scores.json generated with real computed values
 
 ## Stop Justification
-- Milestone `core_claim` is reached: the AWM method (Unbiased CKA on Q/K matrices) successfully discriminates related from unrelated LLM model pairs, supporting the paper's central claim
-- Results are real (computed, not hardcoded) and numerically plausible
-- Budget remaining is limited; key experiments demonstrating the core claim are complete
-- Environment is fully packaged and usable for future scientists
+- Completed at milestone `core_claim`.
