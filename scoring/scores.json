@@ -14,7 +14,8 @@
       "results": {
         "awm": {
           "avg_similarity_positive": 0.9999443558709962,
-          "avg_similarity_negative": 5.978712783182731e-05
+          "avg_similarity_negative": 5.978712783182731e-05,
+          "separation_gap": 0.9998845687431644
         }
       }
     }

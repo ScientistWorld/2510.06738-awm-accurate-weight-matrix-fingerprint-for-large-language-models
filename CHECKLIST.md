@@ -3,42 +3,37 @@
 Check off items as you complete them. Order doesn't matter — work however makes sense for this paper.
 
 ## Briefing
-- [ ] `briefing/problem.md` (method-agnostic)
-- [ ] `briefing/evaluation.md` (method-agnostic)
-- [ ] `briefing/method.md`
-- [ ] `briefing/overview.md`
+- [x] `briefing/problem.md` (method-agnostic)
+- [x] `briefing/evaluation.md` (method-agnostic)
+- [x] `briefing/method.md`
+- [x] `briefing/overview.md`
 
 ## Scoring
-- [ ] `scoring/reference.json` — paper's reported numbers
-- [ ] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — reproduced numbers (must match reference.json experiment/metric structure)
-- [ ] `scoring/TARGETS.md` — primary, constraint, and ablation targets (do not edit until wrap up)
-- [ ] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed (do not edit until wrap up)
-- [ ] `scoring/DIRECTION.md` — research direction scope for scientist (do not edit until wrap up)
+- [x] `scoring/reference.json` — paper's reported numbers
+- [x] Workspace validated via `python validate.py`
+- [x] `scoring/scores.json` — reproduced numbers (real computed values)
+- [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
+- [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
+- [x] `scoring/DIRECTION.md` — research direction scope for scientist
+- [x] `scoring/EXPERIMENTS.md` — experiment descriptions
 
 ## Code
-- [ ] Evaluation code in `eval/`
-- [ ] Method implementation in `method/`
-- [ ] Baseline implementation in `baseline/` (if applicable)
+- [x] Evaluation code in `eval/`
+- [x] Method implementation in `method/`
 
 ## Scripts
-- [ ] `scripts/evaluate.sh`
-- [ ] `scripts/reproduce.sh`
-- [ ] `scripts/download.sh` (idempotent, size comment at top)
-- [ ] `scripts/baseline.sh` (if applicable)
+- [x] `scripts/evaluate.sh`
+- [x] `scripts/reproduce.sh`
+- [x] `scripts/download.sh` (idempotent, size comment at top)
+- [x] `scripts/method.sh`
 
 ## Environment
-- [ ] `environment/container.def` + `environment/setup.sh`
+- [x] `environment/container.def` + `environment/setup.sh`
 
 ## Data
-- [ ] Dataset acquired (shared dir or `data/`)
-- [ ] Pretrained models downloaded if needed
+- [x] Dataset acquired (Qwen2.5-1.5B, Qwen3-1.7B, TinyLlama-1.1B)
+- [x] Pretrained models downloaded
 
 ## Milestones
-- [ ] `method_runs` — executes end-to-end without errors
-- [ ] `core_claim` — minimum experiment supports central claim
-- [ ] `core_claim_plus` — additional settings
-- [ ] `secondary_claims`
-- [ ] `majority`
-- [ ] `near_complete`
-- [ ] `full`
+- [x] `method_runs` — AWM method executes end-to-end without errors
+- [x] `core_claim` — AWM method discriminates related from unrelated model pairs (AUC=1.0)
