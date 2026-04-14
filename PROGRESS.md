@@ -18,7 +18,7 @@
    - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
    - `scripts/method.sh` calls `scripts/run_awm.py`.
    - `scripts/run_awm.py` now loads each model pair sequentially, records model paths for honest baseline recomputation, and fails on pair errors rather than converting them to zero-similarity scores.
-   - `environment/setup.sh` installs torch, numpy, scipy, scikit-learn, safetensors, and huggingface_hub using `uv pip install --system`.
+   - `environment/setup.sh` installs torch, numpy, scipy, scikit-learn, safetensors, huggingface_hub, and sentencepiece using `uv pip install --system`.
 
 ## Results Achieved
 
@@ -48,6 +48,7 @@ Reproduced scaled results:
 
 ## What Remains
 
+- A new GPU test job is queued to rerun the scaled benchmark with a second positive pair: TinyLlama-1.1B intermediate base vs TinyLlama-1.1B Chat. If it passes, the current smoke panel will expand from 1 positive / 3 negative pairs to 2 positive / 5 negative pairs.
 - Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and implementing the appendix layer-assignment LAP for broader cross-depth comparisons.
 
 ## Issues Encountered
@@ -59,9 +60,12 @@ Reproduced scaled results:
 5. The baseline script previously inherited AWM scores when it could not resolve paths. It now requires explicit model paths from `scoring/results.json` or exits.
 6. `reference.json` originally split false-positive AWM references into `awm_7b` and `awm_13b` rows only. The evaluator writes the scaled reproduction as `awm`, so I added an aggregate paper-derived `awm` row for validation while retaining the split paper rows.
 7. The previous completed job used signed UCKA averaging; this has been patched to use Algorithm 1's absolute-value aggregation, and scores were regenerated from the recorded per-layer outputs.
+8. The shared model directory is read-only in this session, so the added TinyLlama base checkpoint was cached under workspace `data/` rather than `/home/user/shared/models`.
+9. The vocabulary loader previously did not support SentencePiece-only `tokenizer.model` files despite the docstring; it now supports them when `sentencepiece` is installed.
+10. The embedding LAP alignment previously disabled itself when the first model had the smaller hidden dimension; it now aligns from the larger embedding space to the smaller one and records the model order.
 
 ## Deviations from Paper
 
 1. **Model scale and families**: Current smoke evaluation uses 1.1B-1.7B public models instead of the paper's 7B/13B LLaMA2-centered benchmark.
-2. **Pair count**: Current smoke evaluation covers 1 positive and 3 negative pairs rather than 60 positive and 90 negative pairs.
+2. **Pair count**: Current completed smoke evaluation covers 1 positive and 3 negative pairs rather than 60 positive and 90 negative pairs. The queued job expands this to 2 positive and 5 negative pairs.
 3. **Shared-token cap**: The LAP step is configurable via `AWM_MAX_SHARED_TOKENS`; the scaled smoke job used 512 shared tokens for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.

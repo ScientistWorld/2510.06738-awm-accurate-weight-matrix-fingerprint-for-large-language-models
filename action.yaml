@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: core_claim
-notes: "Final verification completed; workspace is usable as a scaled core-claim gym, with documentation cleaned and scores regenerated after the absolute-UCKA aggregation patch."
+notes: "Rerun AWM after tokenizer.model and asymmetric-LAP fixes, expanding the scaled panel to 2 positive and 5 negative pairs with the newly cached TinyLlama base checkpoint."

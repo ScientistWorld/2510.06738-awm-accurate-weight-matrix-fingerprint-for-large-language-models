@@ -113,6 +113,16 @@ def load_vocab_from_dir(directory_path: str) -> Optional[Dict]:
         except Exception:
             pass
 
+    sentencepiece_path = os.path.join(directory_path, 'tokenizer.model')
+    if os.path.exists(sentencepiece_path):
+        try:
+            import sentencepiece as spm
+            processor = spm.SentencePieceProcessor()
+            processor.Load(sentencepiece_path)
+            return {processor.IdToPiece(i): i for i in range(processor.GetPieceSize())}
+        except Exception:
+            pass
+
     return None
 
 
@@ -334,7 +344,8 @@ def compute_embedding_alignment(emb1: torch.Tensor, emb2: torch.Tensor,
         subselect_indices: for each target column in model 2, the matched source
             column in model 1.
         subselect_signs: sign corrections for the matched columns.
-        base_model_is_first: always True; Algorithm 1 aligns A to B.
+        base_model_is_first: always True; Algorithm 1 aligns A to B. Use
+            _alignment_from_model_data() for order-invariant model-pair alignment.
     """
     h1, h2 = emb1.shape[1], emb2.shape[1]
     if emb1.shape[0] < 4 or h1 < h2:
@@ -608,7 +619,15 @@ def _alignment_from_model_data(data1: Dict, data2: Dict, device: str = 'cpu'):
     shared_emb1 = emb1.index_select(0, idx1_t)
     shared_emb2 = emb2.index_select(0, idx2_t)
 
-    return compute_embedding_alignment(shared_emb1, shared_emb2, device)
+    # Algorithm 1 aligns a base model A onto a suspect model B. For different
+    # hidden sizes, use the larger embedding space as the base and align it down
+    # to the smaller target instead of silently disabling the LAP stage.
+    if shared_emb1.shape[1] >= shared_emb2.shape[1]:
+        indices, signs, _ = compute_embedding_alignment(shared_emb1, shared_emb2, device)
+        return indices, signs, True
+
+    indices, signs, _ = compute_embedding_alignment(shared_emb2, shared_emb1, device)
+    return indices, signs, False
 
 
 def compute_classification_metrics(positive_similarities: List[float],

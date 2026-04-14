@@ -14,6 +14,6 @@ uv pip install --system \
     --index-url https://download.pytorch.org/whl/cu121
 
 uv pip install --system \
-    numpy scipy scikit-learn safetensors huggingface_hub
+    numpy scipy scikit-learn safetensors huggingface_hub sentencepiece
 
 echo "Setup complete - AWM dependencies installed"

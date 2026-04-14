@@ -24,3 +24,8 @@
 - Final verification recomputed scores after the absolute-UCKA aggregation patch from recorded per-layer Q/K outputs.
 - Cleaned method-agnostic documentation to remove paper-specific matrix and algorithm details from from-scratch briefing files.
 - Validated the scoring/reference structure and confirmed eval/data separation.
+
+### [2026-04-14 03:25] - core_claim
+- Added optional SentencePiece `tokenizer.model` vocabulary support for LLaMA-style artifacts.
+- Fixed asymmetric embedding alignment so the LAP stage can align the larger hidden space to the smaller one even when the first model has fewer embedding columns.
+- Cached TinyLlama-1.1B intermediate base weights and queued a fresh GPU test to expand the scaled panel to 2 positive and 5 negative pairs.

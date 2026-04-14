@@ -14,6 +14,7 @@ MODELS = {
     'Qwen2.5-1.5B': '/home/user/data/Qwen2.5-1.5B',
     'Qwen2.5-1.5B-Instruct': '/home/user/shared/models/Qwen2.5-1.5B-Instruct',
     'Qwen3-1.7B': '/home/user/shared/models/Qwen3-1.7B',
+    'TinyLlama-1.1B-Base': '/home/user/data/TinyLlama-1.1B-intermediate',
     'TinyLlama-1.1B': '/home/user/data/TinyLlama-1.1B',
 }
 
@@ -32,11 +33,14 @@ print(f'Available: {available}')
 # unrelated negatives, including one same-hidden-size comparison with Qwen3.
 positive_pairs = [
     ('Qwen2.5-1.5B', 'Qwen2.5-1.5B-Instruct'),  # Same family, same arch (1536)
+    ('TinyLlama-1.1B-Base', 'TinyLlama-1.1B'),   # Same family, chat-tuned offspring (2048)
 ]
 negative_pairs = [
     ('Qwen2.5-1.5B', 'TinyLlama-1.1B'),          # Different family, different dim (1536 vs 2048)
     ('Qwen2.5-1.5B-Instruct', 'TinyLlama-1.1B'), # Different family, different dim (1536 vs 2048)
+    ('Qwen2.5-1.5B', 'TinyLlama-1.1B-Base'),     # Different family, different dim (1536 vs 2048)
     ('Qwen3-1.7B', 'TinyLlama-1.1B'),           # Different family, same dim (2048) - most stringent negative
+    ('Qwen3-1.7B', 'TinyLlama-1.1B-Base'),      # Different family, same dim (2048)
 ]
 
 pairs = []

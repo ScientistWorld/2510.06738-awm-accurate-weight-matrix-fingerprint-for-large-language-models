@@ -1,7 +1,7 @@
 #!/bin/bash
 # Download all models needed for AWM evaluation.
 #
-# Estimated total download size: ~3 GB
+# Estimated total download size: ~13 GB from an empty cache
 # Models go to /home/user/data/ (workspace) or /home/user/shared/models/ (shared)
 # HuggingFace cache at /home/user/shared/hf_cache
 #
@@ -49,10 +49,17 @@ echo "--- Positive pair ---"
 download_if_missing "Qwen/Qwen2.5-1.5B" "/home/user/data/Qwen2.5-1.5B"
 # Qwen2.5-1.5B-Instruct already exists at /home/user/shared/models/Qwen2.5-1.5B-Instruct
 
-# Additional positive pairs: Qwen3-1.7B (different sub-version, same architecture family)
+# Extra unrelated same-hidden-size model for stricter negative comparisons.
 echo ""
-echo "--- Additional positive pair (different sub-version) ---"
+echo "--- Negative panel model: Qwen3 ---"
 download_if_missing "Qwen/Qwen3-1.7B" "/home/user/shared/models/Qwen3-1.7B"
+
+# Second positive pair: TinyLlama pretrained base vs chat-tuned offspring.
+# Stored in workspace data because /home/user/shared/models is read-only in
+# this environment.
+echo ""
+echo "--- Positive pair: TinyLlama ---"
+download_if_missing "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T" "/home/user/data/TinyLlama-1.1B-intermediate"
 
 # Negative pairs: different families (unrelated models)
 echo ""
