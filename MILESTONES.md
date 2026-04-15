@@ -61,3 +61,8 @@
 - Cleaned fetched model metadata out of tracked `data/` paths so model artifacts are populated through `data/downloads/` and `scripts/download.sh`.
 - Reduced the scoring coefficient on the small-sample Z-score metric because the scaled negative panel makes its magnitude unstable.
 - Verified all Hugging Face model sources in `scripts/download.sh` return HTTP 200 and `python3 validate.py --compare` passes.
+
+### [2026-04-15 09:41] - core_claim_plus
+- Added a secondary weight-manipulation robustness experiment matching the paper's Table 6 manipulation types: permutation, signature flip, constant scaling, and orthogonal output transformation.
+- Updated the evaluator to score lineage classification and manipulation robustness as separate experiments when both are present in `scoring/results.json`.
+- Queued a fresh GPU test job to regenerate `scoring/scores.json`; not claiming `secondary_claims` until that job completes successfully.

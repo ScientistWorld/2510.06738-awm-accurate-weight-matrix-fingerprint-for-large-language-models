@@ -48,7 +48,11 @@ bash scripts/method.sh
 
 # Evaluate results
 echo ""
-echo "=== Step 3: Evaluate results ==="
+echo "=== Step 3: Run weight-manipulation robustness check ==="
+python3 scripts/run_manipulation.py --append
+
+echo ""
+echo "=== Step 4: Evaluate results ==="
 bash scripts/evaluate.sh
 
 echo ""

@@ -25,6 +25,10 @@ echo "=== Running AWM method ==="
 bash scripts/method.sh
 
 echo ""
+echo "=== Running weight-manipulation robustness check ==="
+python3 scripts/run_manipulation.py --append
+
+echo ""
 echo "=== Running evaluation ==="
 bash scripts/evaluate.sh
 

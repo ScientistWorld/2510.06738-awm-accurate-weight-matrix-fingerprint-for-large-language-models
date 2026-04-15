@@ -21,3 +21,4 @@ The scientist must implement a **weight-based, training-free** fingerprinting me
 - [ ] No training or fine-tuning performed on the LLM being analyzed
 - [ ] Evaluation uses model pair classification (related vs unrelated)
 - [ ] Metrics include AUC, pAUC, TPR@1%FPR, and |Z| score
+- [ ] Controlled weight manipulations do not hide related checkpoints

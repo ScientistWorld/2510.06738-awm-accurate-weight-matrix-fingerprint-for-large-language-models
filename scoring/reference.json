@@ -2,7 +2,7 @@
   "experiments": {
     "effectiveness_verification": {
       "description": "Table 1: Similarity (%) of offspring vs independent models to LLaMA2-7B and LLaMA2-13B base models. Related models show ~99% similarity, independent models show ~0.5% similarity.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "avg_similarity_positive",
       "metrics": {
         "avg_similarity_positive": {"higher_is_better": true, "coefficient": 1.0},
@@ -17,7 +17,7 @@
     },
     "false_positive_risk": {
       "description": "False positive risk on 90 independent model pairs (Table 1 / Figure 2). Lower similarity for independent models means lower risk of false accusations.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "mean_negative_similarity",
       "metrics": {
         "mean_negative_similarity": {"higher_is_better": false, "coefficient": -1.0},
@@ -35,7 +35,7 @@
     },
     "overall_classification": {
       "description": "Table 3: Overall classification metrics (AUC, pAUC, TPR@1%FPR, |Z|) on all 60 positive and 90 negative model pairs across all post-training categories.",
-      "weight": 0.4,
+      "weight": 0.3,
       "primary_metric": "auc",
       "metrics": {
         "auc": {"higher_is_better": true, "coefficient": 1.0},
@@ -47,6 +47,19 @@
         "huref": {"type": "baseline", "auc": 0.957, "pauc": 0.906, "tpr_at_1pct_fpr": 0.867, "avg_z_score": 28.142},
         "reef": {"type": "baseline", "auc": 0.778, "pauc": 0.362, "tpr_at_1pct_fpr": 0.300, "avg_z_score": 1.285},
         "awm": {"type": "proposed", "auc": 1.000, "pauc": 1.000, "tpr_at_1pct_fpr": 1.000, "avg_z_score": 302.936}
+      }
+    },
+    "weight_manipulation_robustness": {
+      "description": "Table 6: AWM-detected similarity scores under explicit weight manipulations: permutation, signature flip, constant scaling, and orthogonal transformation.",
+      "weight": 0.2,
+      "primary_metric": "detection_rate",
+      "metrics": {
+        "detection_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "avg_similarity": {"higher_is_better": true, "coefficient": 0.2},
+        "min_similarity": {"higher_is_better": true, "coefficient": 0.2}
+      },
+      "results": {
+        "awm": {"type": "proposed", "detection_rate": 1.0, "avg_similarity": 100.0, "min_similarity": 100.0}
       }
     }
   }

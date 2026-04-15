@@ -18,6 +18,8 @@ All metrics are computed on a dataset of model pairs (positive = related, negati
 
 5. **|Z| (Absolute Z-Score)**: How many standard deviations a positive pair's similarity is above the mean of negative pairs. Higher is better (more separable).
 
+6. **Weight-Manipulation Detection Rate**: Fraction of controlled manipulated-weight pairs still detected as related to the original checkpoint. Higher is better.
+
 ## Reference Targets
 
 Based on the paper's reported results:
@@ -38,6 +40,9 @@ Independent model pair similarity scores:
 - Prior method 2: mean 42.47% (7B), 47.44% (13B)
 - Prior method 1: mean 3.56% (7B), 2.17% (13B)
 
+Explicit weight-manipulation robustness:
+- Paper method: 100% detection rate for permutation, signature flip, constant scaling, and orthogonal transformation across five tested base models
+
 ## Evaluation Protocol
 
 1. **Pair Collection**: Curate a dataset of model pairs:
@@ -54,6 +59,7 @@ Independent model pair similarity scores:
    - For AUC/pAUC: use all positive and negative pairs
    - For Z-score: compute mean and std of negative pair similarities, then compute Z = (positive_sim - neg_mean) / neg_std
    - Average Z-score across all positive pairs
+   - For manipulation robustness: count manipulated-weight positives whose similarity exceeds the detection threshold
 
 ## Experiments
 
