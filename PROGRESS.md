@@ -28,7 +28,7 @@ The corrected LAP-enhanced AWM run completed in job `d96190ce-6e9` on a CUDA tes
 
 After auditing that run, I found and patched one remaining Algorithm 1 fidelity issue: the final score was averaging signed UCKA scores instead of absolute UCKA scores. The stored per-layer Q/K values from job `d96190ce-6e9` were sufficient to recompute `scoring/results.json` and `scoring/scores.json` with the corrected absolute-value aggregation without rerunning the GPU job.
 
-The continuation audit on 2026-04-15 found another fidelity issue in the unequal-depth path: it used index-paired layers instead of the paper's layer-assignment LAP. That code path is now patched, and the active milestone is temporarily lowered to `method_runs` until the expanded GPU job regenerates scores from the patched implementation.
+The continuation audit on 2026-04-15 found another fidelity issue in the unequal-depth path: it used index-paired layers instead of the paper's layer-assignment LAP. That code path was patched, and job `7b2b958d-262` regenerated scores from the patched implementation on an expanded scaled panel.
 
 Current validated status:
 
@@ -38,7 +38,7 @@ Current validated status:
 | Full dependency tests | Passed in job `d96190ce-6e9` |
 | LAP-enhanced AWM pair run | Passed in job `d96190ce-6e9` |
 | Fresh `scores.json` with all reference experiments | Passed after regenerating scores with absolute UCKA aggregation |
-| Appendix E layer-assignment implementation | Patched locally; pending compute rerun |
+| Appendix E layer-assignment implementation | Passed in job `7b2b958d-262` |
 
 Reproduced scaled results:
 
@@ -47,14 +47,14 @@ Reproduced scaled results:
 | overall_classification | AUC | 1.000 | 1.000 |
 | overall_classification | normalized pAUC | 1.000 | 1.000 |
 | overall_classification | TPR@1%FPR | 1.000 | 1.000 |
-| effectiveness_verification | positive similarity (%) | 99.5 | 99.994 |
-| effectiveness_verification | negative similarity (%) | 0.38 | 0.042 |
-| false_positive_risk | max negative similarity (%) | 1.5 | 0.125 |
+| effectiveness_verification | positive similarity (%) | 99.5 | 99.996 |
+| effectiveness_verification | negative similarity (%) | 0.38 | 0.183 |
+| false_positive_risk | max negative similarity (%) | 1.5 | 0.202 |
 
 ## What Remains
 
-- A new GPU test job is queued to rerun the scaled benchmark with the patched layer-assignment method and a second positive pair: TinyLlama-1.1B intermediate base vs TinyLlama-1.1B Chat. If it passes, the current smoke panel will expand from 1 positive / 3 negative pairs to 2 positive / 5 negative pairs and restore `core_claim`.
-- Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark.
+- The scaled reproduction now covers 2 positive and 5 negative pairs and supports `core_claim_plus`.
+- Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark, which would require downloading and evaluating many more multi-GB checkpoints.
 
 ## Issues Encountered
 
@@ -70,10 +70,10 @@ Reproduced scaled results:
 10. The embedding LAP alignment previously disabled itself when the first model had the smaller hidden dimension; it now aligns from the larger embedding space to the smaller one and records the model order.
 11. The first expanded-panel submission did not start because `environment/setup.sh` timed out during unpinned PyTorch installation. A pinned-wheel retry also timed out, so the container now uses a CUDA PyTorch runtime base image and `setup.sh` installs only the smaller runtime dependencies.
 12. The committed scripts previously referenced machine-local shared model paths directly. They now use `data/downloads/` exclusively, with ignored local symlinks on this machine and real Hugging Face fetches in `scripts/download.sh` for portability.
-13. The continuation audit found the unequal-depth path was pairing layers by index instead of solving the paper's layer assignment. This has been fixed, but regenerated scores from the patched path are pending the submitted GPU job.
+13. The continuation audit found the unequal-depth path was pairing layers by index instead of solving the paper's layer assignment. This was fixed and validated in job `7b2b958d-262`.
 
 ## Deviations from Paper
 
 1. **Model scale and families**: Current smoke evaluation uses 1.1B-1.7B public models instead of the paper's 7B/13B LLaMA2-centered benchmark.
-2. **Pair count**: Current completed smoke evaluation covers 1 positive and 3 negative pairs rather than 60 positive and 90 negative pairs. The queued job expands this to 2 positive and 5 negative pairs.
+2. **Pair count**: Current completed scaled evaluation covers 2 positive and 5 negative pairs rather than 60 positive and 90 negative pairs.
 3. **Shared-token cap**: The LAP step is configurable via `AWM_MAX_SHARED_TOKENS`; the scaled smoke job used 512 shared tokens for memory/runtime. The paper's Appendix C.1 reports AWM remains effective with as few as 100 shared tokens, so this preserves the algorithm while scaling compute down.

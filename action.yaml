@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Run the patched AWM implementation with Appendix E layer assignment on the expanded portable panel: 2 positive related pairs and 5 unrelated negative pairs, then regenerate scoring/results.json and scoring/scores.json."
+action: done
+milestone: core_claim_plus
+notes: "Patched AWM layer assignment was validated in job 7b2b958d-262 on 2 positive and 5 negative model pairs. Scores support the core claim on an expanded scaled panel."

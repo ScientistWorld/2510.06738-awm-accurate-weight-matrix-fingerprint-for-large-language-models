@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -49,3 +49,9 @@
 - Patched `method/awm.py` to solve a Hungarian assignment over all pairwise Q/K UCKA scores when layer counts differ.
 - Removed the silent direct-CKA fallback from production scoring: missing embedding LAP alignment now returns an explicit error.
 - Local syntax checks and `python3 validate.py --compare` pass; downgrading active milestone to `method_runs` until a fresh compute job regenerates scores with the patched method.
+
+### [2026-04-15 09:35] - core_claim_plus
+- Job `7b2b958d-262` ran the patched AWM method with embedding LAP, absolute UCKA aggregation, and Appendix E layer assignment.
+- The expanded scaled panel covered two positive pairs and five unrelated negatives across Qwen2.5, Qwen3, and TinyLlama families.
+- Positive similarities averaged 99.996%, unrelated similarities averaged 0.183%, and max unrelated similarity was 0.202%.
+- Classification metrics were perfect on the scaled panel: AUC 1.000, normalized pAUC 1.000, and TPR@1%FPR 1.000.

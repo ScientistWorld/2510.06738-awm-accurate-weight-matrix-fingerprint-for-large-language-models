@@ -36,4 +36,5 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Milestones
 - [x] `method_runs` — AWM method executes end-to-end without errors
-- [ ] `core_claim` — AWM method discriminates related from unrelated model pairs after the layer-assignment patch
+- [x] `core_claim` — AWM method discriminates related from unrelated model pairs after the layer-assignment patch
+- [x] `core_claim_plus` — AWM discriminates related/unrelated pairs on a second positive family and unequal-depth negatives
