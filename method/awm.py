@@ -390,37 +390,20 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
     layers1 = sorted(weights1.keys())
     layers2 = sorted(weights2.keys())
 
-    # For same layer counts: direct layer-by-layer CKA. For different layer
-    # counts, this scaled reproduction compares overlapping depth indices.
-    # The paper's appendix uses an additional layer-assignment LAP; that can be
-    # added for larger cross-depth reproductions after the core smoke job.
-    if len(layers1) != len(layers2) and layers1 and layers2:
-        # Use direct index-based comparison for mismatched layer counts
-        # (no LAP to avoid O(n^2) CKA computations)
-        num_common = min(len(layers1), len(layers2))
-        layer_map = {layers1[i]: layers2[i] for i in range(num_common)}
-    else:
-        layer_map = {l: l for l in layers1}
-
-    # Compute final CKA scores with alignment
-    layer_scores = {}
-    q_scores = []
-    k_scores = []
-
     indices_t = None
     signs_t = None
     if subselect_indices is not None and base_model_is_first is not None:
         indices_t = torch.tensor(subselect_indices, dtype=torch.long, device=device)
         signs_t = torch.tensor(subselect_signs, dtype=torch.float32, device=device) if subselect_signs is not None else None
 
-    for l1, l2 in layer_map.items():
+    def score_layer_pair(l1: int, l2: int) -> Optional[Tuple[float, float]]:
         w1, w2 = weights1[l1], weights2[l2]
 
         q1, k1 = w1.get('q'), w1.get('k')
         q2, k2 = w2.get('q'), w2.get('k')
 
         if not all([q1 is not None, k1 is not None, q2 is not None, k2 is not None]):
-            continue
+            return None
 
         q1_f = q1.float().to(device)
         k1_f = k1.float().to(device)
@@ -455,18 +438,62 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
             cka_q = unbiased_cka(q1_f.T, q2_f.T, device)
             cka_k = unbiased_cka(k1_f.T, k2_f.T, device)
         else:
-            cka_q, cka_k = 0.0, 0.0
+            return None
+
+        return cka_q, cka_k
+
+    # For equal depth, Algorithm 1 compares corresponding layer indices. For
+    # structural discrepancies such as pruning, Appendix E assigns layers by
+    # maximizing pairwise Q/K UCKA similarity across all source/target layers.
+    if len(layers1) != len(layers2) and layers1 and layers2:
+        pair_scores = {}
+        score_matrix = np.full((len(layers1), len(layers2)), -1e6, dtype=np.float64)
+        for i, l1 in enumerate(layers1):
+            for j, l2 in enumerate(layers2):
+                scored = score_layer_pair(l1, l2)
+                if scored is None:
+                    continue
+                cka_q, cka_k = scored
+                score = (abs(cka_q) + abs(cka_k)) / 2
+                pair_scores[(l1, l2)] = (cka_q, cka_k)
+                score_matrix[i, j] = score
+
+        row_ind, col_ind = linear_sum_assignment(-score_matrix)
+        layer_pairs = []
+        for i, j in zip(row_ind, col_ind):
+            if score_matrix[i, j] <= -1e5:
+                continue
+            layer_pairs.append((layers1[i], layers2[j], pair_scores[(layers1[i], layers2[j])]))
+    else:
+        layer_pairs = []
+        common_layers = [l for l in layers1 if l in weights2]
+        for l in common_layers:
+            scored = score_layer_pair(l, l)
+            if scored is not None:
+                layer_pairs.append((l, l, scored))
+
+    # Compute final CKA scores with alignment
+    layer_scores = {}
+    q_scores = []
+    k_scores = []
+
+    for l1, l2, (cka_q, cka_k) in layer_pairs:
 
         # Algorithm 1 aggregates |s_Q| and |s_K|. UCKA can be negative, so
         # signed averaging would incorrectly allow layer scores to cancel.
         abs_q = abs(cka_q)
         abs_k = abs(cka_k)
-        layer_scores[l1] = {'q': cka_q, 'k': cka_k, 'avg': (abs_q + abs_k) / 2}
+        layer_scores[str(l1)] = {
+            'matched_layer': int(l2),
+            'q': cka_q,
+            'k': cka_k,
+            'avg': (abs_q + abs_k) / 2,
+        }
         q_scores.append(abs_q)
         k_scores.append(abs_k)
 
     if not q_scores:
-        return {'avg_q': 0.0, 'avg_k': 0.0, 'avg_qk': 0.0, 'layers': {}}
+        return {'error': 'No comparable Q/K layer pairs after embedding alignment', 'avg_q': 0.0, 'avg_k': 0.0, 'avg_qk': 0.0, 'layers': {}}
 
     avg_q = float(np.mean(q_scores))
     avg_k = float(np.mean(k_scores))
@@ -542,6 +569,11 @@ def awm_similarity(model1_path: str, model2_path: str,
         return {'error': f'No attention weights extracted for {data2.get("name","model2")}', 'similarity': 0.0}
 
     subselect_indices, subselect_signs, base_model_is_first = _alignment_from_model_data(data1, data2, device)
+    if subselect_indices is None or subselect_signs is None or base_model_is_first is None:
+        return {
+            'error': 'Unable to recover embedding LAP alignment from shared vocabulary',
+            'similarity': 0.0,
+        }
 
     # Compute QK CKA similarity with the paper's embedding-derived LAP alignment
     result = compute_qk_cka_similarity(
@@ -578,10 +610,16 @@ def awm_similarity_from_cache(data1: Dict, data2: Dict, device: str = 'cpu') -> 
         return {'error': f'No attention weights for {data2.get("name","model2")}', 'similarity': 0.0}
 
     subselect_indices, subselect_signs, base_model_is_first = _alignment_from_model_data(data1, data2, device)
+    if subselect_indices is None or subselect_signs is None or base_model_is_first is None:
+        return {
+            'error': 'Unable to recover embedding LAP alignment from shared vocabulary',
+            'similarity': 0.0,
+        }
 
     # Stage 2: Compute QK CKA similarity
-    # This applies D^T P^T W_A^T from Algorithm 1 when a shared-token
-    # embedding LAP is available, and falls back to direct UCKA otherwise.
+    # This applies D^T P^T W_A^T from Algorithm 1 using the shared-token
+    # embedding LAP. If that LAP cannot be recovered, the caller receives an
+    # explicit error instead of a direct-CKA surrogate.
     result = compute_qk_cka_similarity(
         data1['weights'], data2['weights'],
         subselect_indices, subselect_signs, base_model_is_first,

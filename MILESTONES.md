@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -43,3 +43,9 @@
 - Redirected all committed model references through portable `data/downloads/` paths and paired them with real Hugging Face fetches in `scripts/download.sh`.
 - Created ignored local symlinks under `data/downloads/` so the next compute job reuses existing cached checkpoints while a fresh clone can repopulate them from `scripts/download.sh`.
 - Queued a fresh GPU test job for the expanded scaled panel with 2 positive and 5 negative model pairs.
+
+### [2026-04-15 09:24] - method_runs
+- Continuation audit found the core AWM ingredients were real, but the unequal-depth path used index-paired layers instead of the paper's Appendix E layer-assignment LAP.
+- Patched `method/awm.py` to solve a Hungarian assignment over all pairwise Q/K UCKA scores when layer counts differ.
+- Removed the silent direct-CKA fallback from production scoring: missing embedding LAP alignment now returns an explicit error.
+- Local syntax checks and `python3 validate.py --compare` pass; downgrading active milestone to `method_runs` until a fresh compute job regenerates scores with the patched method.

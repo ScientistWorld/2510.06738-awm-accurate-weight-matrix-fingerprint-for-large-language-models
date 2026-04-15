@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Run the expanded portable AWM validation panel from data/downloads paths: 2 positive related pairs and 5 unrelated negative pairs, then regenerate scoring/results.json and scoring/scores.json."
+milestone: method_runs
+notes: "Run the patched AWM implementation with Appendix E layer assignment on the expanded portable panel: 2 positive related pairs and 5 unrelated negative pairs, then regenerate scoring/results.json and scoring/scores.json."

@@ -8,6 +8,8 @@
    - Applies the recovered permutation/sign correction to Q/K matrices before scoring.
    - Computes linear-kernel UCKA with the Song et al. unbiased HSIC estimator from the paper.
    - Aggregates per-layer Q/K scores using absolute UCKA values, matching Algorithm 1's final `|s_Q| + |s_K|` score.
+   - Solves the Appendix E layer-correspondence assignment over pairwise Q/K UCKA scores when two models have different layer counts.
+   - Returns an explicit error if the embedding LAP cannot be recovered, rather than falling back to a direct-CKA shortcut.
 
 2. **Evaluation pipeline** (`eval/evaluate.py`) is method-agnostic:
    - Reads pairwise similarity results from `scoring/results.json`.
@@ -26,6 +28,8 @@ The corrected LAP-enhanced AWM run completed in job `d96190ce-6e9` on a CUDA tes
 
 After auditing that run, I found and patched one remaining Algorithm 1 fidelity issue: the final score was averaging signed UCKA scores instead of absolute UCKA scores. The stored per-layer Q/K values from job `d96190ce-6e9` were sufficient to recompute `scoring/results.json` and `scoring/scores.json` with the corrected absolute-value aggregation without rerunning the GPU job.
 
+The continuation audit on 2026-04-15 found another fidelity issue in the unequal-depth path: it used index-paired layers instead of the paper's layer-assignment LAP. That code path is now patched, and the active milestone is temporarily lowered to `method_runs` until the expanded GPU job regenerates scores from the patched implementation.
+
 Current validated status:
 
 | Check | Status |
@@ -34,6 +38,7 @@ Current validated status:
 | Full dependency tests | Passed in job `d96190ce-6e9` |
 | LAP-enhanced AWM pair run | Passed in job `d96190ce-6e9` |
 | Fresh `scores.json` with all reference experiments | Passed after regenerating scores with absolute UCKA aggregation |
+| Appendix E layer-assignment implementation | Patched locally; pending compute rerun |
 
 Reproduced scaled results:
 
@@ -48,8 +53,8 @@ Reproduced scaled results:
 
 ## What Remains
 
-- A new GPU test job is queued to rerun the scaled benchmark with a second positive pair: TinyLlama-1.1B intermediate base vs TinyLlama-1.1B Chat. If it passes, the current smoke panel will expand from 1 positive / 3 negative pairs to 2 positive / 5 negative pairs.
-- Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and implementing the appendix layer-assignment LAP for broader cross-depth comparisons.
+- A new GPU test job is queued to rerun the scaled benchmark with the patched layer-assignment method and a second positive pair: TinyLlama-1.1B intermediate base vs TinyLlama-1.1B Chat. If it passes, the current smoke panel will expand from 1 positive / 3 negative pairs to 2 positive / 5 negative pairs and restore `core_claim`.
+- Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark.
 
 ## Issues Encountered
 
@@ -65,6 +70,7 @@ Reproduced scaled results:
 10. The embedding LAP alignment previously disabled itself when the first model had the smaller hidden dimension; it now aligns from the larger embedding space to the smaller one and records the model order.
 11. The first expanded-panel submission did not start because `environment/setup.sh` timed out during unpinned PyTorch installation. A pinned-wheel retry also timed out, so the container now uses a CUDA PyTorch runtime base image and `setup.sh` installs only the smaller runtime dependencies.
 12. The committed scripts previously referenced machine-local shared model paths directly. They now use `data/downloads/` exclusively, with ignored local symlinks on this machine and real Hugging Face fetches in `scripts/download.sh` for portability.
+13. The continuation audit found the unequal-depth path was pairing layers by index instead of solving the paper's layer assignment. This has been fixed, but regenerated scores from the patched path are pending the submitted GPU job.
 
 ## Deviations from Paper
 
