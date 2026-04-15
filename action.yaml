@@ -3,4 +3,5 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 gpus: 0
+milestone: core_claim_plus
 notes: "Model-family held-out split; train/test each score 7 existing metrics over cached pair outputs; AUC/pAUC/TPR match at 1.0, test negative similarity is slightly higher (0.191% vs 0.172%)."
