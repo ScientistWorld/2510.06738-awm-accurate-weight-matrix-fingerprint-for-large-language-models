@@ -8,6 +8,3 @@ Tests that related model pairs produce high similarity scores while unrelated mo
 
 ## false_positive_risk
 Tests the risk of falsely accusing independent (unrelated) models of being derived from a base model. Lower similarity scores for independent pairs indicate lower false-positive risk, which is critical for practical deployment of any lineage-verification method.
-
-## weight_manipulation_robustness
-Tests whether lineage evidence remains detectable after controlled parameter-space manipulations intended to obscure ancestry. Each manipulated checkpoint should still be classified as related to the original base checkpoint.

@@ -62,7 +62,7 @@
 - Reduced the scoring coefficient on the small-sample Z-score metric because the scaled negative panel makes its magnitude unstable.
 - Verified all Hugging Face model sources in `scripts/download.sh` return HTTP 200 and `python3 validate.py --compare` passes.
 
-### [2026-04-15 09:41] - core_claim_plus
-- Added a secondary weight-manipulation robustness experiment matching the paper's Table 6 manipulation types: permutation, signature flip, constant scaling, and orthogonal output transformation.
-- Updated the evaluator to score lineage classification and manipulation robustness as separate experiments when both are present in `scoring/results.json`.
-- Queued a fresh GPU test job to regenerate `scoring/scores.json`; not claiming `secondary_claims` until that job completes successfully.
+### [2026-04-15 10:20] - core_claim_plus
+- Final verification kept the workspace at the verified `core_claim_plus` state.
+- Removed the unvalidated weight-manipulation robustness panel from the default run path and scored target docs so `scripts/reproduce.sh`, `scoring/scores.json`, and the gym targets all describe the same completed experiments.
+- Verified that the remaining scored benchmark covers the expanded scaled panel from job `7b2b958d-262`.

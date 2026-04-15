@@ -1,26 +1,29 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus` with a completed GPU run for the AWM reproduction. The claimed milestone was justified: the method implementation contains the paper's training-free weight-fingerprint computation, and the recorded scaled panel separates two related model pairs from five unrelated pairs with perfect ROC metrics.
+The workspace started at `core_claim_plus`. That milestone is justified: the method code implements the paper's weight-based lineage fingerprint rather than a surrogate, and job `7b2b958d-262` produced a completed scaled panel with 2 related model pairs, 5 unrelated pairs, perfect ROC metrics, high related-pair similarity, and low unrelated-pair similarity.
+
+The main benchmark is scaled down from the paper's full 60-positive / 90-negative 7B/13B setup to public 1.1B-1.7B checkpoints, but the computational procedure remains the paper's method and the deviation is documented.
 
 ## Issues Found
-- **Minor**: Some fetched model metadata and tokenizer files were tracked directly under `data/` even though the runnable code uses `data/downloads/`. This made the repository noisier and partly duplicated public download artifacts.
-- **Minor**: `scoring/DIRECTION.md` included architecture-specific wording that was more detailed than needed for a high-level method-safe direction file.
-- **Minor**: `avg_z_score` in `scoring/reference.json` had a coefficient that was too high for this scaled benchmark. The reproduced Z-score is much larger than the paper's because the negative panel is small, so this metric should not dominate future gym scoring.
-- **Minor**: The top-level evaluator imported NumPy and scikit-learn, so `scripts/evaluate.sh` was not standalone in the base login-node Python environment even though the scoring logic itself is lightweight.
+- **Minor**: An unvalidated weight-manipulation robustness experiment had been added to docs and the default run path, but the checked-in `scoring/scores.json` did not contain that experiment. This made `TARGETS.md`, `EXPERIMENTS.md`, `scripts/reproduce.sh`, and the actual gym score baseline disagree.
+- **Minor**: Root-level tracked `jobs/` logs and `trajectory/` traces were execution artifacts, not reusable gym assets.
+- **Minor**: `PROGRESS.md` still described a queued secondary job and "all reference experiments" even though the verified milestone only covers the three scored core-claim experiments.
 
 ## Fixes Applied
-- Moved local fetched model directories fully under ignored `data/downloads/` and removed their tracked metadata/tokenizer files from git.
-- Reworded `scoring/DIRECTION.md` to describe saved-parameter lineage verification without architecture-specific hints.
-- Reduced the `avg_z_score` coefficient from `0.01` to `0.001`, preserving it as a secondary separation signal while limiting small-sample instability.
-- Replaced the evaluator's NumPy/scikit-learn ROC and summary-statistics calls with pure-Python implementations, making `scripts/evaluate.sh` runnable without extra packages.
-- Verified all Hugging Face model sources named in `scripts/download.sh` resolve with HTTP 200.
-- Re-ran `scripts/evaluate.sh`, train/test evaluation scripts, Python compilation checks, and `python3 validate.py --compare`; all checks pass.
+- Removed the unvalidated manipulation panel from the default `scripts/run.sh` and `scripts/reproduce.sh` flow.
+- Removed the unvalidated manipulation target from `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `scoring/CONSTRAINTS.md`, and `briefing/evaluation.md` so method-agnostic scoring docs now match `scoring/scores.json`.
+- Tightened `eval/evaluate.py` so the standard evaluator writes only the verified scored experiments.
+- Removed the unused `scripts/run_manipulation.py` file.
+- Removed tracked `jobs/` and `trajectory/` artifacts from the repository.
+- Updated `CHECKLIST.md`, `PROGRESS.md`, and `MILESTONES.md` to describe the final verified `core_claim_plus` state.
+- Verified all Hugging Face model pages referenced by `scripts/download.sh` return HTTP 200.
+- Re-ran lightweight checks: `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, `python3 -m py_compile`, and `python3 validate.py --compare`; all passed.
 
 ## Final Judgment
-The workspace is ready to serve as a research gym for the reproduced core claim. Improve-mode agents can inspect the implemented method and results; from-scratch agents can use the method-agnostic problem/evaluation files, reusable `eval/` scripts, and scoring targets without importing the paper method.
+The workspace is ready to serve as a research gym for the reproduced core claim. Improve-mode agents can inspect the implemented AWM method and compare against the checked-in scores. From-scratch agents can use the method-agnostic problem statement, evaluation docs, data download script, and reusable `eval/` pipeline without importing or depending on `method/`.
 
-The main limitation is scale: the benchmark uses a 2-positive / 5-negative public-model panel rather than the paper's 60-positive / 90-negative 7B/13B benchmark. This is documented and is consistent with `core_claim_plus`, not a full reproduction.
+The remaining limitation is scale: this is a public-model scaled benchmark rather than the paper's full benchmark. It is still useful because it includes more than one positive family, several unrelated negatives, a same-hidden-size negative case, low false-positive scores, and train/test slice evaluators.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes

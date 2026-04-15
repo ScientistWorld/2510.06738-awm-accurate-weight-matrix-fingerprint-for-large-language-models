@@ -18,10 +18,8 @@
 
 3. **Scripts and environment** are ready for rerunning the scaled reproduction:
    - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
-   - `scripts/run.sh` also appends a controlled weight-manipulation robustness panel before evaluation.
    - `scripts/method.sh` calls `scripts/run_awm.py`.
    - `scripts/run_awm.py` now loads each model pair sequentially, records model paths for honest baseline recomputation, and fails on pair errors rather than converting them to zero-similarity scores.
-   - `scripts/run_manipulation.py` creates in-memory manipulated-weight positives for permutation, signature flip, constant scaling, and orthogonal transformation, then scores them with the same AWM implementation.
    - `environment/setup.sh` installs torch, numpy, scipy, scikit-learn, safetensors, huggingface_hub, and sentencepiece using `uv pip install --system`.
 
 ## Results Achieved
@@ -39,10 +37,8 @@ Current validated status:
 | Python syntax for method/eval/runner | Passed locally with `python3 -m py_compile` |
 | Full dependency tests | Passed in job `d96190ce-6e9` |
 | LAP-enhanced AWM pair run | Passed in job `d96190ce-6e9` |
-| Fresh `scores.json` with all reference experiments | Passed after regenerating scores with absolute UCKA aggregation |
+| Fresh `scores.json` with all scored experiments | Passed after regenerating scores with absolute UCKA aggregation |
 | Appendix E layer-assignment implementation | Passed in job `7b2b958d-262` |
-| Weight-manipulation robustness code path | Syntax/structure checks passed locally; queued for GPU validation |
-
 Reproduced scaled results:
 
 | Experiment | Metric | Paper AWM | Reproduced AWM |
@@ -54,17 +50,10 @@ Reproduced scaled results:
 | effectiveness_verification | negative similarity (%) | 0.38 | 0.183 |
 | false_positive_risk | max negative similarity (%) | 1.5 | 0.202 |
 
-Prepared secondary experiment:
-
-| Experiment | Status |
-|------------|--------|
-| weight_manipulation_robustness | Added to `reference.json`, `TARGETS.md`, and evaluator; queued for a fresh GPU job before claiming a higher milestone |
-
 ## What Remains
 
 - The scaled reproduction now covers 2 positive and 5 negative lineage pairs and supports `core_claim_plus`.
-- A queued secondary job will test four controlled weight manipulations. If it passes, the workspace can move to `secondary_claims`.
-- Higher milestones beyond that would require expanding toward the paper's full 60 positive / 90 negative pair benchmark, which would require downloading and evaluating many more multi-GB checkpoints.
+- Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and additional secondary robustness claims, which would require downloading and evaluating many more multi-GB checkpoints.
 
 ## Issues Encountered
 
