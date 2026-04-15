@@ -18,5 +18,5 @@ From: pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
-    export HF_HOME=/home/user/shared/hf_cache
-    export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
+    export HF_HOME=/home/user/data/downloads/hf_cache
+    export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache

@@ -37,3 +37,9 @@
 ### [2026-04-14 04:18] - core_claim
 - The pinned-wheel retry also timed out in setup before the job was submitted.
 - Switched the container base to a CUDA PyTorch runtime image and removed the large PyTorch wheel install from `setup.sh`; setup now installs only smaller runtime packages before rerunning the expanded-panel validation job.
+
+### [2026-04-15 08:56] - core_claim
+- Audited the workspace after reactivation and confirmed the existing corrected AWM scores still validate against all three scoring experiments.
+- Redirected all committed model references through portable `data/downloads/` paths and paired them with real Hugging Face fetches in `scripts/download.sh`.
+- Created ignored local symlinks under `data/downloads/` so the next compute job reuses existing cached checkpoints while a fresh clone can repopulate them from `scripts/download.sh`.
+- Queued a fresh GPU test job for the expanded scaled panel with 2 positive and 5 negative model pairs.

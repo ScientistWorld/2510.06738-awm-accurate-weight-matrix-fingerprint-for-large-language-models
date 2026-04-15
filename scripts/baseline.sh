@@ -14,8 +14,8 @@ cd /home/user
 
 echo "=== Running Baseline (Biased CKA without LAP) ==="
 
-export HF_HOME=/home/user/shared/hf_cache
-export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
+export HF_HOME=/home/user/data/downloads/hf_cache
+export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
 
 python3 -c "
 import sys
@@ -28,7 +28,7 @@ import os
 from sklearn.metrics import roc_curve, auc
 from method.awm import load_all_weights_from_dir, get_attention_weights
 
-SHARED_MODELS = '/home/user/shared/models'
+DOWNLOADS = '/home/user/data/downloads'
 
 def biased_cka(X, Y, device='cpu'):
     '''Standard (biased) CKA with linear kernel.'''
@@ -89,9 +89,9 @@ for r in results:
     m1_full = r.get('model1_path')
     m2_full = r.get('model2_path')
     if not (m1_full and os.path.isdir(m1_full)):
-        m1_full = os.path.join(SHARED_MODELS, r.get('model1', ''))
+        m1_full = os.path.join(DOWNLOADS, r.get('model1', ''))
     if not (m2_full and os.path.isdir(m2_full)):
-        m2_full = os.path.join(SHARED_MODELS, r.get('model2', ''))
+        m2_full = os.path.join(DOWNLOADS, r.get('model2', ''))
 
     if os.path.isdir(m1_full) and os.path.isdir(m2_full):
         try:

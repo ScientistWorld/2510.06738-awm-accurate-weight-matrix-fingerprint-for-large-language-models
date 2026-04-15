@@ -148,8 +148,8 @@
     "model1": "Qwen2.5-1.5B",
     "model2": "Qwen2.5-1.5B-Instruct",
     "label": "positive",
-    "model1_path": "/home/user/data/Qwen2.5-1.5B",
-    "model2_path": "/home/user/shared/models/Qwen2.5-1.5B-Instruct"
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B",
+    "model2_path": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct"
   },
   {
     "avg_q": 0.0,
@@ -270,8 +270,8 @@
     "model1": "Qwen2.5-1.5B",
     "model2": "TinyLlama-1.1B",
     "label": "negative",
-    "model1_path": "/home/user/data/Qwen2.5-1.5B",
-    "model2_path": "/home/user/data/TinyLlama-1.1B"
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
   },
   {
     "avg_q": 0.0,
@@ -392,8 +392,8 @@
     "model1": "Qwen2.5-1.5B-Instruct",
     "model2": "TinyLlama-1.1B",
     "label": "negative",
-    "model1_path": "/home/user/shared/models/Qwen2.5-1.5B-Instruct",
-    "model2_path": "/home/user/data/TinyLlama-1.1B"
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
   },
   {
     "avg_q": 0.0016303197795133945,
@@ -514,7 +514,7 @@
     "model1": "Qwen3-1.7B",
     "model2": "TinyLlama-1.1B",
     "label": "negative",
-    "model1_path": "/home/user/shared/models/Qwen3-1.7B",
-    "model2_path": "/home/user/data/TinyLlama-1.1B"
+    "model1_path": "/home/user/data/downloads/Qwen3-1.7B",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
   }
 ]

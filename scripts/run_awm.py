@@ -11,11 +11,11 @@ import os
 import torch
 
 MODELS = {
-    'Qwen2.5-1.5B': '/home/user/data/Qwen2.5-1.5B',
-    'Qwen2.5-1.5B-Instruct': '/home/user/shared/models/Qwen2.5-1.5B-Instruct',
-    'Qwen3-1.7B': '/home/user/shared/models/Qwen3-1.7B',
-    'TinyLlama-1.1B-Base': '/home/user/data/TinyLlama-1.1B-intermediate',
-    'TinyLlama-1.1B': '/home/user/data/TinyLlama-1.1B',
+    'Qwen2.5-1.5B': '/home/user/data/downloads/Qwen2.5-1.5B',
+    'Qwen2.5-1.5B-Instruct': '/home/user/data/downloads/Qwen2.5-1.5B-Instruct',
+    'Qwen3-1.7B': '/home/user/data/downloads/Qwen3-1.7B',
+    'TinyLlama-1.1B-Base': '/home/user/data/downloads/TinyLlama-1.1B-intermediate',
+    'TinyLlama-1.1B': '/home/user/data/downloads/TinyLlama-1.1B',
 }
 
 def check_model(path):

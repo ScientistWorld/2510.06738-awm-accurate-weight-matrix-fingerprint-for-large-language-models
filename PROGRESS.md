@@ -60,10 +60,11 @@ Reproduced scaled results:
 5. The baseline script previously inherited AWM scores when it could not resolve paths. It now requires explicit model paths from `scoring/results.json` or exits.
 6. `reference.json` originally split false-positive AWM references into `awm_7b` and `awm_13b` rows only. The evaluator writes the scaled reproduction as `awm`, so I added an aggregate paper-derived `awm` row for validation while retaining the split paper rows.
 7. The previous completed job used signed UCKA averaging; this has been patched to use Algorithm 1's absolute-value aggregation, and scores were regenerated from the recorded per-layer outputs.
-8. The shared model directory is read-only in this session, so the added TinyLlama base checkpoint was cached under workspace `data/` rather than `/home/user/shared/models`.
+8. Some model files were already cached in a machine-local shared directory, but all committed scripts now resolve them through `data/downloads/`; this workspace uses ignored symlinks there to avoid re-downloading.
 9. The vocabulary loader previously did not support SentencePiece-only `tokenizer.model` files despite the docstring; it now supports them when `sentencepiece` is installed.
 10. The embedding LAP alignment previously disabled itself when the first model had the smaller hidden dimension; it now aligns from the larger embedding space to the smaller one and records the model order.
 11. The first expanded-panel submission did not start because `environment/setup.sh` timed out during unpinned PyTorch installation. A pinned-wheel retry also timed out, so the container now uses a CUDA PyTorch runtime base image and `setup.sh` installs only the smaller runtime dependencies.
+12. The committed scripts previously referenced machine-local shared model paths directly. They now use `data/downloads/` exclusively, with ignored local symlinks on this machine and real Hugging Face fetches in `scripts/download.sh` for portability.
 
 ## Deviations from Paper
 

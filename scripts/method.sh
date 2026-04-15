@@ -8,8 +8,8 @@ set -e
 
 cd /home/user
 
-export HF_HOME=/home/user/shared/hf_cache
-export TRANSFORMERS_CACHE=/home/user/shared/hf_cache
+export HF_HOME=/home/user/data/downloads/hf_cache
+export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
 export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 
 mkdir -p /home/user/scoring
