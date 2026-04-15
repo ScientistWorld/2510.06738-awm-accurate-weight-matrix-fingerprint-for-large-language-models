@@ -17,6 +17,80 @@ def load_results(results_path: str) -> List[Dict]:
         return json.load(f)
 
 
+def mean(values: List[float]) -> float:
+    return sum(values) / len(values)
+
+
+def population_std(values: List[float]) -> float:
+    mu = mean(values)
+    return (sum((v - mu) ** 2 for v in values) / len(values)) ** 0.5
+
+
+def roc_curve_points(labels: List[int], scores: List[float]):
+    positives = sum(labels)
+    negatives = len(labels) - positives
+    if positives == 0 or negatives == 0:
+        raise ValueError('ROC metrics need at least one positive and one negative label')
+
+    ordered = sorted(zip(scores, labels), key=lambda item: item[0], reverse=True)
+    fpr = [0.0]
+    tpr = [0.0]
+    tp = 0
+    fp = 0
+    idx = 0
+    while idx < len(ordered):
+        score = ordered[idx][0]
+        while idx < len(ordered) and ordered[idx][0] == score:
+            if ordered[idx][1] == 1:
+                tp += 1
+            else:
+                fp += 1
+            idx += 1
+        fpr.append(fp / negatives)
+        tpr.append(tp / positives)
+    return fpr, tpr
+
+
+def trapezoid_auc(x_values: List[float], y_values: List[float]) -> float:
+    area = 0.0
+    for idx in range(1, len(x_values)):
+        width = x_values[idx] - x_values[idx - 1]
+        area += width * (y_values[idx] + y_values[idx - 1]) / 2.0
+    return area
+
+
+def compress_roc(fpr: List[float], tpr: List[float]):
+    best = {}
+    for x, y in zip(fpr, tpr):
+        best[x] = max(y, best.get(x, 0.0))
+    xs = sorted(best)
+    return xs, [best[x] for x in xs]
+
+
+def interp(x: float, xp: List[float], fp: List[float]) -> float:
+    xs, ys = compress_roc(xp, fp)
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    for idx in range(1, len(xs)):
+        if x <= xs[idx]:
+            left_x, right_x = xs[idx - 1], xs[idx]
+            left_y, right_y = ys[idx - 1], ys[idx]
+            ratio = (x - left_x) / (right_x - left_x)
+            return left_y + ratio * (right_y - left_y)
+    return ys[-1]
+
+
+def partial_auc(fpr: List[float], tpr: List[float], fpr_limit: float) -> float:
+    xs, ys = compress_roc(fpr, tpr)
+    clipped_x = [x for x in xs if x < fpr_limit]
+    clipped_y = [ys[idx] for idx, x in enumerate(xs) if x < fpr_limit]
+    clipped_x.append(fpr_limit)
+    clipped_y.append(interp(fpr_limit, xs, ys))
+    return trapezoid_auc(clipped_x, clipped_y) / fpr_limit if len(clipped_x) >= 2 else 0.0
+
+
 def evaluate_pairs(results: List[Dict]) -> Dict:
     """
     Compute evaluation metrics from pairwise results.
@@ -41,32 +115,22 @@ def evaluate_pairs(results: List[Dict]) -> Dict:
     if not positive_sims or not negative_sims:
         return {'error': 'Missing positive or negative pairs'}
 
-    # Compute metrics using the same logic as AWM
-    import numpy as np
-    from sklearn.metrics import roc_curve, auc
-
     all_labels = [1] * len(positive_sims) + [0] * len(negative_sims)
     all_scores = positive_sims + negative_sims
 
-    fpr, tpr, thresholds = roc_curve(all_labels, all_scores)
-    roc_auc = auc(fpr, tpr)
-
-    # Normalized pAUC for FPR < 0.05. The paper reports pAUC on a [0, 1]
-    # scale, so integrate the ROC curve through the limit and divide by 0.05.
+    fpr, tpr = roc_curve_points(all_labels, all_scores)
+    roc_auc = trapezoid_auc(fpr, tpr)
     fpr_limit = 0.05
-    interp_tpr_at_limit = float(np.interp(fpr_limit, fpr, tpr))
-    fpr_clip = np.concatenate([fpr[fpr < fpr_limit], [fpr_limit]])
-    tpr_clip = np.concatenate([tpr[fpr < fpr_limit], [interp_tpr_at_limit]])
-    pauc = float(auc(fpr_clip, tpr_clip) / fpr_limit) if len(fpr_clip) >= 2 else 0.0
+    pauc = partial_auc(fpr, tpr, fpr_limit)
 
     # TPR at 1% FPR
-    tpr_at_1pct = float(np.interp(0.01, fpr, tpr))
+    tpr_at_1pct = interp(0.01, fpr, tpr)
 
     # Z-scores
-    neg_mean = float(np.mean(negative_sims))
-    neg_std = float(np.std(negative_sims)) + 1e-8
+    neg_mean = mean(negative_sims)
+    neg_std = population_std(negative_sims) + 1e-8
     z_scores = [(s - neg_mean) / neg_std for s in positive_sims]
-    avg_z = float(np.mean(np.abs(z_scores)))
+    avg_z = mean([abs(z) for z in z_scores])
 
     scale = 100.0 if max(all_scores) <= 1.5 else 1.0
 
@@ -77,12 +141,12 @@ def evaluate_pairs(results: List[Dict]) -> Dict:
         'avg_z_score': avg_z,
         'neg_mean': neg_mean,
         'neg_std': neg_std,
-        'avg_positive_similarity': float(np.mean(positive_sims)),
-        'avg_negative_similarity': float(np.mean(negative_sims)),
-        'avg_positive_similarity_percent': float(np.mean(positive_sims) * scale),
-        'avg_negative_similarity_percent': float(np.mean(negative_sims) * scale),
+        'avg_positive_similarity': mean(positive_sims),
+        'avg_negative_similarity': mean(negative_sims),
+        'avg_positive_similarity_percent': mean(positive_sims) * scale,
+        'avg_negative_similarity_percent': mean(negative_sims) * scale,
         'max_negative_similarity_percent': float(max(negative_sims) * scale) if negative_sims else 0.0,
-        'separation_gap_percent': float((np.mean(positive_sims) - np.mean(negative_sims)) * scale),
+        'separation_gap_percent': (mean(positive_sims) - mean(negative_sims)) * scale,
         'n_positive_pairs': len(positive_sims),
         'n_negative_pairs': len(negative_sims),
         'positive_similarities': [float(s) for s in positive_sims],
@@ -92,8 +156,7 @@ def evaluate_pairs(results: List[Dict]) -> Dict:
 
 def compute_separation_gap(positive_sims: List[float], negative_sims: List[float]) -> float:
     """Compute separation gap between positive and negative distributions."""
-    import numpy as np
-    return float(np.mean(positive_sims) - np.mean(negative_sims))
+    return mean(positive_sims) - mean(negative_sims)
 
 
 def main():

@@ -41,7 +41,7 @@
         "auc": {"higher_is_better": true, "coefficient": 1.0},
         "pauc": {"higher_is_better": true, "coefficient": 0.5},
         "tpr_at_1pct_fpr": {"higher_is_better": true, "coefficient": 0.5},
-        "avg_z_score": {"higher_is_better": true, "coefficient": 0.01}
+        "avg_z_score": {"higher_is_better": true, "coefficient": 0.001}
       },
       "results": {
         "huref": {"type": "baseline", "auc": 0.957, "pauc": 0.906, "tpr_at_1pct_fpr": 0.867, "avg_z_score": 28.142},

@@ -1,23 +1,28 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace contained a scaled AWM reproduction with a completed GPU job (`d96190ce-6e9`) supporting the core related-vs-unrelated claim. The claimed `core_claim` milestone is justified by the existing `scoring/results.json` and `scoring/scores.json`, and `python3 validate.py --compare` passes.
+The workspace started at `core_claim_plus` with a completed GPU run for the AWM reproduction. The claimed milestone was justified: the method implementation contains the paper's training-free weight-fingerprint computation, and the recorded scaled panel separates two related model pairs from five unrelated pairs with perfect ROC metrics.
 
 ## Issues Found
-- Minor: `scripts/reproduce.sh` called `scripts/download.sh`, which could cause a compute-node run to attempt network access if artifacts were missing.
-- Minor: `briefing/evaluation.md` described pAUC using the unnormalized `[0, 0.05]` area while the evaluator and paper-reference values use normalized pAUC on `[0, 1]`.
-- Minor: The current method runner has been expanded to a 2-positive/5-negative panel, while the stored scores still come from the previous validated 1-positive/3-negative panel. A quick GPU test is appropriate before replacing the stored scores with the expanded panel.
-- Minor: Two expanded-panel submissions did not start because setup timed out while installing PyTorch from the overlay setup step.
+- **Minor**: Some fetched model metadata and tokenizer files were tracked directly under `data/` even though the runnable code uses `data/downloads/`. This made the repository noisier and partly duplicated public download artifacts.
+- **Minor**: `scoring/DIRECTION.md` included architecture-specific wording that was more detailed than needed for a high-level method-safe direction file.
+- **Minor**: `avg_z_score` in `scoring/reference.json` had a coefficient that was too high for this scaled benchmark. The reproduced Z-score is much larger than the paper's because the negative panel is small, so this metric should not dominate future gym scoring.
+- **Minor**: The top-level evaluator imported NumPy and scikit-learn, so `scripts/evaluate.sh` was not standalone in the base login-node Python environment even though the scoring logic itself is lightweight.
 
 ## Fixes Applied
-- Changed `scripts/reproduce.sh` to verify local model artifacts and fail with a clear instruction to run `scripts/download.sh` on an internet-enabled node, rather than downloading during reproduction.
-- Corrected the pAUC documentation to match the normalized metric used by `eval/evaluate.py`.
-- Switched `environment/container.def` to a CUDA PyTorch runtime base image and removed the PyTorch wheel install from `setup.sh`; setup now installs only the smaller runtime dependencies.
+- Moved local fetched model directories fully under ignored `data/downloads/` and removed their tracked metadata/tokenizer files from git.
+- Reworded `scoring/DIRECTION.md` to describe saved-parameter lineage verification without architecture-specific hints.
+- Reduced the `avg_z_score` coefficient from `0.01` to `0.001`, preserving it as a secondary separation signal while limiting small-sample instability.
+- Replaced the evaluator's NumPy/scikit-learn ROC and summary-statistics calls with pure-Python implementations, making `scripts/evaluate.sh` runnable without extra packages.
+- Verified all Hugging Face model sources named in `scripts/download.sh` resolve with HTTP 200.
+- Re-ran `scripts/evaluate.sh`, train/test evaluation scripts, Python compilation checks, and `python3 validate.py --compare`; all checks pass.
 
 ## Final Judgment
-The workspace is ready for partial gym use at the existing `core_claim` level, with one short expanded-panel validation job still worth running before final sign-off. It is suitable for improve-mode and from-scratch agents on a small, scaled lineage-verification benchmark, with clear documentation that the main limitation is the public-model panel size rather than the paper's full 150-pair evaluation.
+The workspace is ready to serve as a research gym for the reproduced core claim. Improve-mode agents can inspect the implemented method and results; from-scratch agents can use the method-agnostic problem/evaluation files, reusable `eval/` scripts, and scoring targets without importing the paper method.
 
-- Milestone: core_claim
-- Ready for gym use: partial
+The main limitation is scale: the benchmark uses a 2-positive / 5-negative public-model panel rather than the paper's 60-positive / 90-negative 7B/13B benchmark. This is documented and is consistent with `core_claim_plus`, not a full reproduction.
+
+- Milestone: core_claim_plus
+- Ready for gym use: yes
 - Confidence: medium
-- Key limitation: Scaled evaluation uses a small public-model panel rather than the paper's full 60-positive/90-negative benchmark.
+- Key limitation: scaled public-model panel rather than the full paper benchmark

@@ -55,3 +55,9 @@
 - The expanded scaled panel covered two positive pairs and five unrelated negatives across Qwen2.5, Qwen3, and TinyLlama families.
 - Positive similarities averaged 99.996%, unrelated similarities averaged 0.183%, and max unrelated similarity was 0.202%.
 - Classification metrics were perfect on the scaled panel: AUC 1.000, normalized pAUC 1.000, and TPR@1%FPR 1.000.
+
+### [2026-04-15 10:05] - core_claim_plus
+- Final verification confirmed the claimed milestone remains justified.
+- Cleaned fetched model metadata out of tracked `data/` paths so model artifacts are populated through `data/downloads/` and `scripts/download.sh`.
+- Reduced the scoring coefficient on the small-sample Z-score metric because the scaled negative panel makes its magnitude unstable.
+- Verified all Hugging Face model sources in `scripts/download.sh` return HTTP 200 and `python3 validate.py --compare` passes.
