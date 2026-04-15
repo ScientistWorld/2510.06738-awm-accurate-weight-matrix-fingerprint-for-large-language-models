@@ -8,7 +8,7 @@
 # or submitting compute jobs. This script is idempotent — safe to run
 # multiple times. It skips files that already exist.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
@@ -24,24 +24,19 @@ download_if_missing() {
     local model_id="$1"
     local local_dir="$2"
     if [ -d "$local_dir" ]; then
-        safetensors=$(find "$local_dir" -name "*.safetensors" -o -name "*.bin" 2>/dev/null | head -1)
+        safetensors=$(find "$local_dir" \( -name "*.safetensors" -o -name "*.bin" \) 2>/dev/null | head -1)
         if [ -n "$safetensors" ]; then
             echo "  [SKIP] $model_id already exists"
             return 0
         fi
     fi
     echo "  [DOWNLOAD] $model_id -> $local_dir"
-    python3 -c "
-import os
-from huggingface_hub import snapshot_download
-os.makedirs('$local_dir', exist_ok=True)
-snapshot_download(
-    repo_id='$model_id',
-    local_dir='$local_dir',
-    allow_patterns=['*.safetensors', '*.bin', 'tokenizer*', '*.json', '*.md', '*.txt', '.gitattributes'],
-)
-print('  [DONE] $model_id')
-" 2>&1 | tail -5
+    mkdir -p "$local_dir"
+    huggingface-cli download "$model_id" \
+        --local-dir "$local_dir" \
+        --local-dir-use-symlinks False \
+        --include "*.safetensors" "*.bin" "tokenizer*" "*.json" "*.md" "*.txt" ".gitattributes"
+    echo "  [DONE] $model_id"
 }
 
 # Positive pair: Qwen2.5-1.5B base vs instruct (same family, same arch)
