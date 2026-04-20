@@ -17,26 +17,23 @@ From: pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime
 
 
 
-    # --- Frozen environment (15 packages) ---
-    # Sources: 0 both, 0 overlay-only, 15 setup-only
+    # --- Frozen environment (12 packages) ---
+    # Sources: 0 both, 0 overlay-only, 12 setup-only
     pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
     export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
     uv pip install --system \
-        'export' \  # setup
-        'filelock==3.13.1' \  # setup
-        'fsspec==2024.2.0' \  # setup
-        'huggingface_hub==0.24.7' \  # setup
-        'jinja2==3.1.3' \  # setup
-        'networkx==3.2.1' \  # setup
-        'numpy==1.26.4' \  # setup
-        'safetensors==0.4.5' \  # setup
-        'scikit_learn==1.3.2' \  # setup
-        'scipy==1.11.4' \  # setup
-        'sentencepiece==0.2.0' \  # setup
-        'sympy==1.12' \  # setup
-        'typing_extensions==4.9.0' \  # setup
-        'uv_break_system_packages' \  # setup
-        'uv_system_python'  # setup
+        'filelock==3.13.1' \
+        'fsspec==2024.2.0' \
+        'huggingface_hub==0.24.7' \
+        'jinja2==3.1.3' \
+        'networkx==3.2.1' \
+        'numpy==1.26.4' \
+        'safetensors==0.4.5' \
+        'scikit_learn==1.3.2' \
+        'scipy==1.11.4' \
+        'sentencepiece==0.2.0' \
+        'sympy==1.12' \
+        'typing_extensions==4.9.0'
 
 %environment
     export HOME=/home/user
