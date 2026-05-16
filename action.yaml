@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Pairwise lineage train/test split; 10 train metric values and 10 test metric values for awm across 3 experiments; scaled AWM reference primary metrics aligned to results.json; scored threshold-margin and false-positive metrics show small held-out gap."
+notes: "Packager audit: verified Hugging Face model fetches, no shared-path references, and fixed data/downloads .gitkeep tracking."
