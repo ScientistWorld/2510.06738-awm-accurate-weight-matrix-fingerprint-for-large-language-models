@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Re-run CPU-only train/test scoring after adding non-saturated threshold_margin_percent and zero-weighting saturated AUC-style metrics."
+notes: "Pairwise lineage train/test split; 10 train metric values and 10 test metric values for awm across 3 experiments; AUC-style metrics reported but zero-weighted after saturation, scored threshold-margin and false-positive metrics show small held-out gap."

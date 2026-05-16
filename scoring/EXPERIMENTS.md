@@ -1,7 +1,7 @@
 # Experiments
 
 ## overall_classification
-Tests whether a lineage-verification method can correctly classify model pairs as related or unrelated based on pairwise similarity scores. Uses standard ROC-based classification metrics to measure how well the method separates positive (related) pairs from negative (unrelated) pairs.
+Tests whether a lineage-verification method can correctly classify model pairs as related or unrelated based on pairwise similarity scores. Reports standard ROC-based classification metrics for context, and uses the worst-case threshold margin as the primary scored signal on this small split so the benchmark remains sensitive after perfect rank ordering.
 
 ## effectiveness_verification
 Tests that related model pairs produce high similarity scores while unrelated model pairs produce near-zero similarity scores, establishing the fundamental effectiveness of the fingerprinting approach.

@@ -21,3 +21,8 @@ Runtime concerns for the runner iteration:
 - The split is necessarily tiny because the scaled reproduction only has two positive and five negative pairs. AUC, pAUC, and TPR@1%FPR may saturate for the current method; the train/test gap is still meaningful mainly through the family/domain split and false-positive metrics.
 - `weight_manipulation_robustness` remains in `scoring/reference.json` from the full paper context, but the current split evaluators only rescore stored pairwise lineage artifacts. No manipulation artifacts are present in `scoring/results.json`, so runner-side train/test scores are expected to cover the three lineage experiments unless future method artifacts add manipulation records and evaluator support.
 - If a future method writes only `scoring/results.json` without method metadata and there is no usable `scoring/scores.json`, the split evaluators will use `submitted_method` as the score key. Prefer writing `method` or `method_name` into each result record, or naming artifacts `results_<method>.json`.
+
+Runner result notes:
+- Job `8f657f9e-ecb` produced train/test scores but confirmed the expected saturation: AUC, pAUC, and TPR@1%FPR were all 1.0 on both slices.
+- Added `threshold_margin_percent` as the scored primary metric for `overall_classification` and set the saturated AUC-style coefficients to 0.0 in `scoring/reference.json`. These metrics remain reported for context.
+- Job `530da1c9-4e8` reran the split successfully. Train/test method keys match exactly (`awm`), no score values are null, and the scored margin/false-positive metrics differ slightly across slices: threshold margin 99.8201 train vs 99.7954 test, mean negative similarity 0.1717 train vs 0.1912 test, max negative similarity 0.1743 train vs 0.2020 test.
