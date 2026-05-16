@@ -195,9 +195,6 @@ core.[0-9]*
 # Auto-added by swarm
 
 # Auto-added by swarm
-data/downloads/
-
-# Auto-added by swarm
 environment/*.tar.xz
 oci_layout/
 oci-image/
