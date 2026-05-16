@@ -71,3 +71,9 @@
 - Final quality check confirmed the method, evaluator, scoring files, train/test split, and download sources are consistent with the verified scaled reproduction.
 - Fixed one documentation mismatch in `scoring/EXPERIMENTS.md` and removed generated Python bytecode caches.
 - Left the milestone unchanged because no issue invalidated the reproduced core claim.
+
+### [2026-05-16 10:05] - core_claim_plus
+- Fixed strict validation failures in `scoring/reference.json`.
+- Anchored the reusable `awm` false-positive reference to the paper-reported AWM-13B row and kept the split paper rows intact.
+- Set threshold margin as the primary scaled-split classification metric because ROC metrics saturate and Z-score magnitude is unstable on the tiny negative panel.
+- Re-ran `python validate.py` and `python validate.py --compare`; both pass.

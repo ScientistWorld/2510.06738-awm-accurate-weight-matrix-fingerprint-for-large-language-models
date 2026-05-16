@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit complete: run.sh recomputes AWM before scoring, references are paper-only, scores include reproduced margin, and validation passes."
+notes: "Fixed strict scoring validation: generic AWM reference aligned to paper row, threshold margin is the scaled-split primary, and validation passes."

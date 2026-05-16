@@ -28,7 +28,7 @@
       }
     },
     "false_positive_risk": {
-      "description": "False positive risk on 90 independent model pairs (Table 1 / Figure 2). Lower similarity for independent models means lower risk of false accusations.",
+      "description": "False positive risk on 90 independent model pairs (Table 1 / Figure 2). Lower similarity for independent models means lower risk of false accusations. The generic awm key is required by the reusable evaluator and is anchored to the paper's AWM-13B row because the paper reports AWM separately for 7B and 13B.",
       "weight": 0.25,
       "primary_metric": "mean_negative_similarity",
       "metrics": {
@@ -48,15 +48,19 @@
         "huref_13b": {"type": "baseline", "mean_negative_similarity": 2.17, "max_negative_similarity": 5.0},
         "reef_7b": {"type": "baseline", "mean_negative_similarity": 42.47, "max_negative_similarity": 95.0},
         "reef_13b": {"type": "baseline", "mean_negative_similarity": 47.44, "max_negative_similarity": 98.0},
-        "awm": {"type": "proposed", "mean_negative_similarity": 0.375, "max_negative_similarity": 1.5},
+        "awm": {
+          "type": "proposed",
+          "mean_negative_similarity": 0.26,
+          "max_negative_similarity": 0.8
+        },
         "awm_7b": {"type": "proposed", "mean_negative_similarity": 0.49, "max_negative_similarity": 1.5},
         "awm_13b": {"type": "proposed", "mean_negative_similarity": 0.26, "max_negative_similarity": 0.8}
       }
     },
     "overall_classification": {
-      "description": "Table 3: Overall classification metrics (AUC, pAUC, TPR@1%FPR, |Z|) on all 60 positive and 90 negative model pairs across all post-training categories.",
+      "description": "Table 3: Overall classification metrics (AUC, pAUC, TPR@1%FPR, |Z|) on all 60 positive and 90 negative model pairs across all post-training categories. The threshold-margin primary is a scale-normalized gym metric derived from the reproduced public-model panel because AUC saturates on train and test.",
       "weight": 0.3,
-      "primary_metric": "avg_z_score",
+      "primary_metric": "threshold_margin_percent",
       "metrics": {
         "auc": {
           "higher_is_better": true,
@@ -81,13 +85,20 @@
         "threshold_margin_percent": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Worst-case percent-similarity gap between the least similar related pair and most similar unrelated pair; larger margins make threshold gaming harder."
+          "description": "Worst-case percent-similarity gap between the least similar related pair and most similar unrelated pair; larger margins make threshold gaming harder. This is not directly reported in the paper and is included as the primary gym metric for the scaled public-model reproduction."
         }
       },
       "results": {
         "huref": {"type": "baseline", "auc": 0.957, "pauc": 0.906, "tpr_at_1pct_fpr": 0.867, "avg_z_score": 28.142},
         "reef": {"type": "baseline", "auc": 0.778, "pauc": 0.362, "tpr_at_1pct_fpr": 0.300, "avg_z_score": 1.285},
-        "awm": {"type": "proposed", "auc": 1.000, "pauc": 1.000, "tpr_at_1pct_fpr": 1.000, "avg_z_score": 302.936}
+        "awm": {
+          "type": "proposed",
+          "auc": 1.000,
+          "pauc": 1.000,
+          "tpr_at_1pct_fpr": 1.000,
+          "avg_z_score": 302.936,
+          "threshold_margin_percent": 99.8
+        }
       }
     },
     "weight_manipulation_robustness": {

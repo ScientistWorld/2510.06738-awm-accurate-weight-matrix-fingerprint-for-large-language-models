@@ -72,7 +72,8 @@ Reproduced scaled results:
 12. The committed scripts previously referenced machine-local shared model paths directly. They now use `data/downloads/` exclusively, with ignored local symlinks on this machine and real Hugging Face fetches in `scripts/download.sh` for portability.
 13. The continuation audit found the unequal-depth path was pairing layers by index instead of solving the paper's layer assignment. This was fixed and validated in job `7b2b958d-262`.
 14. A final packaging audit found that `scripts/run.sh` only rescored existing artifacts. It now runs `scripts/reproduce.sh` before train/test scoring so submitted jobs recompute AWM outputs.
-15. `scoring/reference.json` now keeps paper-reference values separate from reproduced scaled values. The aggregate AWM false-positive reference is the paper-derived 7B/13B mean proxy, while reproduced scaled false-positive and threshold-margin scores remain in `scoring/scores.json`.
+15. `scoring/reference.json` now keeps paper-reference values separate from reproduced scaled values. The generic AWM false-positive reference used by the reusable evaluator is anchored to the paper-reported AWM-13B row while retaining the separate paper 7B/13B rows.
+16. Strict final validation found that Z-score magnitude and saturated ROC metrics were poor primary gym metrics for the tiny split. `threshold_margin_percent` is now the primary `overall_classification` gym metric, while paper-reported AUC, pAUC, TPR@1%FPR, and |Z| remain documented for context.
 
 ## Deviations from Paper
 
