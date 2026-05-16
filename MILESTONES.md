@@ -66,3 +66,8 @@
 - Final verification kept the workspace at the verified `core_claim_plus` state.
 - Removed the unvalidated weight-manipulation robustness panel from the default run path and scored target docs so `scripts/reproduce.sh`, `scoring/scores.json`, and the gym targets all describe the same completed experiments.
 - Verified that the remaining scored benchmark covers the expanded scaled panel from job `7b2b958d-262`.
+
+### [2026-05-16 10:00] - core_claim_plus
+- Final quality check confirmed the method, evaluator, scoring files, train/test split, and download sources are consistent with the verified scaled reproduction.
+- Fixed one documentation mismatch in `scoring/EXPERIMENTS.md` and removed generated Python bytecode caches.
+- Left the milestone unchanged because no issue invalidated the reproduced core claim.
