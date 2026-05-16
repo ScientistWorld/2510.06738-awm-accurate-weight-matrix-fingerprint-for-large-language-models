@@ -12,6 +12,7 @@ Discriminating related (derived) from unrelated (independent) LLM model pairs.
 How well-separated positive and negative similarity distributions are.
 
 - **Metric**: |Z| score (higher is better), average of |(positive_sim - neg_mean) / neg_std| across positive pairs
+- **Metric**: threshold margin in similarity percentage points (higher is better), computed as least-related-pair similarity minus largest-unrelated-pair similarity
 - **Evaluation**: Compute mean and std of negative pair similarities; for each positive pair, compute Z-score; average absolute values
 
 ## Constraint: false_positive_rate

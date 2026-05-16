@@ -139,6 +139,7 @@ def evaluate_pairs(results: List[Dict]) -> Dict:
         'pauc': float(pauc),
         'tpr_at_1pct_fpr': tpr_at_1pct,
         'avg_z_score': avg_z,
+        'threshold_margin_percent': (min(positive_sims) - max(negative_sims)) * scale,
         'neg_mean': neg_mean,
         'neg_std': neg_std,
         'avg_positive_similarity': mean(positive_sims),
@@ -209,6 +210,7 @@ def main():
                         'pauc': metrics.get('pauc', 0.0),
                         'tpr_at_1pct_fpr': metrics.get('tpr_at_1pct_fpr', 0.0),
                         'avg_z_score': metrics.get('avg_z_score', 0.0),
+                        'threshold_margin_percent': metrics.get('threshold_margin_percent', 0.0),
                     }
                 }
             },

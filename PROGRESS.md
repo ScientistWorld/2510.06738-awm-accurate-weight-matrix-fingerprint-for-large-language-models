@@ -49,6 +49,7 @@ Reproduced scaled results:
 | effectiveness_verification | positive similarity (%) | 99.5 | 99.996 |
 | effectiveness_verification | negative similarity (%) | 0.38 | 0.183 |
 | false_positive_risk | max negative similarity (%) | 1.5 | 0.202 |
+| overall_classification | threshold margin (%) | not reported | 99.792 |
 
 ## What Remains
 
@@ -70,6 +71,8 @@ Reproduced scaled results:
 11. The first expanded-panel submission did not start because `environment/setup.sh` timed out during unpinned PyTorch installation. A pinned-wheel retry also timed out, so the container now uses a CUDA PyTorch runtime base image and `setup.sh` installs only the smaller runtime dependencies.
 12. The committed scripts previously referenced machine-local shared model paths directly. They now use `data/downloads/` exclusively, with ignored local symlinks on this machine and real Hugging Face fetches in `scripts/download.sh` for portability.
 13. The continuation audit found the unequal-depth path was pairing layers by index instead of solving the paper's layer assignment. This was fixed and validated in job `7b2b958d-262`.
+14. A final packaging audit found that `scripts/run.sh` only rescored existing artifacts. It now runs `scripts/reproduce.sh` before train/test scoring so submitted jobs recompute AWM outputs.
+15. `scoring/reference.json` now keeps paper-reference values separate from reproduced scaled values. The aggregate AWM false-positive reference is the paper-derived 7B/13B mean proxy, while reproduced scaled false-positive and threshold-margin scores remain in `scoring/scores.json`.
 
 ## Deviations from Paper
 

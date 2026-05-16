@@ -19,6 +19,8 @@ The main benchmark is scaled down from the paper's full 60-positive / 90-negativ
 - Updated `CHECKLIST.md`, `PROGRESS.md`, and `MILESTONES.md` to describe the final verified `core_claim_plus` state.
 - Verified all Hugging Face model pages referenced by `scripts/download.sh` return HTTP 200.
 - Re-ran lightweight checks: `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, `python3 -m py_compile`, and `python3 validate.py --compare`; all passed.
+- Updated `scripts/run.sh` so a submitted job recomputes the AWM method via `scripts/reproduce.sh` before producing train/test split scores.
+- Cleaned `scoring/reference.json` so paper-reference entries no longer store reproduced scaled false-positive or threshold-margin values.
 
 ## Final Judgment
 The workspace is ready to serve as a research gym for the reproduced core claim. Improve-mode agents can inspect the implemented AWM method and compare against the checked-in scores. From-scratch agents can use the method-agnostic problem statement, evaluation docs, data download script, and reusable `eval/` pipeline without importing or depending on `method/`.

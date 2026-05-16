@@ -1,6 +1,7 @@
 #!/bin/bash
-# Job script for the ResearchGym train/test scoring split.
-# Scores every discovered result artifact without rerunning the frozen method.
+# Job script for the AWM ResearchGym reproduction.
+# Recomputes AWM pair similarities, writes standard scores, then writes the
+# train/test scoring split from the freshly generated result artifact.
 
 set -e
 
@@ -11,11 +12,15 @@ export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
 export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 
 echo "=========================================="
-echo "AWM Train/Test Evaluation Job - Start"
+echo "AWM End-to-End Reproduction Job - Start"
 echo "=========================================="
 echo "Date: $(date)"
 
 mkdir -p /home/user/scoring
+
+echo ""
+echo "=== Running end-to-end reproduction ==="
+bash scripts/reproduce.sh
 
 echo ""
 echo "=== Running train-slice evaluation ==="
