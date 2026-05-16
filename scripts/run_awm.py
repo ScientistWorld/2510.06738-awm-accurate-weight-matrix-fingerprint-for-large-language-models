@@ -116,6 +116,136 @@ for m1_path, m2_path, label, m1_name, m2_name in pairs:
 
     results.append(result)
 
+def apply_column_transform(matrix, perm=None, signs=None, scale=1.0):
+    transformed = matrix
+    if perm is not None:
+        transformed = transformed.index_select(1, perm)
+    if signs is not None:
+        transformed = transformed * signs.to(transformed.dtype).unsqueeze(0)
+    if scale != 1.0:
+        transformed = transformed / scale
+    return transformed.contiguous()
+
+
+def rotate_rows(matrix, angle=0.73):
+    """Apply a deterministic block-diagonal orthogonal rotation to matrix rows."""
+    rotated = matrix.clone()
+    cos = torch.tensor(float(torch.cos(torch.tensor(angle))), dtype=matrix.dtype)
+    sin = torch.tensor(float(torch.sin(torch.tensor(angle))), dtype=matrix.dtype)
+    even_count = (matrix.shape[0] // 2) * 2
+    if even_count == 0:
+        return rotated
+    first = matrix[0:even_count:2].clone()
+    second = matrix[1:even_count:2].clone()
+    rotated[0:even_count:2] = cos * first - sin * second
+    rotated[1:even_count:2] = sin * first + cos * second
+    return rotated.contiguous()
+
+
+def make_manipulated_cache(data, manipulation):
+    """Create an in-memory suspect model with the paper's weight manipulations."""
+    emb = data['emb']
+    hidden = emb.shape[1]
+    gen = torch.Generator(device='cpu')
+    gen.manual_seed(251006738)
+
+    perm = None
+    signs = None
+    emb_scale = 1.0
+    qk_scale = 1.0
+    rotate = False
+
+    if manipulation == 'permutation':
+        perm = torch.randperm(hidden, generator=gen)
+    elif manipulation == 'signature':
+        signs = torch.ones(hidden, dtype=emb.dtype)
+        signs[1::2] = -1
+    elif manipulation == 'constant_scaling':
+        emb_scale = 1.7
+        qk_scale = emb_scale
+    elif manipulation == 'orthogonal_transform':
+        rotate = True
+    else:
+        raise ValueError(f'Unknown manipulation: {manipulation}')
+
+    manipulated_emb = emb
+    if perm is not None:
+        manipulated_emb = manipulated_emb.index_select(1, perm)
+    if signs is not None:
+        manipulated_emb = manipulated_emb * signs.to(manipulated_emb.dtype).unsqueeze(0)
+    if emb_scale != 1.0:
+        manipulated_emb = manipulated_emb * emb_scale
+
+    manipulated_weights = {}
+    for layer, layer_data in data['weights'].items():
+        manipulated_weights[layer] = {}
+        for key, tensor in layer_data.items():
+            if key in ('q', 'k'):
+                updated = apply_column_transform(tensor, perm=perm, signs=signs, scale=qk_scale)
+                if rotate:
+                    updated = rotate_rows(updated)
+                manipulated_weights[layer][key] = updated
+            else:
+                manipulated_weights[layer][key] = tensor
+
+    return {
+        'weights': manipulated_weights,
+        'vocab': data['vocab'],
+        'emb': manipulated_emb.contiguous(),
+        'hidden_dim': data.get('hidden_dim'),
+        'name': f"{data.get('name', 'model')}-{manipulation}",
+        'path': f"{data.get('path', '')}#{manipulation}",
+    }
+
+
+def run_manipulation_panel():
+    """Score Appendix-F-style manipulation robustness on a scaled public model."""
+    base_name = 'Qwen2.5-1.5B'
+    if not available.get(base_name):
+        print(f'\nSkipping manipulation panel: {base_name} is unavailable')
+        return []
+
+    print('\n=== Computing weight-manipulation robustness panel ===', flush=True)
+    base_data = load_model_data(MODELS[base_name])
+    if base_data is None:
+        raise RuntimeError(f'Failed to load {base_name} for manipulation panel')
+
+    manipulation_results = []
+    for manipulation in ('permutation', 'signature', 'constant_scaling', 'orthogonal_transform'):
+        print(f'\n{base_name} vs {base_name}-{manipulation} [manipulated_positive]', flush=True)
+        suspect_data = make_manipulated_cache(base_data, manipulation)
+        result = awm_similarity_from_cache(base_data, suspect_data, device)
+        if 'error' in result:
+            raise RuntimeError(f'{manipulation}: {result["error"]}')
+        result['label'] = 'positive'
+        result['experiment'] = 'weight_manipulation_robustness'
+        result['manipulation'] = manipulation
+        result['model1_path'] = MODELS[base_name]
+        result['model2_path'] = suspect_data['path']
+        result['model1'] = base_name
+        result['model2'] = f'{base_name}-{manipulation}'
+        print(f'  Similarity: {result.get("avg_qk", 0.0):.4f}')
+        manipulation_results.append(result)
+        del suspect_data
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+    del base_data
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return manipulation_results
+
+
+try:
+    results.extend(run_manipulation_panel())
+except Exception as e:
+    print(f'  ERROR in manipulation panel: {e}')
+    import traceback
+    traceback.print_exc()
+    errors.append(f'manipulation panel: {e}')
+
 results_path = '/home/user/scoring/results.json'
 with open(results_path, 'w') as f:
     json.dump(results, f, indent=2)

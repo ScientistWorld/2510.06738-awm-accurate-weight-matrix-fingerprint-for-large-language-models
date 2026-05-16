@@ -167,6 +167,41 @@ def filter_lineage_results(results: List[Dict]) -> List[Dict]:
     ]
 
 
+def filter_manipulation_results(results: List[Dict]) -> List[Dict]:
+    """Return records from the explicit weight-manipulation robustness panel."""
+    return [
+        r for r in results
+        if r.get('experiment') == 'weight_manipulation_robustness'
+    ]
+
+
+def evaluate_manipulation_robustness(results: List[Dict], lineage_metrics: Dict) -> Dict:
+    """Compute robustness metrics from method-emitted manipulated-pair scores."""
+    if not results:
+        return {}
+
+    similarities = [float(r.get('avg_qk', r.get('similarity', 0.0))) for r in results]
+    scale = 100.0 if max(similarities) <= 1.5 else 1.0
+
+    negative_sims = lineage_metrics.get('negative_similarities', [])
+    if negative_sims:
+        detection_threshold = max(negative_sims)
+    else:
+        # Fallback for standalone manipulation artifacts. Similarities are
+        # normally in [0, 1], so 0.5 is a conservative lineage threshold.
+        detection_threshold = 0.5 if max(similarities) <= 1.5 else 50.0
+
+    detected = [sim > detection_threshold for sim in similarities]
+    return {
+        'detection_rate': sum(detected) / len(detected),
+        'avg_similarity': mean(similarities) * scale,
+        'min_similarity': min(similarities) * scale,
+        'detection_threshold': detection_threshold * scale,
+        'n_manipulated_pairs': len(similarities),
+        'manipulation_similarities': [float(sim) for sim in similarities],
+    }
+
+
 def compute_separation_gap(positive_sims: List[float], negative_sims: List[float]) -> float:
     """Compute separation gap between positive and negative distributions."""
     return mean(positive_sims) - mean(negative_sims)
@@ -190,9 +225,16 @@ def main():
         sys.exit(1)
 
     metrics = evaluate_pairs(lineage_results)
+    manipulation_metrics = evaluate_manipulation_robustness(
+        filter_manipulation_results(results),
+        metrics,
+    )
 
     # Output raw metrics
-    print(json.dumps(metrics, indent=2))
+    output_metrics = dict(metrics)
+    if manipulation_metrics:
+        output_metrics['weight_manipulation_robustness'] = manipulation_metrics
+    print(json.dumps(output_metrics, indent=2))
 
     # Also save to scores.json format (aligned with reference.json structure)
     scores_path = '/home/user/scoring/scores.json'
@@ -233,6 +275,16 @@ def main():
             }
         }
     }
+    if manipulation_metrics:
+        scores['experiments']['weight_manipulation_robustness'] = {
+            'results': {
+                'awm': {
+                    'detection_rate': manipulation_metrics.get('detection_rate', 0.0),
+                    'avg_similarity': manipulation_metrics.get('avg_similarity', 0.0),
+                    'min_similarity': manipulation_metrics.get('min_similarity', 0.0),
+                }
+            }
+        }
 
     with open(scores_path, 'w') as f:
         json.dump(scores, f, indent=2)

@@ -77,3 +77,8 @@
 - Anchored the reusable `awm` false-positive reference to the paper-reported AWM-13B row and kept the split paper rows intact.
 - Set threshold margin as the primary scaled-split classification metric because ROC metrics saturate and Z-score magnitude is unstable on the tiny negative panel.
 - Re-ran `python validate.py` and `python validate.py --compare`; both pass.
+
+### [2026-05-16 10:10] - core_claim_plus
+- Added a real weight-manipulation robustness run path for the paper's permutation, signature, constant-scaling, and orthogonal-transform threat-model cases on the scaled public model panel.
+- Updated the method-agnostic evaluator to score manipulation artifacts emitted by the method runner rather than regenerating manipulations inside `eval/`.
+- Queued a fresh GPU test job to regenerate `scoring/results.json` and `scoring/scores.json`; the milestone remains `core_claim_plus` until those new robustness scores complete.

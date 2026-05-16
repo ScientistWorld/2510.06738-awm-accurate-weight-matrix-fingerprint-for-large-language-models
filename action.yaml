@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Fixed strict scoring validation: generic AWM reference aligned to paper row, threshold margin is the scaled-split primary, and validation passes."
+notes: "Regenerate AWM scores with the added scaled weight-manipulation robustness panel (permutation, signature, scaling, orthogonal transform) and train/test splits."

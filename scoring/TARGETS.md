@@ -21,3 +21,11 @@ Independent model pairs must not be misclassified as related.
 - **Metric**: Mean similarity of independent (negative) model pairs (lower is better)
 - **Metric**: Max similarity of independent model pairs (lower is better)
 - **Evaluation**: Compute pairwise similarities for independent model pairs; lower values indicate lower false positive risk. The paper reports 90 independent pairs, while this gym's checked-in scaled reproduction uses the completed public-model panel documented in `PROGRESS.md`.
+
+## Constraint: weight_manipulation_robustness
+Related model pairs should remain detectable after admissible weight-space manipulations from the paper's threat model.
+
+- **Metric**: Detection rate across manipulated related pairs (higher is better)
+- **Metric**: Average manipulated-pair similarity (higher is better)
+- **Metric**: Minimum manipulated-pair similarity (higher is better)
+- **Evaluation**: Score method-emitted manipulated-pair results and count a manipulated related pair as detected when its similarity exceeds the largest unrelated-pair similarity in the same result artifact.
