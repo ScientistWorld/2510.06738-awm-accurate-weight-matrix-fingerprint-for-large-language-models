@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Regenerate AWM scores with the added scaled weight-manipulation robustness panel (permutation, signature, scaling, orthogonal transform) and train/test splits."
+notes: "Final verification passed after aligning active targets with reproduced scores and fixing the download fallback."

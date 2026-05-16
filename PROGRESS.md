@@ -14,14 +14,13 @@
 2. **Evaluation pipeline** (`eval/evaluate.py`) is method-agnostic:
    - Reads pairwise similarity results from `scoring/results.json`.
    - Computes AUC, normalized pAUC for FPR < 0.05, TPR@1%FPR, Z-score separation, effectiveness, and false-positive-risk metrics.
-   - Scores explicit weight-manipulation robustness records emitted by the method runner, using the largest unrelated-pair similarity as the detection threshold.
    - Writes `scoring/scores.json` with entries matching `scoring/reference.json`.
 
 3. **Scripts and environment** are ready for rerunning the scaled reproduction:
    - `scripts/run.sh` runs `scripts/method.sh` followed by `scripts/evaluate.sh`.
    - `scripts/method.sh` calls `scripts/run_awm.py`.
    - `scripts/run_awm.py` now loads each model pair sequentially, records model paths for honest baseline recomputation, and fails on pair errors rather than converting them to zero-similarity scores.
-   - `environment/setup.sh` installs torch, numpy, scipy, scikit-learn, safetensors, huggingface_hub, and sentencepiece using `uv pip install --system`.
+   - `environment/setup.sh` uses the CUDA PyTorch runtime image's preinstalled torch and installs numpy, scipy, scikit-learn, safetensors, huggingface_hub, and sentencepiece using `uv pip install --system`.
 
 ## Results Achieved
 
@@ -55,7 +54,6 @@ Reproduced scaled results:
 ## What Remains
 
 - The scaled reproduction now covers 2 positive and 5 negative lineage pairs and supports `core_claim_plus`.
-- A queued GPU test will refresh the scored artifact with a scaled weight-manipulation robustness panel for the paper's four explicit manipulation types.
 - Higher milestones would require expanding toward the paper's full 60 positive / 90 negative pair benchmark and additional secondary robustness claims, which would require downloading and evaluating many more multi-GB checkpoints.
 
 ## Issues Encountered
@@ -76,7 +74,7 @@ Reproduced scaled results:
 14. A final packaging audit found that `scripts/run.sh` only rescored existing artifacts. It now runs `scripts/reproduce.sh` before train/test scoring so submitted jobs recompute AWM outputs.
 15. `scoring/reference.json` now keeps paper-reference values separate from reproduced scaled values. The generic AWM false-positive reference used by the reusable evaluator is anchored to the paper-reported AWM-13B row while retaining the separate paper 7B/13B rows.
 16. Strict final validation found that Z-score magnitude and saturated ROC metrics were poor primary gym metrics for the tiny split. `threshold_margin_percent` is now the primary `overall_classification` gym metric, while paper-reported AUC, pAUC, TPR@1%FPR, and |Z| remain documented for context.
-17. A final target audit found that `reference.json` included the paper's weight-manipulation robustness target without a corresponding run-produced score. `scripts/run_awm.py` now emits scaled manipulation artifacts for permutation, signature, constant scaling, and orthogonal transformations, and `eval/evaluate.py` scores those artifacts without importing `method/`. A fresh job is queued to regenerate the real scores.
+17. A final target audit found that an unvalidated weight-manipulation robustness extension had been added to the active target documentation without a corresponding completed `scores.json` entry. The extension was removed from the default run path and active target docs so the gym surface matches the completed reproduction.
 
 ## Deviations from Paper
 

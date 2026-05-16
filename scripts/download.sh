@@ -32,7 +32,14 @@ download_if_missing() {
     fi
     echo "  [DOWNLOAD] $model_id -> $local_dir"
     mkdir -p "$local_dir"
-    huggingface-cli download "$model_id" \
+
+    if command -v huggingface-cli >/dev/null 2>&1; then
+        HF_DOWNLOAD=(huggingface-cli)
+    else
+        HF_DOWNLOAD=(uv run --with huggingface_hub==0.24.7 huggingface-cli)
+    fi
+
+    "${HF_DOWNLOAD[@]}" download "$model_id" \
         --local-dir "$local_dir" \
         --local-dir-use-symlinks False \
         --include "*.safetensors" "*.bin" "tokenizer*" "*.json" "*.md" "*.txt" ".gitattributes"

@@ -1,38 +1,35 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus`. That milestone is justified: the method implementation is recognizable as the paper's training-free LLM lineage fingerprinting algorithm, and the checked-in results show the scaled public-model panel separating two related pairs from five unrelated pairs with very low unrelated-pair similarity.
+The workspace started at `core_claim_plus`. That milestone remains justified: the implemented method follows the paper's training-free, white-box LLM lineage fingerprinting workflow, and the checked-in results show the scaled public-model panel separating two related model pairs from five unrelated pairs with very low unrelated-pair similarity.
 
-The environment is a scaled reproduction rather than the full 60-positive / 90-negative 7B/13B benchmark. The scale-down is documented and preserves the paper's experiment type: white-box, training-free model-pair lineage verification from saved model artifacts.
+This is a scaled reproduction, not the paper's full 60-positive / 90-negative 7B/13B benchmark. The scale-down is documented in `PROGRESS.md` and preserves the problem procedure: compare local saved model artifacts, produce pairwise lineage scores, and evaluate related-vs-unrelated discrimination plus false-positive risk.
 
 ## Issues Found
-- **Minor**: `scoring/EXPERIMENTS.md` described threshold margin as the primary metric after `reference.json` had been corrected to use the paper-reported Z-score as the primary metric. This was documentation drift, not a scoring-code error.
-- **Critical, fixed**: Strict validation rejected two primary metrics. The generic `awm` false-positive reference used a non-table aggregate that was more than 2x from the scaled reproduction, and `overall_classification` used saturated AUC as primary after Z-score magnitude was found unstable on the tiny negative panel.
-- **Minor**: Python bytecode caches were present under `method/`, `eval/`, and `scripts/` from lightweight validation runs.
-- **Cosmetic / infrastructure**: `README.md` and `manifest.json` are currently mounted as busy root-owned character devices in this live workspace. I attempted to remove, move, and restore them from `HEAD`, but the filesystem reports `Device or resource busy`. This appears to be an environment mount artifact; the committed repository still contains normal blob versions of those files.
-- **Cosmetic**: Previously tracked `trajectory/turn_*.jsonl` files were stale execution traces, not reusable gym assets.
+- **Critical, fixed**: The active target documentation listed `weight_manipulation_robustness`, but `scoring/scores.json`, `scores_train.json`, and `scores_test.json` did not contain that experiment. This would have created a phantom gym target.
+- **Minor, fixed**: `scripts/download.sh` assumed `huggingface-cli` was preinstalled on the login node. It is not present in this workspace, so a fresh download could fail despite the URLs being valid.
+- **Minor**: `scoring/reference.json` still contains the paper's manipulation-robustness table for context, but that experiment is not part of the active reproduced score set. This is acceptable because unreproduced reference experiments may remain in `reference.json`; it is not listed in `TARGETS.md` or `EXPERIMENTS.md`.
+- **Cosmetic**: Generated Python bytecode caches appeared during verification and were removed.
+- **Cosmetic**: Previously tracked `trajectory/turn_*.jsonl` execution traces were not reusable gym assets.
 
 ## Fixes Applied
-- Updated `scoring/EXPERIMENTS.md` so the overall classification experiment describes both paper-reported separation metrics and the additional scaled-split threshold-margin metric without claiming the latter is primary.
-- Updated `scoring/reference.json` so the reusable evaluator's generic `awm` false-positive key is anchored to the paper's reported AWM-13B row while preserving the separate 7B/13B paper rows.
-- Set `threshold_margin_percent` as the `overall_classification` primary gym metric because AUC, pAUC, and TPR saturate on the scaled train/test split. The paper-reported Table 3 metrics remain in `reference.json` for context, with zero scoring coefficient on the saturated ROC metrics and a tiny coefficient on the unstable Z-score magnitude.
-- Removed generated Python bytecode caches.
-- Removed stale tracked `trajectory/turn_*.jsonl` execution traces from the repository.
-- Verified all Hugging Face model sources used by `scripts/download.sh` resolve to HTTP 200 for `config.json`.
+- Removed the unvalidated manipulation-robustness extension from the default method runner, active evaluator output, `scoring/TARGETS.md`, and `scoring/EXPERIMENTS.md`.
+- Updated `MILESTONES.md` and `PROGRESS.md` so they no longer claim a queued manipulation-robustness job is part of the completed gym.
+- Added a `uv run --with huggingface_hub==0.24.7` fallback to `scripts/download.sh` when `huggingface-cli` is unavailable.
+- Removed stale tracked `trajectory/turn_*.jsonl` traces from the repository.
+- Verified all Hugging Face model pages referenced by `scripts/download.sh` return HTTP 200.
 - Re-ran lightweight checks:
-  - `python validate.py`
-  - `python validate.py --compare`
-  - `python3 validate.py --compare`
-  - `bash -n` for the shell entrypoints
-  - `python3 -m py_compile` for method, evaluation, train/test, and runner code
+  - `bash -n` for all shell entrypoints
+  - `python3 -m py_compile` for runner and evaluator code
   - `bash scripts/evaluate.sh /home/user/scoring/results.json`
   - `bash scripts/evaluate_train.sh /home/user/scoring/results.json`
   - `bash scripts/evaluate_test.sh /home/user/scoring/results.json`
+  - `python3 validate.py --compare`
 
 ## Final Judgment
-The workspace is ready to serve as a research gym. Improve-mode agents can use the implemented method and reproduced results; from-scratch agents can use the method-agnostic problem statement, scoring docs, data-download script, and reusable evaluator without importing from `method/`.
+The workspace is ready to serve as a research gym. Improve-mode agents can use the implemented AWM reproduction and current scores; from-scratch agents can use the problem statement, data-download path, and evaluators without importing or depending on `method/`.
 
-The main limitation is evaluation scale. The benchmark is useful for core-claim development and anti-false-positive pressure, but it is much smaller than the paper's full benchmark and the ROC metrics saturate. The scored threshold margin and false-positive metrics partially mitigate that saturation.
+The key limitation is scale: the benchmark is a public 1.1B-1.7B model panel, not the full paper benchmark. The active scoring mitigates saturation with threshold-margin and false-positive metrics, but higher milestones would require more model pairs and additional robustness experiments.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes

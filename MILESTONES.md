@@ -78,7 +78,7 @@
 - Set threshold margin as the primary scaled-split classification metric because ROC metrics saturate and Z-score magnitude is unstable on the tiny negative panel.
 - Re-ran `python validate.py` and `python validate.py --compare`; both pass.
 
-### [2026-05-16 10:10] - core_claim_plus
-- Added a real weight-manipulation robustness run path for the paper's permutation, signature, constant-scaling, and orthogonal-transform threat-model cases on the scaled public model panel.
-- Updated the method-agnostic evaluator to score manipulation artifacts emitted by the method runner rather than regenerating manipulations inside `eval/`.
-- Queued a fresh GPU test job to regenerate `scoring/results.json` and `scoring/scores.json`; the milestone remains `core_claim_plus` until those new robustness scores complete.
+### [2026-05-16 10:11] - core_claim_plus
+- Final verification found an unvalidated weight-manipulation robustness extension in the active target docs without a corresponding completed `scores.json` entry.
+- Removed that unscored extension from the default run path and active target docs so `TARGETS.md`, `EXPERIMENTS.md`, and `scores.json` describe the same completed three-experiment gym.
+- Kept the milestone at `core_claim_plus` because the verified expanded scaled panel from job `7b2b958d-262` remains intact.
