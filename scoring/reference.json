@@ -56,27 +56,32 @@
     "overall_classification": {
       "description": "Table 3: Overall classification metrics (AUC, pAUC, TPR@1%FPR, |Z|) on all 60 positive and 90 negative model pairs across all post-training categories.",
       "weight": 0.3,
-      "primary_metric": "auc",
+      "primary_metric": "threshold_margin_percent",
       "metrics": {
         "auc": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "ROC area for separating related from unrelated model pairs across thresholds."
+          "coefficient": 0.0,
+          "description": "ROC area for separating related from unrelated model pairs across thresholds; reported for context but not scored in the tiny split because it saturated in the real run."
         },
         "pauc": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Normalized ROC area in the low-false-positive regime, where lineage-verification mistakes are most costly."
+          "coefficient": 0.0,
+          "description": "Normalized ROC area in the low-false-positive regime; reported for context but not scored in the tiny split because it saturated in the real run."
         },
         "tpr_at_1pct_fpr": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Related-pair detection rate at 1% false-positive rate."
+          "coefficient": 0.0,
+          "description": "Related-pair detection rate at 1% false-positive rate; reported for context but not scored in the tiny split because it saturated in the real run."
         },
         "avg_z_score": {
           "higher_is_better": true,
           "coefficient": 0.001,
           "description": "Average absolute standard-deviation separation of related-pair similarities from the unrelated-pair distribution."
+        },
+        "threshold_margin_percent": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Worst-case percent-similarity gap between the least similar related pair and most similar unrelated pair; larger margins make threshold gaming harder."
         }
       },
       "results": {

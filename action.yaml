@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run CPU-only evaluate_train.sh and evaluate_test.sh over discovered scoring/results*.json artifacts; populate scores_train/test.json for inspection."
+notes: "Re-run CPU-only train/test scoring after adding non-saturated threshold_margin_percent and zero-weighting saturated AUC-style metrics."

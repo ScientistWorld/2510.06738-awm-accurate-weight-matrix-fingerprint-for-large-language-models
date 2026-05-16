@@ -243,6 +243,7 @@ def evaluate_pairs(results: List[Dict]) -> Dict[str, float]:
         "pauc": pauc,
         "tpr_at_1pct_fpr": interp(0.01, fpr, tpr),
         "avg_z_score": avg_z,
+        "threshold_margin_percent": (min(positive_sims) - max(negative_sims)) * scale,
         "avg_positive_similarity_percent": mean(positive_sims) * scale,
         "avg_negative_similarity_percent": mean(negative_sims) * scale,
         "max_negative_similarity_percent": float(max(negative_sims) * scale),
@@ -263,6 +264,7 @@ def scores_payload(method_metrics: Dict[str, Dict[str, float]]) -> Dict:
                         "pauc": metrics["pauc"],
                         "tpr_at_1pct_fpr": metrics["tpr_at_1pct_fpr"],
                         "avg_z_score": metrics["avg_z_score"],
+                        "threshold_margin_percent": metrics["threshold_margin_percent"],
                     }
                     for method, metrics in method_metrics.items()
                 }
