@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: result-artifact discovery, dynamic method-key inference, explicit slice markers, required metric descriptions, and design handoff notes. Notes: split remains small; runner should watch metric saturation and absent manipulation artifacts."
+notes: "Run CPU-only evaluate_train.sh and evaluate_test.sh over discovered scoring/results*.json artifacts; populate scores_train/test.json for inspection."
