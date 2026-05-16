@@ -5,9 +5,21 @@
       "weight": 0.25,
       "primary_metric": "avg_similarity_positive",
       "metrics": {
-        "avg_similarity_positive": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_similarity_negative": {"higher_is_better": false, "coefficient": -1.0},
-        "separation_gap": {"higher_is_better": true, "coefficient": 1.0}
+        "avg_similarity_positive": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean similarity assigned to related model pairs; higher values indicate stronger lineage evidence."
+        },
+        "avg_similarity_negative": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean similarity assigned to unrelated model pairs; lower values reduce false lineage evidence."
+        },
+        "separation_gap": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Difference between related-pair and unrelated-pair mean similarity; larger gaps indicate better discrimination."
+        }
       },
       "results": {
         "huref": {"type": "baseline", "avg_similarity_positive": 43.0, "avg_similarity_negative": 2.87, "separation_gap": 40.13},
@@ -20,8 +32,16 @@
       "weight": 0.25,
       "primary_metric": "mean_negative_similarity",
       "metrics": {
-        "mean_negative_similarity": {"higher_is_better": false, "coefficient": -1.0},
-        "max_negative_similarity": {"higher_is_better": false, "coefficient": -1.0}
+        "mean_negative_similarity": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Average similarity across unrelated model pairs; lower values indicate lower systematic false-positive risk."
+        },
+        "max_negative_similarity": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Largest similarity observed among unrelated model pairs; lower values guard against worst-case false accusations."
+        }
       },
       "results": {
         "huref_7b": {"type": "baseline", "mean_negative_similarity": 3.56, "max_negative_similarity": 8.0},
@@ -38,10 +58,26 @@
       "weight": 0.3,
       "primary_metric": "auc",
       "metrics": {
-        "auc": {"higher_is_better": true, "coefficient": 1.0},
-        "pauc": {"higher_is_better": true, "coefficient": 0.5},
-        "tpr_at_1pct_fpr": {"higher_is_better": true, "coefficient": 0.5},
-        "avg_z_score": {"higher_is_better": true, "coefficient": 0.001}
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC area for separating related from unrelated model pairs across thresholds."
+        },
+        "pauc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Normalized ROC area in the low-false-positive regime, where lineage-verification mistakes are most costly."
+        },
+        "tpr_at_1pct_fpr": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Related-pair detection rate at 1% false-positive rate."
+        },
+        "avg_z_score": {
+          "higher_is_better": true,
+          "coefficient": 0.001,
+          "description": "Average absolute standard-deviation separation of related-pair similarities from the unrelated-pair distribution."
+        }
       },
       "results": {
         "huref": {"type": "baseline", "auc": 0.957, "pauc": 0.906, "tpr_at_1pct_fpr": 0.867, "avg_z_score": 28.142},
@@ -54,9 +90,21 @@
       "weight": 0.2,
       "primary_metric": "detection_rate",
       "metrics": {
-        "detection_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "avg_similarity": {"higher_is_better": true, "coefficient": 0.2},
-        "min_similarity": {"higher_is_better": true, "coefficient": 0.2}
+        "detection_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of manipulated related models still detected as related."
+        },
+        "avg_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean similarity assigned to manipulated related models."
+        },
+        "min_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Worst-case similarity assigned to a manipulated related model."
+        }
       },
       "results": {
         "awm": {"type": "proposed", "detection_rate": 1.0, "avg_similarity": 100.0, "min_similarity": 100.0}

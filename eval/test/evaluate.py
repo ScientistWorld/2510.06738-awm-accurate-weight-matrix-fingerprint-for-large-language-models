@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Dict, Iterable, List, Sequence, Tuple
@@ -34,6 +35,55 @@ def load_results(results_path: str) -> List[Dict]:
     if not isinstance(data, list):
         raise ValueError("Expected result file to contain a JSON list of pair records")
     return data
+
+
+def method_key(results_path: str, results: Sequence[Dict]) -> str:
+    declared = {
+        str(r[field])
+        for r in results
+        for field in ("method", "method_name", "method_id")
+        if isinstance(r.get(field), str) and r.get(field)
+    }
+    if len(declared) == 1:
+        return sanitize_key(next(iter(declared)))
+
+    stem = Path(results_path).stem
+    if stem.startswith("results_"):
+        return sanitize_key(stem[len("results_"):])
+    if stem != "results":
+        return sanitize_key(stem)
+    discovered = existing_score_method_key()
+    return discovered or "submitted_method"
+
+
+def sanitize_key(value: str) -> str:
+    key = re.sub(r"[^A-Za-z0-9_.-]+", "_", value.strip())
+    return key.strip("._-") or "submitted_method"
+
+
+def existing_score_method_key() -> str | None:
+    scores_path = Path("/home/user/scoring/scores.json")
+    if not scores_path.exists():
+        return None
+    try:
+        data = json.loads(scores_path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+    experiments = data.get("experiments", data)
+    if not isinstance(experiments, dict):
+        return None
+
+    keys: set[str] = set()
+    for exp_data in experiments.values():
+        if not isinstance(exp_data, dict):
+            continue
+        results = exp_data.get("results", exp_data)
+        if isinstance(results, dict):
+            keys.update(k for k, v in results.items() if isinstance(k, str) and isinstance(v, dict))
+    if len(keys) == 1:
+        return sanitize_key(next(iter(keys)))
+    return None
 
 
 def canonical_name(value: object) -> str | None:
@@ -202,34 +252,38 @@ def evaluate_pairs(results: List[Dict]) -> Dict[str, float]:
     }
 
 
-def scores_payload(metrics: Dict[str, float]) -> Dict:
+def scores_payload(method_metrics: Dict[str, Dict[str, float]]) -> Dict:
     return {
+        "slice": "test",
         "experiments": {
             "overall_classification": {
                 "results": {
-                    "awm": {
+                    method: {
                         "auc": metrics["auc"],
                         "pauc": metrics["pauc"],
                         "tpr_at_1pct_fpr": metrics["tpr_at_1pct_fpr"],
                         "avg_z_score": metrics["avg_z_score"],
                     }
+                    for method, metrics in method_metrics.items()
                 }
             },
             "effectiveness_verification": {
                 "results": {
-                    "awm": {
+                    method: {
                         "avg_similarity_positive": metrics["avg_positive_similarity_percent"],
                         "avg_similarity_negative": metrics["avg_negative_similarity_percent"],
                         "separation_gap": metrics["separation_gap_percent"],
                     }
+                    for method, metrics in method_metrics.items()
                 }
             },
             "false_positive_risk": {
                 "results": {
-                    "awm": {
+                    method: {
                         "mean_negative_similarity": metrics["avg_negative_similarity_percent"],
                         "max_negative_similarity": metrics["max_negative_similarity_percent"],
                     }
+                    for method, metrics in method_metrics.items()
                 }
             },
         }
@@ -237,21 +291,30 @@ def scores_payload(metrics: Dict[str, float]) -> Dict:
 
 
 def main() -> None:
-    results_path = sys.argv[1] if len(sys.argv) > 1 else "/home/user/scoring/results.json"
-    if not os.path.exists(results_path):
-        print(f"Error: Results file not found: {results_path}", file=sys.stderr)
-        sys.exit(1)
+    result_paths = sys.argv[1:] if len(sys.argv) > 1 else ["/home/user/scoring/results.json"]
+    method_metrics: Dict[str, Dict[str, float]] = {}
 
-    results = load_results(results_path)
-    selected = select_heldout_slice(results)
-    metrics = evaluate_pairs(selected)
-    payload = scores_payload(metrics)
+    for results_path in result_paths:
+        if not os.path.exists(results_path):
+            print(f"Error: Results file not found: {results_path}", file=sys.stderr)
+            sys.exit(1)
+
+        results = load_results(results_path)
+        key = method_key(results_path, results)
+        selected = select_heldout_slice(results)
+        metrics = evaluate_pairs(selected)
+        if key in method_metrics:
+            raise ValueError(f"Duplicate method key inferred for test slice: {key}")
+        method_metrics[key] = metrics
+        print(f"{key}:")
+        print(json.dumps(metrics, indent=2))
+
+    payload = scores_payload(method_metrics)
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w") as f:
         json.dump(payload, f, indent=2)
 
-    print(json.dumps(metrics, indent=2))
     print(f"\nTest scores written to {OUTPUT_PATH}")
 
 

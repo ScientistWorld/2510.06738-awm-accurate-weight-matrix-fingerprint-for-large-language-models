@@ -1,12 +1,12 @@
 #!/bin/bash
 # Train-slice evaluation script for AWM model fingerprinting.
 #
-# Computes classification metrics from pairwise similarity results.
-# Reads from scoring/results.json by default, writes to scoring/scores_train.json.
+# Computes classification metrics from pairwise similarity result artifacts.
+# Discovers scoring/results*.json by default, writes to scoring/scores_train.json.
 #
 # Usage:
-#   bash scripts/evaluate_train.sh [results_file]
-#   bash scripts/evaluate_train.sh /home/user/scoring/results.json
+#   bash scripts/evaluate_train.sh
+#   bash scripts/evaluate_train.sh /home/user/scoring/results.json [...]
 
 set -e
 
@@ -14,15 +14,30 @@ cd /home/user
 
 export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
 
-RESULTS_FILE="${1:-/home/user/scoring/results.json}"
+if [ "$#" -gt 0 ]; then
+    RESULTS_FILES=("$@")
+else
+    mapfile -t RESULTS_FILES < <(
+        find /home/user/scoring -maxdepth 1 -type f \
+            \( -name 'results.json' -o -name 'results_*.json' \) | sort
+    )
+fi
 
-if [ ! -f "$RESULTS_FILE" ]; then
-    echo "Error: Results file not found: $RESULTS_FILE"
-    echo "Run scripts/method.sh first to generate results."
+if [ "${#RESULTS_FILES[@]}" -eq 0 ]; then
+    echo "Error: no result artifacts found in /home/user/scoring"
+    echo "Run a method first to generate scoring/results.json or scoring/results_<method>.json."
     exit 1
 fi
 
-echo "=== AWM Train Evaluation ==="
-echo "Results file: $RESULTS_FILE"
+for results_file in "${RESULTS_FILES[@]}"; do
+    if [ ! -f "$results_file" ]; then
+        echo "Error: Results file not found: $results_file"
+        exit 1
+    fi
+done
 
-python3 eval/train/evaluate.py "$RESULTS_FILE"
+echo "=== AWM Train Evaluation ==="
+printf 'Result artifacts:\n'
+printf '  %s\n' "${RESULTS_FILES[@]}"
+
+python3 eval/train/evaluate.py "${RESULTS_FILES[@]}"
