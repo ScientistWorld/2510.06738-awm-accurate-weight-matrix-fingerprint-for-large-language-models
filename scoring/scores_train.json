@@ -7,7 +7,8 @@
           "auc": 1.0,
           "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_z_score": 38592.103473687115
+          "avg_z_score": 38592.103473687115,
+          "threshold_margin_percent": 99.82014134987945
         }
       }
     },
