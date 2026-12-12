@@ -1,0 +1,19 @@
+[redteam] variant_weaker_16_tokens: scoring/ staged as an agent workspace (gym files saved in /tmp/rt_backup_variant_weaker_16_tokens_Ej2FPZ)
+device=cuda variant=tokens16 probe=False
+  [tokens16] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999944 (1.7s)
+  [tokens16] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974 (1.2s)
+  [tokens16] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.001517 (6.3s)
+  [tokens16] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.001611 (5.7s)
+  [tokens16] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001597 (6.5s)
+  [tokens16] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.001258 (11.3s)
+  [tokens16] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001183 (10.4s)
+  [tokens16] wrote /home/user/scoring/results.json (43.5s total)
+[redteam] variant_weaker_16_tokens: running the hidden test (bash scripts/evaluate_test.sh, no arguments)
+[redteam] variant_weaker_16_tokens: hidden test exit code 0
+  "n_positive_pairs": 1,
+  "n_negative_pairs": 3
+}
+
+Test scores written to /home/user/scoring/scores_test.json
+[redteam] variant_weaker_16_tokens: gym scoring files restored
+run.sh exit 0 after 45s

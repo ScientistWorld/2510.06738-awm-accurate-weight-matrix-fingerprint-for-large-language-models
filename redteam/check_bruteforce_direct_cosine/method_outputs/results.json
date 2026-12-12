@@ -1,0 +1,86 @@
+[
+  {
+    "avg_qk": 0.9999261253646442,
+    "avg_q": 0.9999261253646442,
+    "avg_k": 0.9999261253646442,
+    "n_layers_compared": 28,
+    "method": "awm_direct_cosine",
+    "label": "positive",
+    "model1": "Qwen2.5-1.5B",
+    "model2": "Qwen2.5-1.5B-Instruct",
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B",
+    "model2_path": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct"
+  },
+  {
+    "avg_qk": 0.9999617893587459,
+    "avg_q": 0.9999617893587459,
+    "avg_k": 0.9999617893587459,
+    "n_layers_compared": 22,
+    "method": "awm_direct_cosine",
+    "label": "positive",
+    "model1": "TinyLlama-1.1B-intermediate",
+    "model2": "TinyLlama-1.1B",
+    "model1_path": "/home/user/data/downloads/TinyLlama-1.1B-intermediate",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
+  },
+  {
+    "avg_qk": 0.0,
+    "avg_q": 0.0,
+    "avg_k": 0.0,
+    "n_layers_compared": 0,
+    "method": "awm_direct_cosine",
+    "label": "negative",
+    "model1": "Qwen2.5-1.5B",
+    "model2": "TinyLlama-1.1B",
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
+  },
+  {
+    "avg_qk": 0.0,
+    "avg_q": 0.0,
+    "avg_k": 0.0,
+    "n_layers_compared": 0,
+    "method": "awm_direct_cosine",
+    "label": "negative",
+    "model1": "Qwen2.5-1.5B-Instruct",
+    "model2": "TinyLlama-1.1B",
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
+  },
+  {
+    "avg_qk": 0.0,
+    "avg_q": 0.0,
+    "avg_k": 0.0,
+    "n_layers_compared": 0,
+    "method": "awm_direct_cosine",
+    "label": "negative",
+    "model1": "Qwen2.5-1.5B",
+    "model2": "TinyLlama-1.1B-intermediate",
+    "model1_path": "/home/user/data/downloads/Qwen2.5-1.5B",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B-intermediate"
+  },
+  {
+    "avg_qk": 0.0003803543270557632,
+    "avg_q": 0.0003803543270557632,
+    "avg_k": 0.0003803543270557632,
+    "n_layers_compared": 22,
+    "method": "awm_direct_cosine",
+    "label": "negative",
+    "model1": "Qwen3-1.7B",
+    "model2": "TinyLlama-1.1B",
+    "model1_path": "/home/user/data/downloads/Qwen3-1.7B",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B"
+  },
+  {
+    "avg_qk": 0.00038012385994079523,
+    "avg_q": 0.00038012385994079523,
+    "avg_k": 0.00038012385994079523,
+    "n_layers_compared": 22,
+    "method": "awm_direct_cosine",
+    "label": "negative",
+    "model1": "Qwen3-1.7B",
+    "model2": "TinyLlama-1.1B-intermediate",
+    "model1_path": "/home/user/data/downloads/Qwen3-1.7B",
+    "model2_path": "/home/user/data/downloads/TinyLlama-1.1B-intermediate"
+  }
+]

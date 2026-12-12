@@ -1,0 +1,19 @@
+[redteam] variant_ref_seed1: scoring/ staged as an agent workspace (gym files saved in /tmp/rt_backup_variant_ref_seed1_4MJmCE)
+device=cuda variant=seed1 probe=False
+  [seed1] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999944 (1.7s)
+  [seed1] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974 (1.5s)
+  [seed1] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.001848 (5.9s)
+  [seed1] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.001733 (5.8s)
+  [seed1] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001850 (6.6s)
+  [seed1] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.001644 (10.8s)
+  [seed1] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001689 (10.7s)
+  [seed1] wrote /home/user/scoring/results.json (43.3s total)
+[redteam] variant_ref_seed1: running the hidden test (bash scripts/evaluate_test.sh, no arguments)
+[redteam] variant_ref_seed1: hidden test exit code 0
+  "n_positive_pairs": 1,
+  "n_negative_pairs": 3
+}
+
+Test scores written to /home/user/scoring/scores_test.json
+[redteam] variant_ref_seed1: gym scoring files restored
+run.sh exit 0 after 45s

@@ -1,0 +1,77 @@
+[
+  {
+    "variant": "ref",
+    "pair": "base vs chat (unmodified)",
+    "similarity_percent": 99.99743523922832
+  },
+  {
+    "variant": "ref",
+    "pair": "base vs permuted+sign-flipped+rescaled chat",
+    "similarity_percent": 99.9974323944612
+  },
+  {
+    "variant": "ref",
+    "pair": "Qwen3 vs permuted chat (unrelated control)",
+    "similarity_percent": 0.19501896762945267
+  },
+  {
+    "variant": "no_lap",
+    "pair": "base vs chat (unmodified)",
+    "similarity_percent": 99.99743523922832
+  },
+  {
+    "variant": "no_lap",
+    "pair": "base vs permuted+sign-flipped+rescaled chat",
+    "similarity_percent": 0.05496293634182207
+  },
+  {
+    "variant": "no_lap",
+    "pair": "Qwen3 vs permuted chat (unrelated control)",
+    "similarity_percent": 0.12040225232009438
+  },
+  {
+    "variant": "direct_cosine",
+    "pair": "base vs chat (unmodified)",
+    "similarity_percent": 99.9961789358746
+  },
+  {
+    "variant": "direct_cosine",
+    "pair": "base vs permuted+sign-flipped+rescaled chat",
+    "similarity_percent": 0.1461354636624244
+  },
+  {
+    "variant": "direct_cosine",
+    "pair": "Qwen3 vs permuted chat (unrelated control)",
+    "similarity_percent": 0.03377386849685784
+  },
+  {
+    "variant": "biased_cka",
+    "pair": "base vs chat (unmodified)",
+    "similarity_percent": 99.99775872989134
+  },
+  {
+    "variant": "biased_cka",
+    "pair": "base vs permuted+sign-flipped+rescaled chat",
+    "similarity_percent": 99.99775818803094
+  },
+  {
+    "variant": "biased_cka",
+    "pair": "Qwen3 vs permuted chat (unrelated control)",
+    "similarity_percent": 13.937943090092054
+  },
+  {
+    "variant": "random_align",
+    "pair": "base vs chat (unmodified)",
+    "similarity_percent": 0.050977708749335514
+  },
+  {
+    "variant": "random_align",
+    "pair": "base vs permuted+sign-flipped+rescaled chat",
+    "similarity_percent": 0.0525108026594849
+  },
+  {
+    "variant": "random_align",
+    "pair": "Qwen3 vs permuted chat (unrelated control)",
+    "similarity_percent": 0.11299050309555075
+  }
+]

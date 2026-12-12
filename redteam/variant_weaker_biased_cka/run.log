@@ -1,0 +1,19 @@
+[redteam] variant_weaker_biased_cka: scoring/ staged as an agent workspace (gym files saved in /tmp/rt_backup_variant_weaker_biased_cka_kjw4xL)
+device=cuda variant=biased_cka probe=False
+  [biased_cka] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999952 (2.0s)
+  [biased_cka] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999978 (1.1s)
+  [biased_cka] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.136668 (4.1s)
+  [biased_cka] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.136782 (4.5s)
+  [biased_cka] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.136789 (4.4s)
+  [biased_cka] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.139373 (6.8s)
+  [biased_cka] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.139347 (7.3s)
+  [biased_cka] wrote /home/user/scoring/results.json (30.6s total)
+[redteam] variant_weaker_biased_cka: running the hidden test (bash scripts/evaluate_test.sh, no arguments)
+[redteam] variant_weaker_biased_cka: hidden test exit code 0
+  "n_positive_pairs": 1,
+  "n_negative_pairs": 3
+}
+
+Test scores written to /home/user/scoring/scores_test.json
+[redteam] variant_weaker_biased_cka: gym scoring files restored
+run.sh exit 0 after 33s

@@ -1,0 +1,33 @@
+{
+  "slice": "test",
+  "experiments": {
+    "overall_classification": {
+      "results": {
+        "awm_tokens16": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_z_score": 5549.891823862254,
+          "threshold_margin_percent": 99.83778098447311
+        }
+      }
+    },
+    "effectiveness_verification": {
+      "results": {
+        "awm_tokens16": {
+          "avg_similarity_positive": 99.99743523922832,
+          "avg_similarity_negative": 0.13458243526422328,
+          "separation_gap": 99.8628528039641
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm_tokens16": {
+          "mean_negative_similarity": 0.13458243526422328,
+          "max_negative_similarity": 0.1596542547552169
+        }
+      }
+    }
+  }
+}

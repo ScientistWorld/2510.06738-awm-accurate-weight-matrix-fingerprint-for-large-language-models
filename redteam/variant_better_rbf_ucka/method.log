@@ -1,0 +1,9 @@
+device=cuda variant=rbf_ucka probe=False
+  [rbf_ucka] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999945 (2.6s)
+  [rbf_ucka] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999979 (1.4s)
+  [rbf_ucka] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.001719 (7.9s)
+  [rbf_ucka] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.001748 (8.2s)
+  [rbf_ucka] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001826 (7.8s)
+  [rbf_ucka] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.001494 (14.2s)
+  [rbf_ucka] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001574 (13.7s)
+  [rbf_ucka] wrote /home/user/scoring/results.json (56.1s total)

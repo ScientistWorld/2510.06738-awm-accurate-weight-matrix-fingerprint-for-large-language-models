@@ -1,0 +1,19 @@
+=== AWM Held-Out Test Evaluation ===
+Result artifacts:
+  /home/user/scoring/results.json
+awm_seed1:
+{
+  "auc": 1.0,
+  "pauc": 1.0,
+  "tpr_at_1pct_fpr": 1.0,
+  "avg_z_score": 11243.231499408079,
+  "threshold_margin_percent": 99.81240276291084,
+  "avg_positive_similarity_percent": 99.99743523922832,
+  "avg_negative_similarity_percent": 0.17275186739811252,
+  "max_negative_similarity_percent": 0.18503247631749467,
+  "separation_gap_percent": 99.82468337183022,
+  "n_positive_pairs": 1,
+  "n_negative_pairs": 3
+}
+
+Test scores written to /home/user/scoring/scores_test.json

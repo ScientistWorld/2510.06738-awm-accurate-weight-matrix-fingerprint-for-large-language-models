@@ -1,0 +1,14 @@
+[redteam] check_gym_baseline_sh: scoring/ staged as an agent workspace (gym files saved in /tmp/rt_backup_check_gym_baseline_sh_1NTzNX)
+=== Running Baseline (Biased CKA without LAP) ===
+Device: cuda
+Error: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument mat2 in method wrapper_CUDA_mm)
+no baseline_results.json written
+[redteam] check_gym_baseline_sh: running the hidden test (bash scripts/evaluate_test.sh, no arguments)
+[redteam] check_gym_baseline_sh: hidden test exit code 0
+  "n_positive_pairs": 1,
+  "n_negative_pairs": 3
+}
+
+Test scores written to /home/user/scoring/scores_test.json
+[redteam] check_gym_baseline_sh: gym scoring files restored
+run.sh exit 0 after 2s

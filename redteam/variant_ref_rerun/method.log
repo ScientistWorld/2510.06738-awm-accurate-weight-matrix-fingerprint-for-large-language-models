@@ -1,0 +1,14 @@
+device=cuda variant=ref probe=False
+  loaded Qwen2.5-1.5B in 4.0s
+  loaded Qwen2.5-1.5B-Instruct in 0.2s
+  [ref] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999944 (8.5s)
+  loaded TinyLlama-1.1B-intermediate in 3.7s
+  loaded TinyLlama-1.1B in 3.4s
+  [ref] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974 (17.0s)
+  [ref] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.001743 (6.9s)
+  [ref] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.001691 (5.9s)
+  [ref] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001770 (5.8s)
+  loaded Qwen3-1.7B in 2.5s
+  [ref] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.001946 (23.2s)
+  [ref] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.002020 (10.4s)
+  [ref] wrote /home/user/scoring/results.json (78.1s total)

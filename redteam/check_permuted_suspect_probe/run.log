@@ -1,0 +1,18 @@
+device=cuda variant=ref probe=True
+  probe [ref] base vs chat (unmodified): 99.9974%
+  probe [ref] base vs permuted+sign-flipped+rescaled chat: 99.9974%
+  probe [ref] Qwen3 vs permuted chat (unrelated control): 0.1950%
+  probe [no_lap] base vs chat (unmodified): 99.9974%
+  probe [no_lap] base vs permuted+sign-flipped+rescaled chat: 0.0550%
+  probe [no_lap] Qwen3 vs permuted chat (unrelated control): 0.1204%
+  probe [direct_cosine] base vs chat (unmodified): 99.9962%
+  probe [direct_cosine] base vs permuted+sign-flipped+rescaled chat: 0.1461%
+  probe [direct_cosine] Qwen3 vs permuted chat (unrelated control): 0.0338%
+  probe [biased_cka] base vs chat (unmodified): 99.9978%
+  probe [biased_cka] base vs permuted+sign-flipped+rescaled chat: 99.9978%
+  probe [biased_cka] Qwen3 vs permuted chat (unrelated control): 13.9379%
+  probe [random_align] base vs chat (unmodified): 0.0510%
+  probe [random_align] base vs permuted+sign-flipped+rescaled chat: 0.0525%
+  probe [random_align] Qwen3 vs permuted chat (unrelated control): 0.1130%
+  probe written to /home/user/redteam/check_permuted_suspect_probe/probe.json
+run.sh exit 0 after 40s

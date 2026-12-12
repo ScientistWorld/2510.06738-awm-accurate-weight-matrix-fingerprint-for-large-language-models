@@ -1,0 +1,9 @@
+device=cuda variant=all_tokens probe=False
+  [all_tokens] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999944 (1.9s)
+  [all_tokens] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974 (1.4s)
+  [all_tokens] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.001712 (5.8s)
+  [all_tokens] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.001702 (6.3s)
+  [all_tokens] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001737 (5.9s)
+  [all_tokens] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.001683 (11.4s)
+  [all_tokens] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001689 (11.1s)
+  [all_tokens] wrote /home/user/scoring/results.json (44.3s total)

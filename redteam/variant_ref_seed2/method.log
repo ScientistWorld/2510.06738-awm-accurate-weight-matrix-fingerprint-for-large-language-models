@@ -1,0 +1,9 @@
+device=cuda variant=seed2 probe=False
+  [seed2] Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.999944 (1.6s)
+  [seed2] TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974 (1.1s)
+  [seed2] Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.001790 (6.4s)
+  [seed2] Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.001770 (5.7s)
+  [seed2] Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001726 (5.8s)
+  [seed2] Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.001805 (11.1s)
+  [seed2] Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.001984 (10.8s)
+  [seed2] wrote /home/user/scoring/results.json (42.8s total)

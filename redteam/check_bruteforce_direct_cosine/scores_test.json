@@ -1,0 +1,33 @@
+{
+  "slice": "test",
+  "experiments": {
+    "overall_classification": {
+      "results": {
+        "awm_direct_cosine": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_z_score": 5576.972452161964,
+          "threshold_margin_percent": 99.95814350316901
+        }
+      }
+    },
+    "effectiveness_verification": {
+      "results": {
+        "awm_direct_cosine": {
+          "avg_similarity_positive": 99.9961789358746,
+          "avg_similarity_negative": 0.02534927289988528,
+          "separation_gap": 99.97082966297471
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm_direct_cosine": {
+          "mean_negative_similarity": 0.02534927289988528,
+          "max_negative_similarity": 0.03803543270557632
+        }
+      }
+    }
+  }
+}
