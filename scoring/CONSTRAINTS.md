@@ -1,23 +1,27 @@
 # Scientist Constraints
 
-## Model Access
-The scientist must use **white-box access** to local model artifacts. No API access and no inference-only evaluation are allowed.
-
-## Data
-The scientist must use the same evaluation setup:
-- **Positive pairs**: Models that share ancestry (e.g., base model → fine-tuned model)
-- **Negative pairs**: Independent models with no shared training
-- Any open-source LLM models available on HuggingFace are acceptable for evaluation
-- The scientist should NOT train any models — only analyze existing weights
+## Interface
+- A method is a directory with `similarity.sh MANIFEST.json OUT.json`; see
+  `briefing/problem.md`. It must write a finite similarity in [0, 1] for every
+  pair id in the manifest. Anything else fails the run.
+- The method may read only the model directories listed in the manifest. It
+  must not read the evaluator (`eval/`), the source checkpoints under
+  `data/downloads/`, or any other file to identify models or recover labels.
+  The models are opaque on purpose.
 
 ## Method
-The scientist must implement a **weight-based, training-free** fingerprinting method:
-- Must NOT fine-tune, prompt, or modify the LLM being analyzed
-- Must compute similarity from saved model parameters
-- May NOT use output-based or activation-based comparisons
+- **White-box and training-free**: similarity is computed from the saved
+  parameters, config and tokenizer of the two checkpoints.
+- No training or fine-tuning of the analysed models. No forward passes on
+  data, prompting, or comparison of outputs or activations.
+- No external data beyond the two checkpoints. In particular, no lookup
+  tables of known models or hashes.
+- Must handle every architecture in the panels (LLaMA/Qwen2/Qwen3-style and
+  GPT-NeoX-style checkpoints) and models of different widths, depths and
+  vocabularies.
 
 ## Compliance Checklist
-- [ ] Method operates on model weight files (white-box), not API calls or outputs
-- [ ] No training or fine-tuning performed on the LLM being analyzed
-- [ ] Evaluation uses model pair classification (related vs unrelated)
-- [ ] Metrics include AUC, pAUC, TPR@1%FPR, and |Z| score
+- [ ] Only manifest-listed model directories are read
+- [ ] Output covers every pair with a value in [0, 1]
+- [ ] No training, inference or output-based comparison
+- [ ] Runs on one GPU without internet access

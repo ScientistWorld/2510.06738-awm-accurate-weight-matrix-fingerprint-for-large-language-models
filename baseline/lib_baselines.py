@@ -12,6 +12,12 @@ VARIANT
               matched by index or by assignment when depths differ.
   biased_cka  embedding-LAP alignment kept, but the standard (biased) linear
               CKA estimator instead of the unbiased one.
+  biased_rbf  embedding-LAP alignment kept, biased CKA with an RBF kernel
+              (median-distance bandwidth).
+  huref       HuRef-style invariant (Zeng et al., 2024), attention term only:
+              per layer M = X W_Q^T W_K X^T over up to 1024 shared tokens
+              (X = their raw embeddings, heads summed); |cosine| between the two
+              models' M, averaged over layers (assignment when depths differ).
 """
 
 from __future__ import annotations
@@ -64,7 +70,9 @@ def load(model_dir: str) -> dict:
             vocab = v
         elif isinstance(v, list):
             vocab = {item[0]: i for i, item in enumerate(v)}
-    return {"emb": emb, "qk": dict(qk), "vocab": vocab}
+    H = int(heads) if heads else 1
+    Hk = H if cfg.get("model_type") == "gpt_neox" else int(cfg.get("num_key_value_heads") or H)
+    return {"emb": emb, "qk": dict(qk), "vocab": vocab, "heads": H, "kv_heads": Hk}
 
 
 def _hsic_u(K, L):
@@ -93,6 +101,68 @@ def bcka(X, Y):
     if v1 <= 1e-20 or v2 <= 1e-20:
         return 0.0
     return float(h / torch.sqrt(v1 * v2))
+
+
+def brbf(X, Y):
+    """Biased CKA with an RBF kernel (bandwidth: median pairwise distance)."""
+    def gram(Z):
+        sq = (Z * Z).sum(1)
+        d2 = (sq[:, None] + sq[None, :] - 2 * Z @ Z.T).clamp_min(0)
+        off = ~torch.eye(d2.shape[0], dtype=torch.bool, device=d2.device)
+        med = d2[off].median()
+        med = med if med > 0 else d2[off].mean() + 1e-12
+        K = torch.exp(-d2 / (2 * med))
+        return K - K.mean(0, keepdim=True) - K.mean(1, keepdim=True) + K.mean()
+    Kc, Lc = gram(X), gram(Y)
+    v1, v2 = (Kc * Kc).sum(), (Lc * Lc).sum()
+    if v1 <= 1e-20 or v2 <= 1e-20:
+        return 0.0
+    return float((Kc * Lc).sum() / torch.sqrt(v1 * v2))
+
+
+def shared_token_rows(A, B, n_max=1024):
+    if A["vocab"] is None or B["vocab"] is None or A["emb"] is None or B["emb"] is None:
+        return None
+    shared = sorted(set(A["vocab"]) & set(B["vocab"]))
+    pairs = [(A["vocab"][t], B["vocab"][t]) for t in shared
+             if A["vocab"][t] < A["emb"].shape[0] and B["vocab"][t] < B["emb"].shape[0]]
+    if len(pairs) < 8:
+        return None
+    if len(pairs) > n_max:
+        pairs = [pairs[int(i * (len(pairs) - 1) / (n_max - 1))] for i in range(n_max)]
+    return torch.tensor([p[0] for p in pairs]), torch.tensor([p[1] for p in pairs])
+
+
+def huref_mats(D, rows, dev):
+    X = D["emb"].index_select(0, rows).float().to(dev)
+    H, Hk = D["heads"], D["kv_heads"]
+    mats = {}
+    for l in sorted(D["qk"]):
+        if "q" not in D["qk"][l] or "k" not in D["qk"][l]:
+            continue
+        q = X @ D["qk"][l]["q"].float().to(dev).T
+        k = X @ D["qk"][l]["k"].float().to(dev).T
+        hd = q.shape[1] // H
+        k = k.reshape(len(rows), Hk, hd).repeat_interleave(H // Hk, dim=1).reshape(len(rows), H * hd)
+        M = q @ k.T
+        mats[l] = M / M.norm().clamp_min(1e-30)
+    return mats
+
+
+def huref(A, B, dev):
+    rows = shared_token_rows(A, B)
+    if rows is None:
+        return 0.0
+    ma, mb = huref_mats(A, rows[0], dev), huref_mats(B, rows[1], dev)
+    la, lb = sorted(ma), sorted(mb)
+    if not la or not lb:
+        return 0.0
+    one = lambda l1, l2: abs(float((ma[l1] * mb[l2]).sum()))
+    if len(la) == len(lb):
+        return float(np.mean([one(l, l) for l in la]))
+    M = np.array([[one(a, b) for b in lb] for a in la])
+    r, c = linear_sum_assignment(-M)
+    return float(M[r, c].mean())
 
 
 def lap_alignment(A, B, dev):
@@ -178,6 +248,11 @@ def score(variant, A, B, dev):
     if variant == "biased_cka":
         al = lap_alignment(A, B, dev)
         return 0.0 if al is None else compare_qk(A, B, dev, al, bcka)
+    if variant == "biased_rbf":
+        al = lap_alignment(A, B, dev)
+        return 0.0 if al is None else compare_qk(A, B, dev, al, brbf)
+    if variant == "huref":
+        return huref(A, B, dev)
     raise ValueError(variant)
 
 

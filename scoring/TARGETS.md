@@ -1,23 +1,24 @@
 # Evaluation Targets
 
-## Primary: classification_accuracy
-Discriminating related (derived) from unrelated (independent) LLM model pairs.
+Every target below is an entry in `scoring/scores_{train,test}.json` under
+`experiments.<experiment>.results.<method>`. A failed run (crash, missing or
+out-of-range pair, or lineage AUC < 0.9) gets the worst value in all of them.
 
-- **Metric**: AUC (higher is better), range [0, 1]
-- **Metric**: normalized pAUC at FPR < 0.05 (higher is better), range [0, 1]
-- **Metric**: TPR@1%FPR (higher is better), range [0, 1]
-- **Evaluation**: Compute ROC curve from similarity scores of positive and negative pairs; report AUC, pAUC, TPR at 1% FPR. These metrics are contextual in the current scaled split because rank ordering saturates.
+## lineage_classification (benefit: classification)
+- `auc` (higher is better)
+- `pauc`: normalised partial AUC at FPR < 0.05 (higher is better)
+- `tpr_at_1pct_fpr` (higher is better)
+- `avg_abs_z`: context only (coefficient 0), because rescaling the scores can inflate it.
 
-## Primary: separation_margin
-How well-separated positive and negative similarity distributions are.
+## false_positive_risk (constraint: no false accusations)
+- `false_accusation_rate`: share of unrelated pairs scoring at or above the
+  weakest real descendant (lower is better).
+- `hard_negative_auc`: lineage pairs vs the hard negatives only, i.e. same
+  tokenizer, or same architecture, tokenizer and data with a different seed
+  (higher is better).
 
-- **Metric**: |Z| score (higher is better), average of |(positive_sim - neg_mean) / neg_std| across positive pairs
-- **Metric**: threshold margin in similarity percentage points (higher is better), computed as least-related-pair similarity minus largest-unrelated-pair similarity
-- **Evaluation**: Compute mean and std of negative pair similarities; for each positive pair, compute Z-score; average absolute values. The scored primary metric for the scaled split is threshold margin, because it stays sensitive when ROC metrics saturate and the negative-sample standard deviation is small.
-
-## Constraint: false_positive_rate
-Independent model pairs must not be misclassified as related.
-
-- **Metric**: Mean similarity of independent (negative) model pairs (lower is better)
-- **Metric**: Max similarity of independent model pairs (lower is better)
-- **Evaluation**: Compute pairwise similarities for independent model pairs; lower values indicate lower false positive risk. The paper reports 90 independent pairs, while this gym's checked-in scaled reproduction uses the completed public-model panel documented in `PROGRESS.md`.
+## manipulation_robustness (benefit: robustness to function-preserving weight changes)
+- `admissible_auc`, `admissible_detection_rate`: re-parameterised copies
+  (constraint; the paper reports full detection).
+- `rotation_auc`, `rotation_detection_rate`: rotated related models, some also
+  pruned or vocabulary-trimmed (headroom beyond the paper).

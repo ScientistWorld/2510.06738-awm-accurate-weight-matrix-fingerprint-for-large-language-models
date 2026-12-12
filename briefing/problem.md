@@ -2,37 +2,58 @@
 
 ## Research Question
 
-Given two Large Language Models (LLMs), determine whether the suspect model is derived from the base model (e.g., fine-tuned, continued pretrained, RLHF'd, pruned, upcycled, or multimodal-adapted) or trained independently from scratch.
+Given white-box access to two large language model checkpoints, a *base* and a
+*suspect*, decide whether the suspect was derived from the base (fine-tuned,
+continued-pretrained, RL-tuned, pruned, ...) or trained independently from
+scratch. A method outputs a similarity score in [0, 1] for every pair: higher
+means "more likely derived".
 
 ## Why It Matters
 
-Training an LLM from scratch requires substantial computational resources and data. Model owners release models under specific licenses or require approval to protect their intellectual property. However, some developers may circumvent these protections by post-training an existing base model and falsely claiming independent training. There is an urgent need for reliable methods to verify model lineage.
+Training an LLM from scratch is expensive, and model licences restrict how
+released weights may be reused. A developer can post-train an existing model
+and claim it was trained independently. Owners and third parties need a
+reliable, cheap check of model lineage that works from the weights alone.
 
-## Challenges
+## What Makes It Hard
 
-Post-training processes can significantly alter model weights and outputs:
-- **Supervised Fine-Tuning (SFT)**: Instruction tuning, domain adaptation
-- **Continued Pretraining**: Additional pretraining on domain-specific corpora
-- **Reinforcement Learning (RLHF/DPO)**: Preference alignment
-- **Pruning**: Structural pruning that changes layer counts or hidden dimensions
-- **Upcycling**: Converting dense models into mixture-of-experts (MoE)
-- **Multi-modal Extension**: Adding vision/audio capabilities while reusing LLM weights
-- **Malicious Evasion**: Intentional weight manipulations (scaling, permutation, rotation)
+1. **Real post-training changes the weights.** Supervised fine-tuning, long
+   continued pretraining (trillions of tokens), RL, pruning of hidden
+   dimensions or whole blocks, and vocabulary changes all move the weights
+   away from the base.
+2. **The parameterisation is not unique.** Many different weight settings
+   compute exactly the same function. Hidden units can be permuted, signs
+   flipped, matrices rescaled and rotated, and normalisation weights folded
+   into neighbouring layers, all without changing a single output. A derived
+   model can therefore look completely different coordinate-wise, whether by
+   accident or on purpose to evade detection.
+3. **Unrelated models can look alike.** Models trained with the same
+   architecture, tokenizer and data but different random seeds share a lot of
+   statistical structure. So do models of different families that share a
+   tokenizer. A method must not accuse these of being derived.
 
-## Requirements for a Fingerprinting Method
+## Requirements for a Method
 
-A reliable fingerprinting method must satisfy:
-- **Robustness**: Survive all post-training modifications listed above
-- **High Fidelity**: Near-zero false positive rate (independent models must score near-zero similarity)
-- **Performance Preservation**: No degradation of model capabilities
-- **Computational Efficiency**: Tractable for models with billions of parameters
-- **Training-Free**: No extra training required on the LLM
+- **Training-free and white-box**: uses only the saved checkpoint files (config,
+  tokenizer, weights). No training, no inference on data, no model outputs.
+- **Robust**: related pairs must stay detectable under real post-training and
+  under output-preserving re-parameterisations of the weights.
+- **High fidelity**: near-zero false-accusation risk on unrelated pairs,
+  including hard ones (same tokenizer; same architecture, data and tokenizer
+  but a different seed).
+- **Efficient**: tractable for billion-parameter models on one GPU.
 
-## Success Criteria
+## Interface Used by This Gym
 
-A successful solution must:
-1. Classify model pairs as related or unrelated with high accuracy
-2. Maintain near-zero false positive rate on independent (unrelated) model pairs
-3. Work across diverse model families and post-training scenarios
-4. Complete computation efficiently on standard GPU hardware
-5. Require no modifications to the LLM being evaluated
+A method is a directory with an executable `similarity.sh`:
+
+```
+bash <method_dir>/similarity.sh MANIFEST.json OUT.json
+```
+
+`MANIFEST.json` lists model directories (`{"models": {id: dir}, "pairs":
+[{"pair_id", "model_a", "model_b"}]}`, with `model_a` the base and `model_b` the
+suspect). Each model directory holds `config.json`, `tokenizer.json` and
+`model.safetensors`. `OUT.json` must map every `pair_id` to a finite similarity
+in [0, 1]. Model ids are opaque. Configs are sanitised and carry no
+names or provenance.

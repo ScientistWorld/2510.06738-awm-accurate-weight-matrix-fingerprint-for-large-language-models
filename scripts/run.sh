@@ -56,9 +56,9 @@ cp eval/test/evaluate.py eval/test/manipulate.py eval/test/models.json "$S/"
 sed -i -e 's/^PANEL_SEED = .*/PANEL_SEED = 0x2B9D41C3/' \
        -e 's#^OUTPUT_PATH = .*#OUTPUT_PATH = WORKSPACE / "hardening" / "scores_test_seed2.json"#' "$S/evaluate.py"
 grep -n '^PANEL_SEED\|^OUTPUT_PATH' "$S/evaluate.py"
-SUB=(method baseline/biased_cka baseline/no_lap $H/methods/pro $H/methods/max_lap_pro
-     $H/methods/gated_pro_0.3 $H/methods/gated_pro_0.5 $H/methods/gated_pro_0.7 $H/methods/awm16
-     $H/methods/rbf $H/methods/rand $H/methods/spec)
+SUB=(method baseline/biased_cka baseline/biased_rbf baseline/huref baseline/no_lap $H/methods/pro
+     $H/methods/max_lap_pro $H/methods/gated_pro_0.3 $H/methods/huref_fold $H/methods/cascade_hfold
+     $H/methods/awm16 $H/methods/rbf $H/methods/spec $H/methods/embnorm)
 AWM_EVAL_VERBOSE=1 python3 "$S/evaluate.py" "${SUB[@]}" 2>&1 | tee $J/test_seed2.log
 grep '^PAIRSCORES ' $J/test_seed2.log | sed 's/^PAIRSCORES //' > $H/pairs_test_seed2.jsonl
 rm -rf "$S"

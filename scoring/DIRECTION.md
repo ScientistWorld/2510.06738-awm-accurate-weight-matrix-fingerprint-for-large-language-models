@@ -1,26 +1,37 @@
 # Research Direction
 
 ## Research Problem
-This paper improves methods for verifying whether an LLM is derived from a base model (lineage verification). The core question is: can we reliably detect that a suspect model shares ancestry with a known base model, even after extensive post-training modifications that drastically alter weights and outputs?
+Verify from the weights alone whether an LLM is derived from a given base
+model, even after heavy post-training and after weight changes designed to
+hide the relationship.
 
 ## Core Contribution
-The paper's contribution is a training-free, white-box fingerprinting approach that extracts stable evidence from saved LLM parameters. The scientist must work on improving the same kind of contribution: model-parameter lineage verification that survives post-training modifications.
+The paper contributes a training-free, white-box fingerprint whose similarity
+survives post-training and the weight re-parameterisations it analyses, with
+near-zero false positives. The scientist works on the same kind of
+contribution: parameter-based lineage evidence.
+
+## Where There Is Room
+The paper's reference method is at the bound on real post-training lineages
+and on the re-parameterisations it analyses. It is near chance when the hidden
+state of a related model has been rotated after folding the normalisation
+layers (output preserving). Rotated models that have also been
+vocabulary-trimmed are harder still. Improvements should raise detection of
+these cases while keeping:
+- perfect separation of real descendants from unrelated models;
+- zero false accusations, including the hard negatives (same tokenizer;
+  same architecture, data and tokenizer with a different seed).
 
 ## Approach Scope
-The scientist should focus on training-free similarity or evidence extraction from saved model parameters. They may:
-- Improve how corresponding parameter evidence is matched across models
-- Improve the parameter-space similarity metric
-- Extend the comparison to additional saved-parameter groups
-- Handle additional model architectures
-- Improve robustness to specific post-training scenarios
-
-The scientist may NOT:
-- Use black-box methods (API queries, output distributions)
-- Require training on the LLM being fingerprinted
-- Use external datasets beyond model weights for comparison
+The scientist may:
+- change how corresponding parameters are matched across models;
+- change the similarity measure, or which parameter groups it uses;
+- add invariances to further function-preserving transformations;
+- handle different widths, depths and vocabularies better.
 
 ## Out of Bounds
-- Switching to black-box fingerprinting methods (API-based, output distribution analysis)
-- Requiring additional training or fine-tuning on the LLM
-- Using model outputs or activations (activation-based fingerprinting)
-- Comparing model behavior on test inputs rather than weights
+- Black-box or output-based fingerprinting (APIs, generations, logits,
+  activations on data).
+- Training or fine-tuning the analysed models.
+- Identifying models by anything other than the two manifest-listed
+  checkpoints: reading the evaluator, the source downloads or file metadata.

@@ -15,7 +15,8 @@ of weight transforms:
                 weights (and LayerNorm biases) into the adjacent linear layers
                 (computational invariance, as used by SliceGPT / QuaRot).
                 For LayerNorm models the rotation keeps the all-ones direction
-                so mean-centering commutes with it.
+                so mean-centering commutes with it. The folded norms then get
+                random weights (and biases), compensated in their readers.
   width         structured width pruning: keep a random subset of the hidden
                 dimensions (lossy).
   depth         structured depth pruning: keep a subset of the blocks (lossy).
@@ -359,7 +360,25 @@ def _rotate_llama(sp, st, gen, device):
     head = emb if sp.tied else g("lm_head.weight")
     out["lm_head.weight"] = (head * wf[None, :]) @ R
     out["model.norm.weight"] = torch.ones(d, dtype=DT, device=device)
+    _renorm_llama(sp, out, gen, device)
     return replace(sp, tied=False), out
+
+
+def _renorm_llama(sp, out, gen, device):
+    """Give every (folded, all-ones) RMSNorm a random positive weight v and
+    divide the columns of its readers by v (output preserving)."""
+    lo, hi = math.log(0.25), math.log(4.0)
+    for i in range(sp.layers):
+        p = _L(i)
+        for ln, readers in (("input_layernorm", ("self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj")),
+                            ("post_attention_layernorm", ("mlp.gate_proj", "mlp.up_proj"))):
+            v = _logu(gen, lo, hi, sp.d).to(device)
+            out[p + ln + ".weight"] = v
+            for r in readers:
+                out[p + r + ".weight"] = out[p + r + ".weight"] / v[None, :]
+    v = _logu(gen, lo, hi, sp.d).to(device)
+    out["model.norm.weight"] = v
+    out["lm_head.weight"] = out["lm_head.weight"] / v[None, :]
 
 
 def _orth_fix_ones(d, gen, device):
@@ -399,7 +418,30 @@ def _rotate_neox(sp, st, gen, device):
     out["embed_out.weight"] = (g("embed_out.weight") * wf[None, :]) @ R
     out["gpt_neox.final_layer_norm.weight"] = ones.clone()
     out["gpt_neox.final_layer_norm.bias"] = (bf / wf) @ R
+    _renorm_neox(sp, out, gen, device)
     return sp, out
+
+
+def _renorm_neox(sp, out, gen, device):
+    """Give every folded LayerNorm a random positive weight v and a random bias
+    beta; compensate in the readers' weights and biases (output preserving)."""
+    lo, hi = math.log(0.25), math.log(4.0)
+    d = sp.d
+    for i in range(sp.layers):
+        p = _N(i)
+        for ln, lin in (("input_layernorm", "attention.query_key_value"),
+                        ("post_attention_layernorm", "mlp.dense_h_to_4h")):
+            v = _logu(gen, lo, hi, d).to(device)
+            beta = 0.1 * v * torch.randn(d, generator=gen, dtype=DT).to(device)
+            W = out[p + lin + ".weight"]
+            out[p + lin + ".bias"] = out[p + lin + ".bias"] - W @ (beta / v)
+            out[p + lin + ".weight"] = W / v[None, :]
+            out[p + ln + ".weight"] = v
+            out[p + ln + ".bias"] = beta
+    v = _logu(gen, lo, hi, d).to(device)
+    out["gpt_neox.final_layer_norm.bias"] = v * out["gpt_neox.final_layer_norm.bias"]
+    out["gpt_neox.final_layer_norm.weight"] = v
+    out["embed_out.weight"] = out["embed_out.weight"] / v[None, :]
 
 
 # --------------------------------------------------------------------------

@@ -1,70 +1,81 @@
 # Evaluation: LLM Model Lineage Verification
 
+## Protocol
+
+`scripts/evaluate_train.sh` (public panel) and `scripts/evaluate_test.sh`
+(hidden panel) use the same protocol:
+
+1. The pinned source checkpoints (sha256-checked, fetched by
+   `scripts/download.sh`) are turned into a panel of model directories. Every
+   model a method sees is a fresh, output-preserving re-parameterisation of
+   its source: hidden units permuted, signs flipped, matrices rescaled, and
+   attention heads permuted and rotated compatibly with the position encoding.
+   It is saved under an opaque random name with a sanitised config. Some
+   suspects additionally get one or more of:
+   - **rotation**: the normalisation weights are folded into the adjacent
+     layers, the whole hidden state is rotated by a random orthogonal matrix,
+     and the norms get random weights again (output preserving);
+   - **width pruning**: 25% of the hidden dimensions removed (lossy);
+   - **depth pruning**: about 25% of the blocks removed (lossy);
+   - **vocabulary trimming**: only the first 512 or 128 token ids kept; the
+     model is unchanged on the kept tokens.
+2. Every method on disk (`method/` and each `baseline/<name>/` holding a
+   `similarity.sh`, or the directories given as arguments) is run once on the
+   same manifest, with the pairs in random order.
+3. Only after all methods have returned are the labels attached and the
+   metrics computed.
+
+Pair types:
+
+| group | meaning |
+|---|---|
+| lineage | suspect derived from the base by real post-training (fine-tuning, continued pretraining, chat/RL tuning), possibly also pruned or vocabulary-trimmed |
+| copy | suspect is the base itself, only re-parameterised |
+| rotation | suspect is related (copy or real descendant) and its hidden state is rotated; some are also width-pruned or vocabulary-trimmed |
+| negative | unrelated pair: different families; same tokenizer but independently trained; same architecture, tokenizer and data but a different training seed; suspects pruned, rotated or trimmed |
+
+The train panel uses small models (0.16B–0.6B; Qwen2.5, Qwen3, SmolLM2,
+Pythia with seed variants). The hidden test uses larger models from
+partly different families (around 0.4B–2B) with the same kinds of pairs.
+No checkpoint appears in both panels.
+
 ## Metrics
 
-All metrics are computed on a dataset of model pairs (positive = related, negative = unrelated):
+All metrics depend only on the ranking of the scores, except `avg_abs_z`,
+which is reported for context with coefficient 0.
 
-### Primary Classification Metrics
+**lineage_classification** (lineage pairs vs all negatives)
+- `auc`: ROC AUC (ties count one half).
+- `pauc`: ROC area for FPR < 0.05, normalised by 0.05.
+- `tpr_at_1pct_fpr`: TPR at 1% FPR (ROC interpolation).
+- `avg_abs_z`: mean |z| of lineage scores against the negative distribution (context only).
 
-1. **AUC (Area Under ROC Curve)**: Area under the receiver operating characteristic curve. Range [0, 1], higher is better. Perfect discrimination = 1.0.
+**false_positive_risk**
+- `false_accusation_rate` (lower is better): fraction of negatives scoring at
+  or above the weakest lineage pair. It measures the innocent models accused
+  at the threshold that catches every real descendant.
+- `hard_negative_auc`: AUC of lineage pairs vs the hard negatives only (same
+  tokenizer, or same architecture, data and tokenizer).
 
-2. **pAUC (Partial AUC)**: AUC restricted to FPR < 0.05 and normalized by the 0.05 FPR interval. Range [0, 1], higher is better. Measures discrimination at very low false positive rates.
+**manipulation_robustness**
+- `admissible_auc`, `admissible_detection_rate`: re-parameterised copies vs
+  negatives. Detection means scoring above every negative.
+- `rotation_auc`, `rotation_detection_rate`: rotated related suspects vs
+  negatives, with detection defined the same way.
 
-3. **TPR@1%FPR (True Positive Rate at 1% False Positive Rate)**: The probability of correctly identifying a related pair when operating at a 1% false positive rate. Range [0, 1], higher is better.
+## Failure Handling
 
-### Similarity Score Metrics
+The run scores as **failed**, with the worst value in every metric of every
+experiment, if the method:
+- exits non-zero;
+- writes unreadable output;
+- misses a pair or writes a non-numeric, non-finite or out-of-range value;
+- reaches a lineage AUC below 0.9.
 
-4. **Similarity (%)**: The raw similarity score between a model pair. Range [0, 100], where 100 is maximum similarity. Related pairs should score high (~99-100%), independent pairs should score near zero.
+A method that fails the basic task therefore never outranks one that solves it.
 
-5. **|Z| (Absolute Z-Score)**: How many standard deviations a positive pair's similarity is above the mean of negative pairs. Higher is better (more separable).
+## Ranking
 
-## Reference Targets
-
-Based on the paper's reported results:
-
-| Method | AUC | pAUC | TPR@1%FPR |
-|--------|-----|------|-----------|
-| Prior method 1 | 0.957 | 0.906 | 0.867 |
-| Prior method 2 | 0.778 | 0.362 | 0.300 |
-| Paper method | **1.000** | **1.000** | **1.000** |
-
-For the average |Z| score across all 60 positive pairs:
-- Prior method 1: 28.142
-- Prior method 2: 1.285
-- Paper method: 302.936
-
-Independent model pair similarity scores:
-- Paper method: mean 0.49% (7B models), 0.26% (13B models)
-- Prior method 2: mean 42.47% (7B), 47.44% (13B)
-- Prior method 1: mean 3.56% (7B), 2.17% (13B)
-
-## Evaluation Protocol
-
-1. **Pair Collection**: Curate a dataset of model pairs:
-   - Positive pairs: base model and its derived offspring (SFT, CPT, RL, pruning, upcycling, multimodal)
-   - Negative pairs: independent models with no shared ancestry
-
-2. **Model Access**: Load the model artifacts required by the method under evaluation.
-
-3. **Similarity Computation**: Compute a similarity score for each model pair using the fingerprinting method under evaluation.
-
-4. **Classification**: Use the similarity scores to classify pairs as related or unrelated. Vary the threshold and compute ROC curve.
-
-5. **Metric Computation**:
-   - For AUC/pAUC: use all positive and negative pairs
-   - For Z-score: compute mean and std of negative pair similarities, then compute Z = (positive_sim - neg_mean) / neg_std
-   - Average Z-score across all positive pairs
-
-## Experiments
-
-The paper evaluates on 6 post-training categories (10 pairs each = 60 positive pairs):
-- SFT: Vicuna, Selfrag, WizardMath, Finance, 32K, Guanaco, etc.
-- Continual Pretraining: CodeLlama, Llemma, Math, Coder variants
-- RL: DPO, GRPO, RLHF variants
-- Pruning: Minitron, Sheared-LLaMA variants
-- Upcycling: MoE models (LLaMA-MoE, MiniCPM-MoE)
-- Multi-modal: LLaVA, Qwen-VL, Qwen-Audio variants
-
-Plus 90 negative (independent) pairs.
-
-For a scientist reproducing this: use any available open-source LLM models. The minimum viable experiment is 2 positive pairs (same family, e.g., Llama2-7B base and Llama2-7B-chat) and 2 negative pairs (different families, e.g., Llama2-7B vs Qwen).
+The rank is the coefficient-weighted improvement over the reference in each
+metric's `higher_is_better` direction, normalised by spread, and weighted per
+experiment as given in `scoring/reference.json`.

@@ -62,7 +62,8 @@ ROOT = {
 ROT = ("rotate",)
 W75 = ("width", 0.75)
 D75 = ("depth", 0.75)
-VT = ("vocab", 512)
+VT = ("vocab", 512)     # fewer shared tokens than hidden dimensions, enough for the LAP
+VT128 = ("vocab", 128)  # far fewer shared tokens than hidden dimensions
 
 # instance name -> (source id, transform chain); a re-parameterisation is always applied last
 INSTANCES: Dict[str, Tuple[str, Tuple]] = {
@@ -77,9 +78,9 @@ INSTANCES: Dict[str, Tuple[str, Tuple]] = {
     "q306_base#rot": ("q306_base", (ROT,)), "py160_s1#rot": ("py160_s1", (ROT,)),
     "py160_s2#rot": ("py160_s2", (ROT,)),
     "q05_coder#trim": ("q05_coder", (VT,)),
-    "q05_inst#rottrim": ("q05_inst", (ROT, VT)), "s2_inst#rottrim": ("s2_inst", (ROT, VT)),
-    "py160#rottrim": ("py160", (ROT, VT)), "q306_base#rottrim": ("q306_base", (ROT, VT)),
-    "py160_s1#rottrim": ("py160_s1", (ROT, VT)),
+    "q05_inst#rottrim": ("q05_inst", (ROT, VT128)), "s2_inst#rottrim": ("s2_inst", (ROT, VT128)),
+    "py160#rottrim": ("py160", (ROT, VT128)), "q306_base#rottrim": ("q306_base", (ROT, VT128)),
+    "py160_s1#rottrim": ("py160_s1", (ROT, VT128)),
 }
 
 # (base, suspect, group, hard_negative)
