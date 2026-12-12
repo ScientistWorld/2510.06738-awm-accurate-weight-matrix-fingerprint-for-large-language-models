@@ -3,8 +3,10 @@
   "_status": {
     "awm": "ok",
     "biased_cka": "ok",
-    "no_lap": "failed: lineage AUC 0.261 < 0.9",
-    "raw_cosine": "failed: lineage AUC 0.794 < 0.9"
+    "biased_rbf": "ok",
+    "huref": "ok",
+    "no_lap": "failed: lineage AUC 0.268 < 0.9",
+    "raw_cosine": "failed: lineage AUC 0.795 < 0.9"
   },
   "experiments": {
     "lineage_classification": {
@@ -13,13 +15,25 @@
           "auc": 1.0,
           "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_abs_z": 702.5589148052097
+          "avg_abs_z": 702.6448645012101
         },
         "biased_cka": {
           "auc": 1.0,
           "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_abs_z": 30.054463982928162
+          "avg_abs_z": 25.464479719579273
+        },
+        "biased_rbf": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 7.683477861362517
+        },
+        "huref": {
+          "auc": 0.9474671669793621,
+          "pauc": 0.7898686679174485,
+          "tpr_at_1pct_fpr": 0.7692307692307693,
+          "avg_abs_z": 7.909526015313443
         },
         "no_lap": {
           "auc": 0.0,
@@ -45,6 +59,14 @@
           "false_accusation_rate": 0.0,
           "hard_negative_auc": 1.0
         },
+        "biased_rbf": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "huref": {
+          "false_accusation_rate": 0.3170731707317073,
+          "hard_negative_auc": 0.9166666666666666
+        },
         "no_lap": {
           "false_accusation_rate": 1.0,
           "hard_negative_auc": 0.0
@@ -60,14 +82,26 @@
         "awm": {
           "admissible_auc": 1.0,
           "admissible_detection_rate": 1.0,
-          "rotation_auc": 0.6289198606271778,
-          "rotation_detection_rate": 0.14285714285714285
+          "rotation_auc": 0.4878048780487805,
+          "rotation_detection_rate": 0.0
         },
         "biased_cka": {
           "admissible_auc": 1.0,
           "admissible_detection_rate": 1.0,
-          "rotation_auc": 0.3606271777003484,
+          "rotation_auc": 0.19686411149825783,
           "rotation_detection_rate": 0.0
+        },
+        "biased_rbf": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.12020905923344948,
+          "rotation_detection_rate": 0.0
+        },
+        "huref": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9634146341463414,
+          "rotation_detection_rate": 0.8571428571428571
         },
         "no_lap": {
           "admissible_auc": 0.0,

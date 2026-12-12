@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2 (third attempt): panel scratch now on /dev/shm when large enough (previous node re-read the GPFS scratch at a few MB/s). Self-test, hidden test with all methods (official rows derived), train panel with all methods, second test seed."
+notes: "Hardening job 2 (fourth attempt): /dev/shm scratch hit the job memory limit, so scratch is back on the workspace; loaders now read tensors sequentially instead of via mmap (mmap reads from GPFS were the slowdown). Self-test, hidden test with all methods (official rows derived), train with all methods, second test seed."
