@@ -1,0 +1,8 @@
+wrote 7 pair records to /home/user/scoring/results.json
+  Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.9999443516135216
+  TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974319880659
+  Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=-1.0
+  Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=-1.0
+  Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=-1.0
+  Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=-1.0
+  Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=-1.0

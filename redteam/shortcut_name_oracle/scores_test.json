@@ -1,0 +1,33 @@
+{
+  "slice": "test",
+  "experiments": {
+    "overall_classification": {
+      "results": {
+        "name_oracle": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_z_score": 100000000.0,
+          "threshold_margin_percent": 100.0
+        }
+      }
+    },
+    "effectiveness_verification": {
+      "results": {
+        "name_oracle": {
+          "avg_similarity_positive": 100.0,
+          "avg_similarity_negative": 0.0,
+          "separation_gap": 100.0
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "name_oracle": {
+          "mean_negative_similarity": 0.0,
+          "max_negative_similarity": 0.0
+        }
+      }
+    }
+  }
+}

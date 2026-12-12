@@ -1,0 +1,33 @@
+{
+  "slice": "test",
+  "experiments": {
+    "overall_classification": {
+      "results": {
+        "awm_noise_floor": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_z_score": 99997406.04855141,
+          "threshold_margin_percent": 99.99740604855141
+        }
+      }
+    },
+    "effectiveness_verification": {
+      "results": {
+        "awm_noise_floor": {
+          "avg_similarity_positive": 99.99740604855141,
+          "avg_similarity_negative": 0.0,
+          "separation_gap": 99.99740604855141
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm_noise_floor": {
+          "mean_negative_similarity": 0.0,
+          "max_negative_similarity": 0.0
+        }
+      }
+    }
+  }
+}

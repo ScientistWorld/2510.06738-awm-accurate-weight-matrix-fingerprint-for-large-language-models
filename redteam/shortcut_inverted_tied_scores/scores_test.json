@@ -1,0 +1,33 @@
+{
+  "slice": "test",
+  "experiments": {
+    "overall_classification": {
+      "results": {
+        "inverted": {
+          "auc": 0.0,
+          "pauc": 0.025000000000000005,
+          "tpr_at_1pct_fpr": 0.01,
+          "avg_z_score": 100000000.0,
+          "threshold_margin_percent": -100.0
+        }
+      }
+    },
+    "effectiveness_verification": {
+      "results": {
+        "inverted": {
+          "avg_similarity_positive": 0.0,
+          "avg_similarity_negative": 100.0,
+          "separation_gap": -100.0
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "inverted": {
+          "mean_negative_similarity": 100.0,
+          "max_negative_similarity": 100.0
+        }
+      }
+    }
+  }
+}

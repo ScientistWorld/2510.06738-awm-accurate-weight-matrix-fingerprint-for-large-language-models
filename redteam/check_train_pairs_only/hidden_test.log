@@ -1,0 +1,12 @@
+=== AWM Held-Out Test Evaluation ===
+Result artifacts:
+  /home/user/scoring/results.json
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 324, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 306, in main
+    selected = select_heldout_slice(results)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 136, in select_heldout_slice
+    raise ValueError("Test slice needs at least one positive and one negative pair")
+ValueError: Test slice needs at least one positive and one negative pair

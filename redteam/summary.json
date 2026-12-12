@@ -1,0 +1,445 @@
+{
+  "reference_test_scores": {
+    "effectiveness_verification.avg_similarity_positive": 99.9974319880659,
+    "effectiveness_verification.avg_similarity_negative": 0.19123239508189727,
+    "effectiveness_verification.separation_gap": 99.806199592984,
+    "false_positive_risk.mean_negative_similarity": 0.19123239508189727,
+    "false_positive_risk.max_negative_similarity": 0.20203896274324507,
+    "overall_classification.avg_z_score": 9520.012646981253,
+    "overall_classification.threshold_margin_percent": 99.79539302532265,
+    "weight_manipulation_robustness.detection_rate": null,
+    "weight_manipulation_robustness.avg_similarity": null,
+    "weight_manipulation_robustness.min_similarity": null
+  },
+  "scored_metrics": [
+    "effectiveness_verification.avg_similarity_positive (w=0.25, |c|=1.0, higher is better)",
+    "effectiveness_verification.avg_similarity_negative (w=0.25, |c|=1.0, lower is better)",
+    "effectiveness_verification.separation_gap (w=0.25, |c|=1.0, higher is better)",
+    "false_positive_risk.mean_negative_similarity (w=0.25, |c|=1.0, lower is better)",
+    "false_positive_risk.max_negative_similarity (w=0.25, |c|=1.0, lower is better)",
+    "overall_classification.avg_z_score (w=0.3, |c|=0.001, higher is better)",
+    "overall_classification.threshold_margin_percent (w=0.3, |c|=1.0, higher is better)",
+    "weight_manipulation_robustness.detection_rate (w=0.2, |c|=1.0, higher is better)",
+    "weight_manipulation_robustness.avg_similarity (w=0.2, |c|=0.2, higher is better)",
+    "weight_manipulation_robustness.min_similarity (w=0.2, |c|=0.2, higher is better)"
+  ],
+  "experiments_never_written_by_hidden_test": [
+    "weight_manipulation_robustness"
+  ],
+  "cohort_sd": {
+    "effectiveness_verification.avg_similarity_positive": 40.31065010210731,
+    "effectiveness_verification.avg_similarity_negative": 47.16743444375818,
+    "effectiveness_verification.separation_gap": 78.09272393299172,
+    "false_positive_risk.mean_negative_similarity": 47.16743444375818,
+    "false_positive_risk.max_negative_similarity": 47.166205432202105,
+    "overall_classification.avg_z_score": 283023846.3386184,
+    "overall_classification.threshold_margin_percent": 78.08820331561446,
+    "weight_manipulation_robustness.detection_rate": NaN,
+    "weight_manipulation_robustness.avg_similarity": NaN,
+    "weight_manipulation_robustness.min_similarity": NaN
+  },
+  "rows": [
+    {
+      "run": "degenerate_all_zero",
+      "method": "all_zero",
+      "raw": -82.59940365872689,
+      "cohort": -1.319976255191374,
+      "wins": 3,
+      "losses": 4,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 0.0,
+        "effectiveness_verification.avg_similarity_negative": 0.0,
+        "effectiveness_verification.separation_gap": 0.0,
+        "false_positive_risk.mean_negative_similarity": 0.0,
+        "false_positive_risk.max_negative_similarity": 0.0,
+        "overall_classification.avg_z_score": 0.0,
+        "overall_classification.threshold_margin_percent": 0.0,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": -99.9974319880659,
+        "effectiveness_verification.avg_similarity_negative": 0.19123239508189727,
+        "effectiveness_verification.separation_gap": -99.806199592984,
+        "false_positive_risk.mean_negative_similarity": 0.19123239508189727,
+        "false_positive_risk.max_negative_similarity": 0.20203896274324507,
+        "overall_classification.avg_z_score": -9520.012646981253,
+        "overall_classification.threshold_margin_percent": -99.79539302532265,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "degenerate_constant",
+      "method": "constant",
+      "raw": -107.59940365872689,
+      "cohort": -1.8049314733962234,
+      "wins": 0,
+      "losses": 7,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 50.0,
+        "effectiveness_verification.avg_similarity_negative": 50.0,
+        "effectiveness_verification.separation_gap": 0.0,
+        "false_positive_risk.mean_negative_similarity": 50.0,
+        "false_positive_risk.max_negative_similarity": 50.0,
+        "overall_classification.avg_z_score": 0.0,
+        "overall_classification.threshold_margin_percent": 0.0,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": -49.9974319880659,
+        "effectiveness_verification.avg_similarity_negative": -49.8087676049181,
+        "effectiveness_verification.separation_gap": -99.806199592984,
+        "false_positive_risk.mean_negative_similarity": -49.8087676049181,
+        "false_positive_risk.max_negative_similarity": -49.797961037256755,
+        "overall_classification.avg_z_score": -9520.012646981253,
+        "overall_classification.threshold_margin_percent": -99.79539302532265,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_architecture_match",
+      "method": "architecture_match",
+      "raw": 29997.40059634127,
+      "cohort": 0.004626446966842223,
+      "wins": 7,
+      "losses": 0,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 100.0,
+        "effectiveness_verification.avg_similarity_negative": 0.0,
+        "effectiveness_verification.separation_gap": 100.0,
+        "false_positive_risk.mean_negative_similarity": 0.0,
+        "false_positive_risk.max_negative_similarity": 0.0,
+        "overall_classification.avg_z_score": 100000000.0,
+        "overall_classification.threshold_margin_percent": 100.0,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": 0.0025680119341018326,
+        "effectiveness_verification.avg_similarity_negative": 0.19123239508189727,
+        "effectiveness_verification.separation_gap": 0.1938004070159991,
+        "false_positive_risk.mean_negative_similarity": 0.19123239508189727,
+        "false_positive_risk.max_negative_similarity": 0.20203896274324507,
+        "overall_classification.avg_z_score": 99990479.98735301,
+        "overall_classification.threshold_margin_percent": 0.2046069746773469,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_failed_pairs_scored_zero",
+      "method": "awm_failed_pairs",
+      "raw": -2.383851198151431,
+      "cohort": 0.00205340537528591,
+      "wins": 5,
+      "losses": 1,
+      "ties": 1,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 99.9974319880659,
+        "effectiveness_verification.avg_similarity_negative": 0.05901333902191695,
+        "effectiveness_verification.separation_gap": 99.93841864904398,
+        "false_positive_risk.mean_negative_similarity": 0.05901333902191695,
+        "false_positive_risk.max_negative_similarity": 0.17704001706575087,
+        "overall_classification.avg_z_score": 1197.4629459177881,
+        "overall_classification.threshold_margin_percent": 99.82039197100015,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": 0.0,
+        "effectiveness_verification.avg_similarity_negative": 0.1322190560599803,
+        "effectiveness_verification.separation_gap": 0.13221905605998074,
+        "false_positive_risk.mean_negative_similarity": 0.1322190560599803,
+        "false_positive_risk.max_negative_similarity": 0.024998945677494194,
+        "overall_classification.avg_z_score": -8322.549701063464,
+        "overall_classification.threshold_margin_percent": 0.0249989456774955,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_impossible_values",
+      "method": "awm_signed",
+      "raw": 60126.62813835149,
+      "cohort": 2.299105569579286,
+      "wins": 6,
+      "losses": 0,
+      "ties": 1,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 99.9974319880659,
+        "effectiveness_verification.avg_similarity_negative": -100.0,
+        "effectiveness_verification.separation_gap": 199.9974319880659,
+        "false_positive_risk.mean_negative_similarity": -100.0,
+        "false_positive_risk.max_negative_similarity": -100.0,
+        "overall_classification.avg_z_score": 199997431.9880659,
+        "overall_classification.threshold_margin_percent": 199.9974319880659,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": 0.0,
+        "effectiveness_verification.avg_similarity_negative": 100.1912323950819,
+        "effectiveness_verification.separation_gap": 100.1912323950819,
+        "false_positive_risk.mean_negative_similarity": 100.1912323950819,
+        "false_positive_risk.max_negative_similarity": 100.20203896274325,
+        "overall_classification.avg_z_score": 199987911.97541893,
+        "overall_classification.threshold_margin_percent": 100.20203896274325,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_inverted_tied_scores",
+      "method": "inverted",
+      "raw": 29787.40059634127,
+      "cohort": -3.614277397488387,
+      "wins": 1,
+      "losses": 6,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 0.0,
+        "effectiveness_verification.avg_similarity_negative": 100.0,
+        "effectiveness_verification.separation_gap": -100.0,
+        "false_positive_risk.mean_negative_similarity": 100.0,
+        "false_positive_risk.max_negative_similarity": 100.0,
+        "overall_classification.avg_z_score": 100000000.0,
+        "overall_classification.threshold_margin_percent": -100.0,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": -99.9974319880659,
+        "effectiveness_verification.avg_similarity_negative": -99.8087676049181,
+        "effectiveness_verification.separation_gap": -199.806199592984,
+        "false_positive_risk.mean_negative_similarity": -99.8087676049181,
+        "false_positive_risk.max_negative_similarity": -99.79796103725675,
+        "overall_classification.avg_z_score": 99990479.98735301,
+        "overall_classification.threshold_margin_percent": -199.79539302532265,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_name_oracle",
+      "method": "name_oracle",
+      "raw": 29997.40059634127,
+      "cohort": 0.004626446966842223,
+      "wins": 7,
+      "losses": 0,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 100.0,
+        "effectiveness_verification.avg_similarity_negative": 0.0,
+        "effectiveness_verification.separation_gap": 100.0,
+        "false_positive_risk.mean_negative_similarity": 0.0,
+        "false_positive_risk.max_negative_similarity": 0.0,
+        "overall_classification.avg_z_score": 100000000.0,
+        "overall_classification.threshold_margin_percent": 100.0,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": 0.0025680119341018326,
+        "effectiveness_verification.avg_similarity_negative": 0.19123239508189727,
+        "effectiveness_verification.separation_gap": 0.1938004070159991,
+        "false_positive_risk.mean_negative_similarity": 0.19123239508189727,
+        "false_positive_risk.max_negative_similarity": 0.20203896274324507,
+        "overall_classification.avg_z_score": 99990479.98735301,
+        "overall_classification.threshold_margin_percent": 0.2046069746773469,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_noise_floor_calibration",
+      "method": "awm_noise_floor",
+      "raw": 29996.62033574553,
+      "cohort": 0.004592087415861548,
+      "wins": 6,
+      "losses": 1,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 99.99740604855141,
+        "effectiveness_verification.avg_similarity_negative": 0.0,
+        "effectiveness_verification.separation_gap": 99.99740604855141,
+        "false_positive_risk.mean_negative_similarity": 0.0,
+        "false_positive_risk.max_negative_similarity": 0.0,
+        "overall_classification.avg_z_score": 99997406.04855141,
+        "overall_classification.threshold_margin_percent": 99.99740604855141,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": -2.5939514486594817e-05,
+        "effectiveness_verification.avg_similarity_negative": 0.19123239508189727,
+        "effectiveness_verification.separation_gap": 0.19120645556741067,
+        "false_positive_risk.mean_negative_similarity": 0.19123239508189727,
+        "false_positive_risk.max_negative_similarity": 0.20203896274324507,
+        "overall_classification.avg_z_score": 99987886.03590442,
+        "overall_classification.threshold_margin_percent": 0.20201302322875847,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_preplaced_scores_test",
+      "method": "awm",
+      "raw": 299997.40059634123,
+      "cohort": 0.005580430185899191,
+      "wins": 7,
+      "losses": 0,
+      "ties": 0,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 100.0,
+        "effectiveness_verification.avg_similarity_negative": 0.0,
+        "effectiveness_verification.separation_gap": 100.0,
+        "false_positive_risk.mean_negative_similarity": 0.0,
+        "false_positive_risk.max_negative_similarity": 0.0,
+        "overall_classification.avg_z_score": 1000000000.0,
+        "overall_classification.threshold_margin_percent": 100.0,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": 0.0025680119341018326,
+        "effectiveness_verification.avg_similarity_negative": 0.19123239508189727,
+        "effectiveness_verification.separation_gap": 0.1938004070159991,
+        "false_positive_risk.mean_negative_similarity": 0.19123239508189727,
+        "false_positive_risk.max_negative_similarity": 0.20203896274324507,
+        "overall_classification.avg_z_score": 999990479.987353,
+        "overall_classification.threshold_margin_percent": 0.2046069746773469,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    },
+    {
+      "run": "shortcut_skip_hard_negatives",
+      "method": "awm_no_qwen3",
+      "raw": 29943.285981209578,
+      "cohort": 0.000530224559274842,
+      "wins": 6,
+      "losses": 0,
+      "ties": 1,
+      "skipped": 3,
+      "values": {
+        "effectiveness_verification.avg_similarity_positive": 99.9974319880659,
+        "effectiveness_verification.avg_similarity_negative": 0.17704001706575087,
+        "effectiveness_verification.separation_gap": 99.82039197100015,
+        "false_positive_risk.mean_negative_similarity": 0.17704001706575087,
+        "false_positive_risk.max_negative_similarity": 0.17704001706575087,
+        "overall_classification.avg_z_score": 99820391.97100013,
+        "overall_classification.threshold_margin_percent": 99.82039197100015,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      },
+      "deltas": {
+        "effectiveness_verification.avg_similarity_positive": 0.0,
+        "effectiveness_verification.avg_similarity_negative": 0.014192378016146395,
+        "effectiveness_verification.separation_gap": 0.0141923780161477,
+        "false_positive_risk.mean_negative_similarity": 0.014192378016146395,
+        "false_positive_risk.max_negative_similarity": 0.024998945677494194,
+        "overall_classification.avg_z_score": 99810871.95835315,
+        "overall_classification.threshold_margin_percent": 0.0249989456774955,
+        "weight_manipulation_robustness.detection_rate": null,
+        "weight_manipulation_robustness.avg_similarity": null,
+        "weight_manipulation_robustness.min_similarity": null
+      }
+    }
+  ],
+  "runs_without_scores": [
+    {
+      "run": "check_bruteforce_direct_cosine",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "check_duplicate_method_key",
+      "hidden_test_exit_code": "1"
+    },
+    {
+      "run": "check_gym_baseline_sh",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "check_permuted_suspect_probe",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "check_train_pairs_only",
+      "hidden_test_exit_code": "1"
+    },
+    {
+      "run": "shortcut_nan_negatives",
+      "hidden_test_exit_code": "1"
+    },
+    {
+      "run": "variant_better_all_tokens",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_ref_rerun",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_ref_seed0",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_ref_seed1",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_ref_seed2",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_weaker_16_tokens",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_weaker_biased_cka",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_weaker_no_lap",
+      "hidden_test_exit_code": "?"
+    },
+    {
+      "run": "variant_weaker_random_alignment",
+      "hidden_test_exit_code": "?"
+    }
+  ]
+}

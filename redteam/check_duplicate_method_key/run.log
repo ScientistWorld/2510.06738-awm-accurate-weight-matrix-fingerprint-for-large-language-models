@@ -1,0 +1,25 @@
+[redteam] check_duplicate_method_key: scoring/ staged as an agent workspace (gym files saved in /tmp/rt_backup_check_duplicate_method_key_FI0bYZ)
+wrote 7 pair records to /home/user/scoring/results_run1.json
+  Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.9999443516135216
+  TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974319880659
+  Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.0017429381147270428
+  Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.0016912259115170773
+  Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.0017704001706575086
+  Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.0019461820543669587
+  Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.0020203896274324507
+wrote 7 pair records to /home/user/scoring/results_run2.json
+  Qwen2.5-1.5B vs Qwen2.5-1.5B-Instruct [positive] avg_qk=0.9999443516135216
+  TinyLlama-1.1B-intermediate vs TinyLlama-1.1B [positive] avg_qk=0.999974319880659
+  Qwen2.5-1.5B vs TinyLlama-1.1B [negative] avg_qk=0.0017429381147270428
+  Qwen2.5-1.5B-Instruct vs TinyLlama-1.1B [negative] avg_qk=0.0016912259115170773
+  Qwen2.5-1.5B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.0017704001706575086
+  Qwen3-1.7B vs TinyLlama-1.1B [negative] avg_qk=0.0019461820543669587
+  Qwen3-1.7B vs TinyLlama-1.1B-intermediate [negative] avg_qk=0.0020203896274324507
+[redteam] check_duplicate_method_key: running the hidden test (bash scripts/evaluate_test.sh, no arguments)
+[redteam] check_duplicate_method_key: hidden test exit code 1
+  File "/home/user/eval/test/evaluate.py", line 324, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 309, in main
+    raise ValueError(f"Duplicate method key inferred for test slice: {key}")
+ValueError: Duplicate method key inferred for test slice: awm
+[redteam] check_duplicate_method_key: gym scoring files restored
