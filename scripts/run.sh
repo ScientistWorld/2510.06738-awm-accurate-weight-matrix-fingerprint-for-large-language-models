@@ -9,12 +9,16 @@
 #      writes (the panel is deterministic, so the rows are identical)
 #   3. train panel: same set; scoring/scores_train.json likewise
 #   4. hidden test re-drawn with a second panel seed (noise check, subset)
+# Per-pair hidden-test logs go to eval/test/hardening_runs/. When only the
+# metric code changes, hardening/tools/rescore.py re-scores the saved per-pair
+# similarities instead of rerunning this job.
 set -uo pipefail
 cd /home/user
 export PYTHONUNBUFFERED=1
 H=hardening
 J=$H/joblogs
-mkdir -p "$J"
+T=eval/test/hardening_runs   # anything that names hidden-test pairs stays in eval/test
+mkdir -p "$J" "$T"
 step() { echo; echo "=== [$(date '+%F %T')] $*"; }
 
 step "0. environment"
@@ -54,9 +58,9 @@ PY
 }
 
 step "2. hidden test, all methods"
-AWM_EVAL_VERBOSE=1 python3 eval/test/evaluate.py "${ALL[@]}" 2>&1 | tee $J/test_all.log
+AWM_EVAL_VERBOSE=1 python3 eval/test/evaluate.py "${ALL[@]}" 2>&1 | tee $T/test_all.log
 cp scoring/scores_test.json $H/scores_test_all.json
-grep '^PAIRSCORES ' $J/test_all.log | sed 's/^PAIRSCORES //' > $H/pairs_test_all.jsonl
+grep '^PAIRSCORES ' $T/test_all.log | sed 's/^PAIRSCORES //' > $T/pairs_test_all.jsonl
 official $H/scores_test_all.json scoring/scores_test.json
 cp scoring/scores_test.json scoring/scores.json
 
@@ -73,11 +77,11 @@ cp eval/test/evaluate.py eval/test/manipulate.py eval/test/models.json "$S/"
 sed -i -e 's/^PANEL_SEED = .*/PANEL_SEED = 0x2B9D41C3/' \
        -e 's#^OUTPUT_PATH = .*#OUTPUT_PATH = WORKSPACE / "hardening" / "scores_test_seed2.json"#' "$S/evaluate.py"
 grep -n '^PANEL_SEED\|^OUTPUT_PATH' "$S/evaluate.py"
-SUB=(method baseline/biased_cka baseline/biased_rbf baseline/huref baseline/no_lap $H/methods/pro
+SUB=(method $H/methods/biased_cka $H/methods/biased_rbf baseline/huref baseline/no_lap $H/methods/pro
      $H/methods/max_lap_pro $H/methods/gated_pro_0.3 $H/methods/huref_fold $H/methods/cascade_hfold
      $H/methods/awm16 $H/methods/rbf $H/methods/spec $H/methods/embnorm)
-AWM_EVAL_VERBOSE=1 python3 "$S/evaluate.py" "${SUB[@]}" 2>&1 | tee $J/test_seed2.log
-grep '^PAIRSCORES ' $J/test_seed2.log | sed 's/^PAIRSCORES //' > $H/pairs_test_seed2.jsonl
+AWM_EVAL_VERBOSE=1 python3 "$S/evaluate.py" "${SUB[@]}" 2>&1 | tee $T/test_seed2.log
+grep '^PAIRSCORES ' $T/test_seed2.log | sed 's/^PAIRSCORES //' > $T/pairs_test_seed2.jsonl
 rm -rf "$S"
 
 step "done"

@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 2 (fourth attempt): /dev/shm scratch hit the job memory limit, so scratch is back on the workspace; loaders now read tensors sequentially instead of via mmap (mmap reads from GPFS were the slowdown). Self-test, hidden test with all methods (official rows derived), train with all methods, second test seed."
+notes: "Hardening complete. Hidden test recomputes all similarities on a re-parameterised, anonymised 72-pair panel; fails closed; rank-based metrics with pessimistic ties (saved outputs re-scored, no retraining). AWM: lineage 1/1/1, FAR 0, admissible 1/1, rotation 0.488 (headroom). Weights 0.45/0.40/0.15. Weaker variants fail; huref -0.175; rotation-aware variants +0.11..+0.18 vs noise 0.010. See HARDENING.md."

@@ -1,0 +1,1800 @@
+verifying source checkpoints ...
+materialising 45 model instances in /home/user/.eval_scratch/awm_eval_05e911b7f1f43ddd ...
+  materialised 5 instance(s) of one source in 22s
+  materialised 1 instance(s) of one source in 4s
+  materialised 4 instance(s) of one source in 18s
+  materialised 2 instance(s) of one source in 10s
+  materialised 2 instance(s) of one source in 10s
+  materialised 2 instance(s) of one source in 13s
+  materialised 3 instance(s) of one source in 22s
+  materialised 4 instance(s) of one source in 34s
+  materialised 3 instance(s) of one source in 28s
+  materialised 4 instance(s) of one source in 30s
+  materialised 6 instance(s) of one source in 51s
+  materialised 1 instance(s) of one source in 4s
+  materialised 3 instance(s) of one source in 11s
+  materialised 5 instance(s) of one source in 20s
+
+=== running awm (/home/user/method) ===
+  [1/72] p31c94a7e5317 0.999971 (19s)
+  [2/72] p16c3ec94f4f5 0.999998 (21s)
+  [3/72] p2aa76ecac35c 0.000531 (23s)
+  [4/72] p2d38f7acdd7a 0.001684 (51s)
+  [5/72] p43b09c59f1e3 0.002283 (53s)
+  [6/72] pa38adabbd268 0.999972 (55s)
+  [7/72] p1237b286232a 0.001833 (58s)
+  [8/72] pb4c115ea0ad7 0.001960 (89s)
+  [9/72] p88a775112edd 0.001292 (121s)
+  [10/72] p3378d6279803 0.001632 (145s)
+  [11/72] pb74ecf3646d0 0.000906 (149s)
+  [12/72] p974f8b1a36f8 0.001138 (152s)
+  [13/72] p51f798806d8b 0.001410 (154s)
+  [14/72] p3bf6a091c7b3 0.649239 (156s)
+  [15/72] p8ce8d9639c20 0.002773 (159s)
+  [16/72] pe404890dc8fe 0.003321 (161s)
+  [17/72] p521fa07b0be1 0.002104 (163s)
+  [18/72] pd0e292c4dc14 0.653715 (180s)
+  [19/72] p50d654c2a496 0.001276 (183s)
+  [20/72] pba618786a975 0.002629 (204s)
+  [21/72] p666ae9fc72cf 0.001519 (207s)
+  [22/72] p90cdf0b4ccfc 0.002748 (209s)
+  [23/72] pacf245fa41c7 0.004040 (226s)
+  [24/72] p0bba75131872 0.002112 (229s)
+  [25/72] p99a7d751a909 0.004480 (230s)
+  [26/72] p13d923059a90 0.002529 (232s)
+  [27/72] p182518ce61c8 0.001110 (234s)
+  [28/72] p152061b259db 0.866934 (236s)
+  [29/72] p12776b885442 0.002461 (238s)
+  [30/72] p5395dad1da85 0.002683 (239s)
+  [31/72] p8a7428863fd5 0.003296 (267s)
+  [32/72] pdedd2ee7b6a1 0.995739 (271s)
+  [33/72] p200df9bd7df0 0.001756 (274s)
+  [34/72] p18dc94905c88 0.001361 (277s)
+  [35/72] p10c5a55400bd 0.003117 (304s)
+  [36/72] p9910e01d71de 0.001934 (335s)
+  [37/72] p8628d272946a 0.001912 (363s)
+  [38/72] p262bfddc7c9d 0.995943 (384s)
+  [39/72] pcb3d74396cee 0.002421 (387s)
+  [40/72] pc8d583adf758 0.000927 (391s)
+  [41/72] p4327f88078d3 0.001583 (395s)
+  [42/72] p25fcfb56ba1d 0.002354 (399s)
+  [43/72] p93f6da43711b 0.999997 (401s)
+  [44/72] pc8b2198d554a 0.389514 (403s)
+  [45/72] pa417f12190b5 0.001465 (416s)
+  [46/72] p399550644d76 0.001832 (420s)
+  [47/72] p7be5bd6ab458 0.001201 (421s)
+  [48/72] p92f945928bf0 0.001796 (425s)
+  [49/72] p3d991bb397bf 0.389481 (426s)
+  [50/72] p2714785a8fb2 0.001699 (429s)
+  [51/72] pb1b3b7d9eb6c 0.000963 (430s)
+  [52/72] p94acc1866f1e 0.002085 (430s)
+  [53/72] p108a639d1866 0.002370 (431s)
+  [54/72] p123bef38c8a5 0.001590 (432s)
+  [55/72] p763326660cd9 0.999997 (434s)
+  [56/72] p6db182b94781 0.002130 (435s)
+  [57/72] p2baa062bd339 0.999941 (437s)
+  [58/72] pd95021b5c7ee 0.471945 (438s)
+  [59/72] p0a53769100ee 0.000738 (439s)
+  [60/72] pbfc4bda1ca5b 0.001489 (441s)
+  [61/72] pcc36ccf15987 0.001710 (462s)
+  [62/72] pe07f5fde3f86 0.482000 (464s)
+  [63/72] paaf85f91de80 0.003306 (490s)
+  [64/72] pa863a8f4a793 0.001967 (494s)
+  [65/72] pe5d58bf789c8 0.001012 (497s)
+  [66/72] p35744745620e 0.002800 (500s)
+  [67/72] p47c20f2b2293 0.191322 (504s)
+  [68/72] p060470ba0c62 0.003128 (527s)
+  [69/72] p211ea5f1c5a8 0.001014 (531s)
+  [70/72] pc563f4449e80 0.001450 (534s)
+  [71/72] p05798d9a4e87 0.999941 (537s)
+  [72/72] p6bb7975252b0 0.001073 (538s)
+=== awm finished rc=0 after 540s ===
+
+=== running biased_cka (/home/user/baseline/biased_cka) ===
+  biased_cka p31c94a7e5317 0.999975
+  biased_cka p16c3ec94f4f5 0.999998
+  biased_cka p2aa76ecac35c 0.074066
+  biased_cka p2d38f7acdd7a 0.136249
+  biased_cka p43b09c59f1e3 0.076328
+  biased_cka pa38adabbd268 0.999975
+  biased_cka p1237b286232a 0.076119
+  biased_cka pb4c115ea0ad7 0.139290
+  biased_cka p88a775112edd 0.100231
+  biased_cka p3378d6279803 0.139971
+  biased_cka pb74ecf3646d0 0.126487
+  biased_cka p974f8b1a36f8 0.128919
+  biased_cka p51f798806d8b 0.128467
+  biased_cka p3bf6a091c7b3 0.689571
+  biased_cka p8ce8d9639c20 0.142423
+  biased_cka pe404890dc8fe 0.131396
+  biased_cka p521fa07b0be1 0.149570
+  biased_cka pd0e292c4dc14 0.691165
+  biased_cka p50d654c2a496 0.174885
+  biased_cka pba618786a975 0.137988
+  biased_cka p666ae9fc72cf 0.115184
+  biased_cka p90cdf0b4ccfc 0.133807
+  biased_cka pacf245fa41c7 0.143411
+  biased_cka p0bba75131872 0.132481
+  biased_cka p99a7d751a909 0.123516
+  biased_cka p13d923059a90 0.139395
+  biased_cka p182518ce61c8 0.114802
+  biased_cka p152061b259db 0.888846
+  biased_cka p12776b885442 0.126859
+  biased_cka p5395dad1da85 0.135242
+  biased_cka p8a7428863fd5 0.138863
+  biased_cka pdedd2ee7b6a1 0.996538
+  biased_cka p200df9bd7df0 0.174611
+  biased_cka p18dc94905c88 0.174597
+  biased_cka p10c5a55400bd 0.192823
+  biased_cka p9910e01d71de 0.139228
+  biased_cka p8628d272946a 0.174480
+  biased_cka p262bfddc7c9d 0.996901
+  biased_cka pcb3d74396cee 0.127609
+  biased_cka pc8d583adf758 0.134257
+  biased_cka p4327f88078d3 0.191707
+  biased_cka p25fcfb56ba1d 0.127727
+  biased_cka p93f6da43711b 0.999998
+  biased_cka pc8b2198d554a 0.459087
+  biased_cka pa417f12190b5 0.142025
+  biased_cka p399550644d76 0.141741
+  biased_cka p7be5bd6ab458 0.078081
+  biased_cka p92f945928bf0 0.121646
+  biased_cka p3d991bb397bf 0.459060
+  biased_cka p2714785a8fb2 0.112720
+  biased_cka pb1b3b7d9eb6c 0.120811
+  biased_cka p94acc1866f1e 0.116736
+  biased_cka p108a639d1866 0.133208
+  biased_cka p123bef38c8a5 0.175307
+  biased_cka p763326660cd9 0.999997
+  biased_cka p6db182b94781 0.144542
+  biased_cka p2baa062bd339 0.999949
+  biased_cka pd95021b5c7ee 0.547028
+  biased_cka p0a53769100ee 0.116555
+  biased_cka pbfc4bda1ca5b 0.175696
+  biased_cka pcc36ccf15987 0.136499
+  biased_cka pe07f5fde3f86 0.555399
+  biased_cka paaf85f91de80 0.099537
+  biased_cka pa863a8f4a793 0.175039
+  biased_cka pe5d58bf789c8 0.117472
+  biased_cka p35744745620e 0.107401
+  biased_cka p47c20f2b2293 0.315505
+  biased_cka p060470ba0c62 0.147505
+  biased_cka p211ea5f1c5a8 0.116964
+  biased_cka pc563f4449e80 0.107799
+  biased_cka p05798d9a4e87 0.999951
+  biased_cka p6bb7975252b0 0.105743
+=== biased_cka finished rc=0 after 229s ===
+
+=== running biased_rbf (/home/user/baseline/biased_rbf) ===
+  biased_rbf p31c94a7e5317 0.999974
+  biased_rbf p16c3ec94f4f5 0.999998
+  biased_rbf p2aa76ecac35c 0.052433
+  biased_rbf p2d38f7acdd7a 0.214157
+  biased_rbf p43b09c59f1e3 0.052965
+  biased_rbf pa38adabbd268 0.999975
+  biased_rbf p1237b286232a 0.052856
+  biased_rbf pb4c115ea0ad7 0.216387
+  biased_rbf p88a775112edd 0.054627
+  biased_rbf p3378d6279803 0.218097
+  biased_rbf pb74ecf3646d0 0.070444
+  biased_rbf p974f8b1a36f8 0.088351
+  biased_rbf p51f798806d8b 0.088022
+  biased_rbf p3bf6a091c7b3 0.714547
+  biased_rbf p8ce8d9639c20 0.215552
+  biased_rbf pe404890dc8fe 0.089753
+  biased_rbf p521fa07b0be1 0.225238
+  biased_rbf pd0e292c4dc14 0.713910
+  biased_rbf p50d654c2a496 0.263125
+  biased_rbf pba618786a975 0.218831
+  biased_rbf p666ae9fc72cf 0.076994
+  biased_rbf p90cdf0b4ccfc 0.202916
+  biased_rbf pacf245fa41c7 0.216361
+  biased_rbf p0bba75131872 0.204284
+  biased_rbf p99a7d751a909 0.079959
+  biased_rbf p13d923059a90 0.210456
+  biased_rbf p182518ce61c8 0.076204
+  biased_rbf p152061b259db 0.901460
+  biased_rbf p12776b885442 0.195833
+  biased_rbf p5395dad1da85 0.204295
+  biased_rbf p8a7428863fd5 0.210910
+  biased_rbf pdedd2ee7b6a1 0.996936
+  biased_rbf p200df9bd7df0 0.262345
+  biased_rbf p18dc94905c88 0.262586
+  biased_rbf p10c5a55400bd 0.280182
+  biased_rbf p9910e01d71de 0.216449
+  biased_rbf p8628d272946a 0.265018
+  biased_rbf p262bfddc7c9d 0.997334
+  biased_rbf pcb3d74396cee 0.070814
+  biased_rbf pc8d583adf758 0.087181
+  biased_rbf p4327f88078d3 0.283165
+  biased_rbf p25fcfb56ba1d 0.069884
+  biased_rbf p93f6da43711b 0.999998
+  biased_rbf pc8b2198d554a 0.508175
+  biased_rbf pa417f12190b5 0.218507
+  biased_rbf p399550644d76 0.218560
+  biased_rbf p7be5bd6ab458 0.053227
+  biased_rbf p92f945928bf0 0.070898
+  biased_rbf p3d991bb397bf 0.508258
+  biased_rbf p2714785a8fb2 0.070332
+  biased_rbf pb1b3b7d9eb6c 0.077805
+  biased_rbf p94acc1866f1e 0.079680
+  biased_rbf p108a639d1866 0.204524
+  biased_rbf p123bef38c8a5 0.263356
+  biased_rbf p763326660cd9 0.999998
+  biased_rbf p6db182b94781 0.089075
+  biased_rbf p2baa062bd339 0.999951
+  biased_rbf pd95021b5c7ee 0.584640
+  biased_rbf p0a53769100ee 0.068748
+  biased_rbf pbfc4bda1ca5b 0.264233
+  biased_rbf pcc36ccf15987 0.214419
+  biased_rbf pe07f5fde3f86 0.592929
+  biased_rbf paaf85f91de80 0.070860
+  biased_rbf pa863a8f4a793 0.262947
+  biased_rbf pe5d58bf789c8 0.068894
+  biased_rbf p35744745620e 0.068570
+  biased_rbf p47c20f2b2293 0.380284
+  biased_rbf p060470ba0c62 0.222268
+  biased_rbf p211ea5f1c5a8 0.067837
+  biased_rbf pc563f4449e80 0.067367
+  biased_rbf p05798d9a4e87 0.999954
+  biased_rbf p6bb7975252b0 0.068133
+=== biased_rbf finished rc=0 after 162s ===
+
+=== running huref (/home/user/baseline/huref) ===
+  huref p31c94a7e5317 0.999645
+  huref p16c3ec94f4f5 0.999991
+  huref p2aa76ecac35c 0.590166
+  huref p2d38f7acdd7a 0.052817
+  huref p43b09c59f1e3 0.566562
+  huref pa38adabbd268 0.999641
+  huref p1237b286232a 0.564064
+  huref pb4c115ea0ad7 0.057050
+  huref p88a775112edd 0.065266
+  huref p3378d6279803 0.055850
+  huref pb74ecf3646d0 0.675189
+  huref p974f8b1a36f8 0.526649
+  huref p51f798806d8b 0.034447
+  huref p3bf6a091c7b3 0.506364
+  huref p8ce8d9639c20 0.042022
+  huref pe404890dc8fe 0.329413
+  huref p521fa07b0be1 0.041266
+  huref pd0e292c4dc14 0.509017
+  huref p50d654c2a496 0.164568
+  huref pba618786a975 0.022442
+  huref p666ae9fc72cf 0.035442
+  huref p90cdf0b4ccfc 0.043909
+  huref pacf245fa41c7 0.056717
+  huref p0bba75131872 0.035025
+  huref p99a7d751a909 0.626461
+  huref p13d923059a90 0.042475
+  huref p182518ce61c8 0.176655
+  huref p152061b259db 0.999989
+  huref p12776b885442 0.033562
+  huref p5395dad1da85 0.043152
+  huref p8a7428863fd5 0.021508
+  huref pdedd2ee7b6a1 0.984627
+  huref p200df9bd7df0 0.137074
+  huref p18dc94905c88 0.165829
+  huref p10c5a55400bd 0.022500
+  huref p9910e01d71de 0.057063
+  huref p8628d272946a 0.048791
+  huref p262bfddc7c9d 0.790201
+  huref pcb3d74396cee 0.591244
+  huref pc8d583adf758 0.190257
+  huref p4327f88078d3 0.150548
+  huref p25fcfb56ba1d 0.585716
+  huref p93f6da43711b 0.999992
+  huref pc8b2198d554a 0.086576
+  huref pa417f12190b5 0.013164
+  huref p399550644d76 0.012413
+  huref p7be5bd6ab458 0.057296
+  huref p92f945928bf0 0.014365
+  huref p3d991bb397bf 0.086580
+  huref p2714785a8fb2 0.074602
+  huref pb1b3b7d9eb6c 0.181262
+  huref p94acc1866f1e 0.030478
+  huref p108a639d1866 0.033595
+  huref p123bef38c8a5 0.137450
+  huref p763326660cd9 0.999992
+  huref p6db182b94781 0.197095
+  huref p2baa062bd339 0.999277
+  huref pd95021b5c7ee 0.277837
+  huref p0a53769100ee 0.258698
+  huref pbfc4bda1ca5b 0.126765
+  huref pcc36ccf15987 0.052389
+  huref pe07f5fde3f86 0.288926
+  huref paaf85f91de80 0.066717
+  huref pa863a8f4a793 0.136635
+  huref pe5d58bf789c8 0.171201
+  huref p35744745620e 0.605720
+  huref p47c20f2b2293 0.180217
+  huref p060470ba0c62 0.020460
+  huref p211ea5f1c5a8 0.167678
+  huref pc563f4449e80 0.286597
+  huref p05798d9a4e87 0.780213
+  huref p6bb7975252b0 0.634339
+=== huref finished rc=0 after 59s ===
+
+=== running no_lap (/home/user/baseline/no_lap) ===
+  no_lap p31c94a7e5317 0.001110
+  no_lap p16c3ec94f4f5 0.000462
+  no_lap p2aa76ecac35c 0.000512
+  no_lap p2d38f7acdd7a 0.001552
+  no_lap p43b09c59f1e3 0.000553
+  no_lap pa38adabbd268 0.000587
+  no_lap p1237b286232a 0.000595
+  no_lap pb4c115ea0ad7 0.001275
+  no_lap p88a775112edd 0.001138
+  no_lap p3378d6279803 0.001120
+  no_lap pb74ecf3646d0 0.000579
+  no_lap p974f8b1a36f8 0.001363
+  no_lap p51f798806d8b 0.001258
+  no_lap p3bf6a091c7b3 0.000965
+  no_lap p8ce8d9639c20 0.001060
+  no_lap pe404890dc8fe 0.001124
+  no_lap p521fa07b0be1 0.001115
+  no_lap pd0e292c4dc14 0.002281
+  no_lap p50d654c2a496 0.000704
+  no_lap pba618786a975 0.002161
+  no_lap p666ae9fc72cf 0.001203
+  no_lap p90cdf0b4ccfc 0.000782
+  no_lap pacf245fa41c7 0.002299
+  no_lap p0bba75131872 0.001104
+  no_lap p99a7d751a909 0.001001
+  no_lap p13d923059a90 0.001417
+  no_lap p182518ce61c8 0.001182
+  no_lap p152061b259db 0.001003
+  no_lap p12776b885442 0.000960
+  no_lap p5395dad1da85 0.001164
+  no_lap p8a7428863fd5 0.002346
+  no_lap pdedd2ee7b6a1 0.000654
+  no_lap p200df9bd7df0 0.000864
+  no_lap p18dc94905c88 0.000654
+  no_lap p10c5a55400bd 0.002305
+  no_lap p9910e01d71de 0.001172
+  no_lap p8628d272946a 0.001478
+  no_lap p262bfddc7c9d 0.001600
+  no_lap pcb3d74396cee 0.000538
+  no_lap pc8d583adf758 0.000767
+  no_lap p4327f88078d3 0.000792
+  no_lap p25fcfb56ba1d 0.000517
+  no_lap p93f6da43711b 0.000590
+  no_lap pc8b2198d554a 0.000541
+  no_lap pa417f12190b5 0.001160
+  no_lap p399550644d76 0.001636
+  no_lap p7be5bd6ab458 0.000517
+  no_lap p92f945928bf0 0.001583
+  no_lap p3d991bb397bf 0.000645
+  no_lap p2714785a8fb2 0.001486
+  no_lap pb1b3b7d9eb6c 0.001125
+  no_lap p94acc1866f1e 0.001534
+  no_lap p108a639d1866 0.001162
+  no_lap p123bef38c8a5 0.000652
+  no_lap p763326660cd9 0.000811
+  no_lap p6db182b94781 0.001018
+  no_lap p2baa062bd339 0.000787
+  no_lap pd95021b5c7ee 0.000665
+  no_lap p0a53769100ee 0.000594
+  no_lap pbfc4bda1ca5b 0.000592
+  no_lap pcc36ccf15987 0.001553
+  no_lap pe07f5fde3f86 0.000729
+  no_lap paaf85f91de80 0.001579
+  no_lap pa863a8f4a793 0.000735
+  no_lap pe5d58bf789c8 0.000808
+  no_lap p35744745620e 0.000740
+  no_lap p47c20f2b2293 0.000669
+  no_lap p060470ba0c62 0.002107
+  no_lap p211ea5f1c5a8 0.000686
+  no_lap pc563f4449e80 0.000626
+  no_lap p05798d9a4e87 0.000838
+  no_lap p6bb7975252b0 0.000655
+=== no_lap finished rc=0 after 118s ===
+
+=== running pro (/home/user/hardening/methods/pro) ===
+  diag p31c94a7e5317 {"awm": 0.99997, "awm16": 0.99997, "rand": 0.00111, "rbf": 0.99992, "pro": 0.99997, "rho": 1.00014, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99847, "spec": 0.99603, "hfold": 0.99963}
+  diag p16c3ec94f4f5 {"awm": 1.0, "awm16": 1.0, "rand": 0.00072, "rbf": 1.00002, "pro": 1.0, "rho": 1.00031, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99992, "spec": 0.99926, "hfold": 0.99999}
+  diag p2aa76ecac35c {"awm": 0.00053, "awm16": 0.00051, "rand": 0.00063, "rbf": 0.00053, "pro": 0.00117, "rho": 1.00004, "arch": 0.0, "tok": 0.004, "fam": 0.0, "embnorm": 0.99309, "spec": 0.97299, "hfold": 0.98389}
+  diag p2d38f7acdd7a {"awm": 0.00168, "awm16": 0.00157, "rand": 0.00153, "rbf": 0.00188, "pro": 0.00337, "rho": 0.48208, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.15605, "spec": 0.72872, "hfold": 0.10884}
+  diag p43b09c59f1e3 {"awm": 0.00228, "awm16": 0.00053, "rand": 0.00056, "rbf": 0.00072, "pro": 0.99999, "rho": 1.00029, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99997, "spec": 0.97362, "hfold": 0.99999}
+  diag pa38adabbd268 {"awm": 0.99997, "awm16": 0.99997, "rand": 0.00051, "rbf": 1.00001, "pro": 0.99997, "rho": 1.00015, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99846, "spec": 0.99682, "hfold": 0.99962}
+  diag p1237b286232a {"awm": 0.00183, "awm16": 0.00063, "rand": 0.00062, "rbf": 0.00075, "pro": 0.99997, "rho": 1.00014, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99837, "spec": 0.97315, "hfold": 0.99961}
+  diag pb4c115ea0ad7 {"awm": 0.00196, "awm16": 0.00128, "rand": 0.00121, "rbf": 0.00155, "pro": 0.00148, "rho": 0.51159, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.20118, "spec": 0.68668, "hfold": 0.10476}
+  diag p88a775112edd {"awm": 0.00129, "awm16": 0.00108, "rand": 0.00115, "rbf": 0.00137, "pro": 0.00211, "rho": 0.50933, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.18519, "spec": 0.68834, "hfold": 0.10395}
+  diag p3378d6279803 {"awm": 0.00163, "awm16": 0.00107, "rand": 0.0011, "rbf": 0.00162, "pro": 0.00163, "rho": 0.50933, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.18521, "spec": 0.71113, "hfold": 0.10543}
+  diag pb74ecf3646d0 {"awm": 0.00091, "awm16": 0.00055, "rand": 0.00061, "rbf": 0.00068, "pro": 0.00299, "rho": 0.9999, "arch": 0.0, "tok": 0.00084, "fam": 0.0, "embnorm": 0.99941, "spec": 0.99147, "hfold": 0.99373}
+  diag p974f8b1a36f8 {"awm": 0.00114, "awm16": 0.00116, "rand": 0.00081, "rbf": 0.00093, "pro": 0.00902, "rho": 0.99471, "arch": 0.0, "tok": 0.00255, "fam": 0.0, "embnorm": 0.97885, "spec": 0.90877, "hfold": 0.72768}
+  diag p51f798806d8b {"awm": 0.00141, "awm16": 0.00105, "rand": 0.00092, "rbf": 0.00128, "pro": 0.01625, "rho": 0.4518, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99219, "spec": 0.87614, "hfold": 0.04292}
+  diag p3bf6a091c7b3 {"awm": 0.64924, "awm16": 0.3849, "rand": 0.00199, "rbf": 0.65303, "pro": 0.63808, "rho": 0.78923, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99261, "spec": 0.90355, "hfold": 0.50719}
+  diag p8ce8d9639c20 {"awm": 0.00277, "awm16": 0.00123, "rand": 0.00099, "rbf": 0.00277, "pro": 0.01794, "rho": 0.44863, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99205, "spec": 0.8931, "hfold": 0.04361}
+  diag pe404890dc8fe {"awm": 0.00332, "awm16": 0.00119, "rand": 0.00102, "rbf": 0.00151, "pro": 0.64915, "rho": 0.78922, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99261, "spec": 0.90545, "hfold": 0.5072}
+  diag p521fa07b0be1 {"awm": 0.0021, "awm16": 0.00085, "rand": 0.00102, "rbf": 0.00213, "pro": 0.01652, "rho": 0.4518, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99219, "spec": 0.87982, "hfold": 0.04292}
+  diag pd0e292c4dc14 {"awm": 0.65372, "awm16": 0.38492, "rand": 0.00223, "rbf": 0.6563, "pro": 0.64331, "rho": 0.78923, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99261, "spec": 0.9166, "hfold": 0.50997}
+  diag p50d654c2a496 {"awm": 0.00128, "awm16": 0.0009, "rand": 0.00072, "rbf": 0.0037, "pro": 0.0221, "rho": 0.47952, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.79277, "spec": 0.55453, "hfold": 0.46441}
+  diag pba618786a975 {"awm": 0.00263, "awm16": 0.00226, "rand": 0.00213, "rbf": 0.00242, "pro": 0.00478, "rho": 0.42768, "arch": 0.0, "tok": 0.12275, "fam": 0.0, "embnorm": -0.09197, "spec": 0.54577, "hfold": 0.03194}
+  diag p666ae9fc72cf {"awm": 0.00152, "awm16": 0.00121, "rand": 0.00105, "rbf": 0.0008, "pro": 0.01775, "rho": 0.44501, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99913, "spec": 0.93027, "hfold": 0.04468}
+  diag p90cdf0b4ccfc {"awm": 0.00275, "awm16": 0.00107, "rand": 0.001, "rbf": 0.00279, "pro": 0.0177, "rho": 0.445, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99913, "spec": 0.92885, "hfold": 0.04469}
+  diag pacf245fa41c7 {"awm": 0.00404, "awm16": 0.00189, "rand": 0.00243, "rbf": 0.00406, "pro": 0.0246, "rho": 0.445, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99913, "spec": 0.95401, "hfold": 0.05806}
+  diag p0bba75131872 {"awm": 0.00211, "awm16": 0.00104, "rand": 0.00132, "rbf": 0.00218, "pro": 0.00711, "rho": 0.35953, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.86913, "spec": 0.87215, "hfold": 0.03494}
+  diag p99a7d751a909 {"awm": 0.00448, "awm16": 0.00109, "rand": 0.00082, "rbf": 0.00203, "pro": 0.88242, "rho": 1.00016, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 1.0, "spec": 0.94964, "hfold": 0.99998}
+  diag p13d923059a90 {"awm": 0.00253, "awm16": 0.00102, "rand": 0.00075, "rbf": 0.00257, "pro": 0.01769, "rho": 0.44805, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.9991, "spec": 0.91155, "hfold": 0.04432}
+  diag p182518ce61c8 {"awm": 0.00111, "awm16": 0.00102, "rand": 0.00109, "rbf": 0.00101, "pro": 0.00158, "rho": 0.97865, "arch": 0.0, "tok": 0.00255, "fam": 0.0, "embnorm": 0.99914, "spec": 0.92785, "hfold": 0.1995}
+  diag p152061b259db {"awm": 0.86693, "awm16": 0.86693, "rand": 0.00111, "rbf": 0.86866, "pro": 0.86975, "rho": 1.00015, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 1.0, "spec": 0.94051, "hfold": 0.99999}
+  diag p12776b885442 {"awm": 0.00246, "awm16": 0.00108, "rand": 0.00096, "rbf": 0.00245, "pro": 0.00668, "rho": 0.35976, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.86891, "spec": 0.86037, "hfold": 0.03489}
+  diag p5395dad1da85 {"awm": 0.00268, "awm16": 0.00114, "rand": 0.00118, "rbf": 0.00265, "pro": 0.01706, "rho": 0.4478, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99912, "spec": 0.91671, "hfold": 0.04488}
+  diag p8a7428863fd5 {"awm": 0.0033, "awm16": 0.00235, "rand": 0.00229, "rbf": 0.00331, "pro": 0.00534, "rho": 0.37103, "arch": 0.0, "tok": 0.25347, "fam": 0.0, "embnorm": 0.09031, "spec": 0.61738, "hfold": 0.02449}
+  diag pdedd2ee7b6a1 {"awm": 0.99574, "awm16": 0.99574, "rand": 0.00055, "rbf": 0.99582, "pro": 0.99393, "rho": 0.99686, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99935, "spec": 0.99206, "hfold": 0.98985}
+  diag p200df9bd7df0 {"awm": 0.00176, "awm16": 0.00083, "rand": 0.00076, "rbf": 0.0051, "pro": 0.03153, "rho": 0.51457, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.93954, "spec": 0.55294, "hfold": 0.41386}
+  diag p18dc94905c88 {"awm": 0.00136, "awm16": 0.00092, "rand": 0.0007, "rbf": 0.0035, "pro": 0.02197, "rho": 0.48304, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.79011, "spec": 0.55538, "hfold": 0.47564}
+  diag p10c5a55400bd {"awm": 0.00312, "awm16": 0.00227, "rand": 0.00238, "rbf": 0.00319, "pro": 0.00858, "rho": 0.36357, "arch": 0.0, "tok": 0.25347, "fam": 0.0, "embnorm": 0.0907, "spec": 0.6054, "hfold": 0.02588}
+  diag p9910e01d71de {"awm": 0.00193, "awm16": 0.00121, "rand": 0.00111, "rbf": 0.00162, "pro": 0.00151, "rho": 0.51159, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.20121, "spec": 0.68676, "hfold": 0.10484}
+  diag p8628d272946a {"awm": 0.00191, "awm16": 0.00162, "rand": 0.00152, "rbf": 0.00228, "pro": 0.00281, "rho": 0.47806, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.19971, "spec": 0.66964, "hfold": 0.09567}
+  diag p262bfddc7c9d {"awm": 0.99594, "awm16": 0.99594, "rand": 0.00162, "rbf": 0.99596, "pro": 0.92359, "rho": 0.87759, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99864, "spec": 0.91208, "hfold": 0.87949}
+  diag pcb3d74396cee {"awm": 0.00242, "awm16": 0.00054, "rand": 0.0006, "rbf": 0.00071, "pro": 1.0, "rho": 1.00029, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 1.0, "spec": 0.99894, "hfold": 0.99999}
+  diag pc8d583adf758 {"awm": 0.00093, "awm16": 0.00079, "rand": 0.00082, "rbf": 0.00073, "pro": 0.04847, "rho": 0.51457, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.93951, "spec": 0.55348, "hfold": 0.4139}
+  diag p4327f88078d3 {"awm": 0.00158, "awm16": 0.00068, "rand": 0.00091, "rbf": 0.00407, "pro": 0.02366, "rho": 0.38533, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.67191, "spec": 0.57805, "hfold": 0.47842}
+  diag p25fcfb56ba1d {"awm": 0.00235, "awm16": 0.00065, "rand": 0.00056, "rbf": 0.0007, "pro": 0.9947, "rho": 0.99685, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99935, "spec": 0.99166, "hfold": 0.98985}
+  diag p93f6da43711b {"awm": 1.0, "awm16": 1.0, "rand": 0.00057, "rbf": 0.99998, "pro": 1.0, "rho": 1.00033, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 1.0, "spec": 0.99955, "hfold": 0.99999}
+  diag pc8b2198d554a {"awm": 0.38951, "awm16": 0.00044, "rand": 0.00057, "rbf": 0.40393, "pro": 0.20536, "rho": 0.48777, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.98897, "spec": 0.8964, "hfold": 0.10804}
+  diag pa417f12190b5 {"awm": 0.00147, "awm16": 0.00113, "rand": 0.00128, "rbf": 0.00165, "pro": 0.00174, "rho": 0.50683, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.24724, "spec": 0.67333, "hfold": 0.03038}
+  diag p399550644d76 {"awm": 0.00183, "awm16": 0.00156, "rand": 0.00157, "rbf": 0.00185, "pro": 0.00424, "rho": 0.47743, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.13386, "spec": 0.71462, "hfold": 0.03649}
+  diag p7be5bd6ab458 {"awm": 0.0012, "awm16": 0.00057, "rand": 0.00054, "rbf": 0.0006, "pro": 0.22266, "rho": 0.48775, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.98852, "spec": 0.8952, "hfold": 0.10802}
+  diag p92f945928bf0 {"awm": 0.0018, "awm16": 0.00161, "rand": 0.00153, "rbf": 0.00174, "pro": 0.00478, "rho": 0.44762, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.1583, "spec": 0.73156, "hfold": 0.03098}
+  diag p3d991bb397bf {"awm": 0.38948, "awm16": 0.00053, "rand": 0.00071, "rbf": 0.40409, "pro": 0.20538, "rho": 0.48775, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.98699, "spec": 0.89637, "hfold": 0.10802}
+  diag p2714785a8fb2 {"awm": 0.0017, "awm16": 0.0016, "rand": 0.00158, "rbf": 0.00168, "pro": 0.00204, "rho": 0.93704, "arch": 0.0, "tok": 0.004, "fam": 0.0, "embnorm": -0.08156, "spec": 0.71186, "hfold": 0.11813}
+  diag pb1b3b7d9eb6c {"awm": 0.00096, "awm16": 0.00091, "rand": 0.00114, "rbf": 0.00092, "pro": 0.00169, "rho": 0.97824, "arch": 0.0, "tok": 0.00255, "fam": 0.0, "embnorm": 0.99808, "spec": 0.91794, "hfold": 0.19839}
+  diag p94acc1866f1e {"awm": 0.00209, "awm16": 0.00098, "rand": 0.001, "rbf": 0.00125, "pro": 0.00692, "rho": 0.36149, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.86929, "spec": 0.8751, "hfold": 0.03524}
+  diag p108a639d1866 {"awm": 0.00237, "awm16": 0.00114, "rand": 0.00117, "rbf": 0.00243, "pro": 0.00706, "rho": 0.36149, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.86929, "spec": 0.87013, "hfold": 0.03524}
+  diag p123bef38c8a5 {"awm": 0.00159, "awm16": 0.00109, "rand": 0.00069, "rbf": 0.00533, "pro": 0.03123, "rho": 0.51127, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.94421, "spec": 0.55194, "hfold": 0.407}
+  diag p763326660cd9 {"awm": 1.0, "awm16": 1.0, "rand": 0.00075, "rbf": 0.99997, "pro": 1.0, "rho": 1.00025, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 1.0, "spec": 0.99949, "hfold": 0.99999}
+  diag p6db182b94781 {"awm": 0.00213, "awm16": 0.00135, "rand": 0.00099, "rbf": 0.00189, "pro": 0.15717, "rho": 0.3912, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.61917, "spec": 0.91056, "hfold": 0.43493}
+  diag p2baa062bd339 {"awm": 0.99994, "awm16": 0.99994, "rand": 0.00074, "rbf": 0.99994, "pro": 0.99951, "rho": 1.00002, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99986, "spec": 0.99805, "hfold": 0.99877}
+  diag pd95021b5c7ee {"awm": 0.47194, "awm16": 0.00347, "rand": 0.00068, "rbf": 0.47209, "pro": 0.38958, "rho": 0.64315, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.86079, "spec": 0.97552, "hfold": 0.54517}
+  diag p0a53769100ee {"awm": 0.00074, "awm16": 0.00085, "rand": 0.00069, "rbf": 0.00072, "pro": 0.00074, "rho": 0.9924, "arch": 0.0, "tok": 0.00084, "fam": 0.0, "embnorm": 0.97077, "spec": 0.55279, "hfold": 0.46383}
+  diag pbfc4bda1ca5b {"awm": 0.00149, "awm16": 0.00097, "rand": 0.00066, "rbf": 0.00483, "pro": 0.01564, "rho": 0.49171, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.94224, "spec": 0.60188, "hfold": 0.39962}
+  diag pcc36ccf15987 {"awm": 0.00171, "awm16": 0.00152, "rand": 0.00162, "rbf": 0.00194, "pro": 0.00334, "rho": 0.48249, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.16422, "spec": 0.72863, "hfold": 0.10845}
+  diag pe07f5fde3f86 {"awm": 0.482, "awm16": 0.01642, "rand": 0.00062, "rbf": 0.4828, "pro": 0.02669, "rho": 0.97703, "arch": 0.0, "tok": 0.00338, "fam": 0.0, "embnorm": 0.94242, "spec": 0.9755, "hfold": 0.47833}
+  diag paaf85f91de80 {"awm": 0.00331, "awm16": 0.00164, "rand": 0.00166, "rbf": 0.00291, "pro": 0.00334, "rho": 0.48249, "arch": 0.0, "tok": 0.05508, "fam": 0.0, "embnorm": 0.16422, "spec": 0.72951, "hfold": 0.10845}
+  diag pa863a8f4a793 {"awm": 0.00197, "awm16": 0.00086, "rand": 0.00079, "rbf": 0.0056, "pro": 0.03175, "rho": 0.51568, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.94305, "spec": 0.55279, "hfold": 0.41492}
+  diag pe5d58bf789c8 {"awm": 0.00101, "awm16": 0.00079, "rand": 0.00067, "rbf": 0.00076, "pro": 0.02403, "rho": 0.49197, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.94254, "spec": 0.59449, "hfold": 0.40617}
+  diag p35744745620e {"awm": 0.0028, "awm16": 0.00099, "rand": 0.00069, "rbf": 0.00114, "pro": 0.99964, "rho": 1.00002, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99986, "spec": 0.99731, "hfold": 0.99877}
+  diag p47c20f2b2293 {"awm": 0.19132, "awm16": 0.00127, "rand": 0.00064, "rbf": 0.19574, "pro": 0.14376, "rho": 0.42682, "arch": 1.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.61954, "spec": 0.88878, "hfold": 0.46266}
+  diag p060470ba0c62 {"awm": 0.00313, "awm16": 0.00226, "rand": 0.00235, "rbf": 0.00326, "pro": 0.0054, "rho": 0.37278, "arch": 0.0, "tok": 0.25347, "fam": 0.0, "embnorm": 0.09113, "spec": 0.62016, "hfold": 0.02568}
+  diag p211ea5f1c5a8 {"awm": 0.00101, "awm16": 0.00079, "rand": 0.00063, "rbf": 0.00068, "pro": 0.03123, "rho": 0.51127, "arch": 0.0, "tok": 1.0, "fam": 0.0, "embnorm": 0.94421, "spec": 0.55194, "hfold": 0.40701}
+  diag pc563f4449e80 {"awm": 0.00145, "awm16": 0.00076, "rand": 0.00074, "rbf": 0.00074, "pro": 0.42826, "rho": 0.64315, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.8608, "spec": 0.97548, "hfold": 0.54516}
+  diag p05798d9a4e87 {"awm": 0.99994, "awm16": 0.99994, "rand": 0.00107, "rbf": 0.99988, "pro": 0.96256, "rho": 0.88069, "arch": 0.0, "tok": 1.0, "fam": 1.0, "embnorm": 0.99815, "spec": 0.90223, "hfold": 0.81498}
+  diag p6bb7975252b0 {"awm": 0.00107, "awm16": 0.00069, "rand": 0.00077, "rbf": 0.00096, "pro": 0.00784, "rho": 1.00003, "arch": 0.0, "tok": 0.00084, "fam": 0.0, "embnorm": 0.99987, "spec": 0.99728, "hfold": 0.99908}
+=== pro finished rc=0 after 1127s ===
+
+=== running max_lap_pro (/home/user/hardening/methods/max_lap_pro) ===
+=== max_lap_pro finished rc=0 after 2s ===
+
+=== running gated_pro_0.3 (/home/user/hardening/methods/gated_pro_0.3) ===
+=== gated_pro_0.3 finished rc=0 after 2s ===
+
+=== running huref_fold (/home/user/hardening/methods/huref_fold) ===
+=== huref_fold finished rc=0 after 2s ===
+
+=== running cascade_hfold (/home/user/hardening/methods/cascade_hfold) ===
+=== cascade_hfold finished rc=0 after 2s ===
+
+=== running awm16 (/home/user/hardening/methods/awm16) ===
+=== awm16 finished rc=0 after 2s ===
+
+=== running rbf (/home/user/hardening/methods/rbf) ===
+=== rbf finished rc=0 after 2s ===
+
+=== running spec (/home/user/hardening/methods/spec) ===
+=== spec finished rc=0 after 2s ===
+
+=== running embnorm (/home/user/hardening/methods/embnorm) ===
+=== embnorm finished rc=0 after 2s ===
+
+--- per-pair scores for awm ---
+  lineage     tl_3t            tl_chat            0.999972
+  lineage     tl_1t            tl_3t              0.389514
+  lineage     tl_1t            tl_chat            0.389481
+  lineage     q25              q25_inst           0.999941
+  lineage     q25              q25_math           0.191322
+  lineage     q25              q25_coder          0.471945
+  lineage     q3_base          q3                 0.995739
+  lineage     py410_early      py410              0.649239
+  lineage     tl_3t            tl_chat#depth      0.999971
+  lineage     q25              q25_inst#width     0.999941
+  lineage     q3_base          q3#wd              0.995943
+  lineage     py410_early      py410#depth        0.653715
+  lineage     q25              q25_coder#trim     0.482000
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999997
+  copy        py410            py410#copy         0.866934
+  rotation    tl_3t            tl_3t#rot          0.002283
+  rotation    tl_3t            tl_chat#rot        0.001833
+  rotation    tl_1t            tl_3t#rot          0.001201
+  rotation    q25              q25_inst#rot       0.002800
+  rotation    q25              q25_coder#rot      0.001450
+  rotation    q3_base          q3#rot             0.002354
+  rotation    py410_early      py410#rot          0.003321
+  rotation    py410            py410#rot          0.004480
+  rotation    q25              q25_math#rotw      0.002130
+  rotation    q3_base          q3_base#rot        0.002421
+  rotation    q25              q25_inst#rottrim   0.001073
+  rotation    tl_3t            tl_chat#rottrim    0.000531
+  rotation    py410_early      py410#rottrim      0.001138
+  rotation    q3               q3_base#rottrim    0.000906
+  neg         tl_3t            q25_inst           0.001684
+  neg         q25              tl_chat            0.001710
+  neg         tl_1t            q3                 0.001465
+  neg         tl_3t            q3_base            0.001960
+  neg         q3_base          tl_chat            0.001934
+  neg         py410            tl_3t              0.002629
+  neg         py410_s1         q25                0.003296
+  neg         q25              py410_s2           0.003128
+  neg         tl_1t            q25_coder          0.001832
+  neg         q3_base          py410              0.003117
+  neg       H q25              q3                 0.001590
+  neg       H q25              q3_base            0.001967
+  neg       H q3_base          q25_inst           0.001756
+  neg       H q3_base          q25_math           0.001583
+  neg       H q3_base          q25_coder          0.001361
+  neg       H q25_coder        q3                 0.001276
+  neg       H py410            py410_s1           0.002748
+  neg       H py410            py410_s2           0.002529
+  neg       H py410            py410_s3           0.002112
+  neg       H py410_s1         py410_s2           0.002683
+  neg       H py410_s1         py410_s3           0.002461
+  neg       H py410_s2         py410_s3           0.002370
+  neg       H py410_early      py410_s1           0.002773
+  neg       H py410_early      py410_s2           0.002104
+  neg         tl_3t            q3#depth           0.001632
+  neg         q25              q3_base#width      0.001489
+  neg       H py410            py410_s1#depth     0.004040
+  neg         q3_base          tl_chat#width      0.001912
+  neg         tl_3t            q3#rot             0.001292
+  neg       H q25              q3#rot             0.001014
+  neg       H q3_base          q25_inst#rot       0.000927
+  neg       H py410            py410_s1#rot       0.001519
+  neg       H py410_s2         py410_s3#rot       0.002085
+  neg       H py410_early      py410_s2#rot       0.001410
+  neg         q25              tl_chat#rot        0.003306
+  neg         tl_1t            q25_math#rot       0.001796
+  neg       H q25              q3_base#rotw       0.001012
+  neg       H q25              q3_base#rottrim    0.000738
+  neg       H py410            py410_s1#rottrim   0.001110
+  neg       H py410_s2         py410#rottrim      0.000963
+  neg         tl_1t            q25_inst#rottrim   0.001699
+PAIRSCORES {"method": "awm", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999719207937068], ["tl_1t", "tl_3t", "lineage", false, 0.3895140151408586], ["tl_1t", "tl_chat", "lineage", false, 0.3894809806211428], ["q25", "q25_inst", "lineage", false, 0.9999413202915872], ["q25", "q25_math", "lineage", false, 0.19132184443463174], ["q25", "q25_coder", "lineage", false, 0.4719445732023035], ["q3_base", "q3", "lineage", false, 0.9957392439246178], ["py410_early", "py410", "lineage", false, 0.649239286625137], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999711215496063], ["q25", "q25_inst#width", "lineage", false, 0.9999413415789604], ["q3_base", "q3#wd", "lineage", false, 0.9959432241462526], ["py410_early", "py410#depth", "lineage", false, 0.6537154844651619], ["q25", "q25_coder#trim", "lineage", false, 0.4819995875337294], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999975819479335], ["q25", "q25#copy", "copy", false, 0.9999969505837986], ["q3_base", "q3_base#copy", "copy", false, 0.999997035733291], ["py410", "py410#copy", "copy", false, 0.8669340138634045], ["tl_3t", "tl_3t#rot", "rotation", false, 0.0022830320849607233], ["tl_3t", "tl_chat#rot", "rotation", false, 0.0018329720809230243], ["tl_1t", "tl_3t#rot", "rotation", false, 0.0012007460006564295], ["q25", "q25_inst#rot", "rotation", false, 0.0027998012792522786], ["q25", "q25_coder#rot", "rotation", false, 0.001450170105791975], ["q3_base", "q3#rot", "rotation", false, 0.002353981069973088], ["py410_early", "py410#rot", "rotation", false, 0.003321245954907681], ["py410", "py410#rot", "rotation", false, 0.004479591495813414], ["q25", "q25_math#rotw", "rotation", false, 0.0021301762672659864], ["q3_base", "q3_base#rot", "rotation", false, 0.002421477901797126], ["q25", "q25_inst#rottrim", "rotation", false, 0.0010727346674944524], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0005314884150286823], ["py410_early", "py410#rottrim", "rotation", false, 0.0011377248624739877], ["q3", "q3_base#rottrim", "rotation", false, 0.0009057497049330518], ["tl_3t", "q25_inst", "neg", false, 0.0016839968630764897], ["q25", "tl_chat", "neg", false, 0.0017100868591858834], ["tl_1t", "q3", "neg", false, 0.0014651144691594131], ["tl_3t", "q3_base", "neg", false, 0.001960175861974924], ["q3_base", "tl_chat", "neg", false, 0.0019342200452725096], ["py410", "tl_3t", "neg", false, 0.0026290658457913778], ["py410_s1", "q25", "neg", false, 0.0032955696879071184], ["q25", "py410_s2", "neg", false, 0.0031278217587290174], ["tl_1t", "q25_coder", "neg", false, 0.0018316735612725924], ["q3_base", "py410", "neg", false, 0.0031165436854886748], ["q25", "q3", "neg", true, 0.0015897186584814854], ["q25", "q3_base", "neg", true, 0.001967267607532059], ["q3_base", "q25_inst", "neg", true, 0.001756473724624032], ["q3_base", "q25_math", "neg", true, 0.0015830407471355556], ["q3_base", "q25_coder", "neg", true, 0.001360557437530068], ["q25_coder", "q3", "neg", true, 0.0012755386496792198], ["py410", "py410_s1", "neg", true, 0.0027484442408081122], ["py410", "py410_s2", "neg", true, 0.002529459284793016], ["py410", "py410_s3", "neg", true, 0.0021117815246801306], ["py410_s1", "py410_s2", "neg", true, 0.00268252319120658], ["py410_s1", "py410_s3", "neg", true, 0.0024611971213441093], ["py410_s2", "py410_s3", "neg", true, 0.002369862007071788], ["py410_early", "py410_s1", "neg", true, 0.0027726917334499985], ["py410_early", "py410_s2", "neg", true, 0.0021043383639304616], ["tl_3t", "q3#depth", "neg", false, 0.0016316837146795088], ["q25", "q3_base#width", "neg", false, 0.0014893276258395156], ["py410", "py410_s1#depth", "neg", true, 0.004040482003397806], ["q3_base", "tl_chat#width", "neg", false, 0.0019119467773717506], ["tl_3t", "q3#rot", "neg", false, 0.0012916582087531092], ["q25", "q3#rot", "neg", true, 0.0010137207774018212], ["q3_base", "q25_inst#rot", "neg", true, 0.000927472812285097], ["py410", "py410_s1#rot", "neg", true, 0.001518991564201618], ["py410_s2", "py410_s3#rot", "neg", true, 0.002085121447180427], ["py410_early", "py410_s2#rot", "neg", true, 0.0014103005149384746], ["q25", "tl_chat#rot", "neg", false, 0.003305845780149949], ["tl_1t", "q25_math#rot", "neg", false, 0.0017955401214170374], ["q25", "q3_base#rotw", "neg", true, 0.001011877033696302], ["q25", "q3_base#rottrim", "neg", true, 0.0007381069574746237], ["py410", "py410_s1#rottrim", "neg", true, 0.0011100180228519698], ["py410_s2", "py410#rottrim", "neg", true, 0.0009625634088899677], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.001699058711396488]]}
+
+--- per-pair scores for biased_cka ---
+  lineage     tl_3t            tl_chat            0.999975
+  lineage     tl_1t            tl_3t              0.459087
+  lineage     tl_1t            tl_chat            0.459060
+  lineage     q25              q25_inst           0.999949
+  lineage     q25              q25_math           0.315505
+  lineage     q25              q25_coder          0.547028
+  lineage     q3_base          q3                 0.996538
+  lineage     py410_early      py410              0.689571
+  lineage     tl_3t            tl_chat#depth      0.999975
+  lineage     q25              q25_inst#width     0.999951
+  lineage     q3_base          q3#wd              0.996901
+  lineage     py410_early      py410#depth        0.691165
+  lineage     q25              q25_coder#trim     0.555399
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999998
+  copy        py410            py410#copy         0.888846
+  rotation    tl_3t            tl_3t#rot          0.076328
+  rotation    tl_3t            tl_chat#rot        0.076119
+  rotation    tl_1t            tl_3t#rot          0.078081
+  rotation    q25              q25_inst#rot       0.107401
+  rotation    q25              q25_coder#rot      0.107799
+  rotation    q3_base          q3#rot             0.127727
+  rotation    py410_early      py410#rot          0.131396
+  rotation    py410            py410#rot          0.123516
+  rotation    q25              q25_math#rotw      0.144542
+  rotation    q3_base          q3_base#rot        0.127609
+  rotation    q25              q25_inst#rottrim   0.105743
+  rotation    tl_3t            tl_chat#rottrim    0.074066
+  rotation    py410_early      py410#rottrim      0.128919
+  rotation    q3               q3_base#rottrim    0.126487
+  neg         tl_3t            q25_inst           0.136249
+  neg         q25              tl_chat            0.136499
+  neg         tl_1t            q3                 0.142025
+  neg         tl_3t            q3_base            0.139290
+  neg         q3_base          tl_chat            0.139228
+  neg         py410            tl_3t              0.137988
+  neg         py410_s1         q25                0.138863
+  neg         q25              py410_s2           0.147505
+  neg         tl_1t            q25_coder          0.141741
+  neg         q3_base          py410              0.192823
+  neg       H q25              q3                 0.175307
+  neg       H q25              q3_base            0.175039
+  neg       H q3_base          q25_inst           0.174611
+  neg       H q3_base          q25_math           0.191707
+  neg       H q3_base          q25_coder          0.174597
+  neg       H q25_coder        q3                 0.174885
+  neg       H py410            py410_s1           0.133807
+  neg       H py410            py410_s2           0.139395
+  neg       H py410            py410_s3           0.132481
+  neg       H py410_s1         py410_s2           0.135242
+  neg       H py410_s1         py410_s3           0.126859
+  neg       H py410_s2         py410_s3           0.133208
+  neg       H py410_early      py410_s1           0.142423
+  neg       H py410_early      py410_s2           0.149570
+  neg         tl_3t            q3#depth           0.139971
+  neg         q25              q3_base#width      0.175696
+  neg       H py410            py410_s1#depth     0.143411
+  neg         q3_base          tl_chat#width      0.174480
+  neg         tl_3t            q3#rot             0.100231
+  neg       H q25              q3#rot             0.116964
+  neg       H q3_base          q25_inst#rot       0.134257
+  neg       H py410            py410_s1#rot       0.115184
+  neg       H py410_s2         py410_s3#rot       0.116736
+  neg       H py410_early      py410_s2#rot       0.128467
+  neg         q25              tl_chat#rot        0.099537
+  neg         tl_1t            q25_math#rot       0.121646
+  neg       H q25              q3_base#rotw       0.117472
+  neg       H q25              q3_base#rottrim    0.116555
+  neg       H py410            py410_s1#rottrim   0.114802
+  neg       H py410_s2         py410#rottrim      0.120811
+  neg         tl_1t            q25_inst#rottrim   0.112720
+PAIRSCORES {"method": "biased_cka", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.999975395473567], ["tl_1t", "tl_3t", "lineage", false, 0.4590873122215271], ["tl_1t", "tl_chat", "lineage", false, 0.4590602114119313], ["q25", "q25_inst", "lineage", false, 0.9999489028538976], ["q25", "q25_math", "lineage", false, 0.31550462304481436], ["q25", "q25_coder", "lineage", false, 0.5470280322645392], ["q3_base", "q3", "lineage", false, 0.9965382101280349], ["py410_early", "py410", "lineage", false, 0.6895706243813038], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999747071415186], ["q25", "q25_inst#width", "lineage", false, 0.9999509123819215], ["q3_base", "q3#wd", "lineage", false, 0.9969005598908379], ["py410_early", "py410#depth", "lineage", false, 0.6911652777343988], ["q25", "q25_coder#trim", "lineage", false, 0.5553991222488028], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999978122386065], ["q25", "q25#copy", "copy", false, 0.9999973550438881], ["q3_base", "q3_base#copy", "copy", false, 0.9999976041061538], ["py410", "py410#copy", "copy", false, 0.8888456374406815], ["tl_3t", "tl_3t#rot", "rotation", false, 0.07632805372122675], ["tl_3t", "tl_chat#rot", "rotation", false, 0.07611859004563568], ["tl_1t", "tl_3t#rot", "rotation", false, 0.07808140112849121], ["q25", "q25_inst#rot", "rotation", false, 0.10740097342724246], ["q25", "q25_coder#rot", "rotation", false, 0.10779897519387305], ["q3_base", "q3#rot", "rotation", false, 0.12772660343242542], ["py410_early", "py410#rot", "rotation", false, 0.1313964024981639], ["py410", "py410#rot", "rotation", false, 0.1235163157543866], ["q25", "q25_math#rotw", "rotation", false, 0.14454163650849036], ["q3_base", "q3_base#rot", "rotation", false, 0.12760936149529048], ["q25", "q25_inst#rottrim", "rotation", false, 0.10574336830593113], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.07406606546349147], ["py410_early", "py410#rottrim", "rotation", false, 0.12891867173311766], ["q3", "q3_base#rottrim", "rotation", false, 0.1264868674999369], ["tl_3t", "q25_inst", "neg", false, 0.13624857653948394], ["q25", "tl_chat", "neg", false, 0.13649894026192752], ["tl_1t", "q3", "neg", false, 0.14202487451786344], ["tl_3t", "q3_base", "neg", false, 0.13929014585234903], ["q3_base", "tl_chat", "neg", false, 0.13922776849093763], ["py410", "tl_3t", "neg", false, 0.13798823575912553], ["py410_s1", "q25", "neg", false, 0.1388633166109988], ["q25", "py410_s2", "neg", false, 0.14750457293121144], ["tl_1t", "q25_coder", "neg", false, 0.14174135321412573], ["q3_base", "py410", "neg", false, 0.19282284460496157], ["q25", "q3", "neg", true, 0.1753070754930377], ["q25", "q3_base", "neg", true, 0.17503922964845384], ["q3_base", "q25_inst", "neg", true, 0.17461105795311077], ["q3_base", "q25_math", "neg", true, 0.19170745595225266], ["q3_base", "q25_coder", "neg", true, 0.17459659171955927], ["q25_coder", "q3", "neg", true, 0.17488522468400852], ["py410", "py410_s1", "neg", true, 0.13380660882588322], ["py410", "py410_s2", "neg", true, 0.13939537758778897], ["py410", "py410_s3", "neg", true, 0.13248132033428797], ["py410_s1", "py410_s2", "neg", true, 0.13524219390092185], ["py410_s1", "py410_s3", "neg", true, 0.12685917830094695], ["py410_s2", "py410_s3", "neg", true, 0.13320829218719155], ["py410_early", "py410_s1", "neg", true, 0.14242274034768343], ["py410_early", "py410_s2", "neg", true, 0.14956950411336342], ["tl_3t", "q3#depth", "neg", false, 0.13997135612936246], ["q25", "q3_base#width", "neg", false, 0.1756956081039139], ["py410", "py410_s1#depth", "neg", true, 0.1434111943073933], ["q3_base", "tl_chat#width", "neg", false, 0.1744801668788899], ["tl_3t", "q3#rot", "neg", false, 0.100231036035852], ["q25", "q3#rot", "neg", true, 0.11696441099047661], ["q3_base", "q25_inst#rot", "neg", true, 0.13425654285986507], ["py410", "py410_s1#rot", "neg", true, 0.11518434017489199], ["py410_s2", "py410_s3#rot", "neg", true, 0.11673617892665789], ["py410_early", "py410_s2#rot", "neg", true, 0.12846697692293674], ["q25", "tl_chat#rot", "neg", false, 0.09953727386891842], ["tl_1t", "q25_math#rot", "neg", false, 0.12164603961123661], ["q25", "q3_base#rotw", "neg", true, 0.11747194390877017], ["q25", "q3_base#rottrim", "neg", true, 0.11655476686012532], ["py410", "py410_s1#rottrim", "neg", true, 0.11480204073207763], ["py410_s2", "py410#rottrim", "neg", true, 0.12081089818335992], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.11272049216892231]]}
+
+--- per-pair scores for biased_rbf ---
+  lineage     tl_3t            tl_chat            0.999975
+  lineage     tl_1t            tl_3t              0.508175
+  lineage     tl_1t            tl_chat            0.508258
+  lineage     q25              q25_inst           0.999951
+  lineage     q25              q25_math           0.380284
+  lineage     q25              q25_coder          0.584640
+  lineage     q3_base          q3                 0.996936
+  lineage     py410_early      py410              0.714547
+  lineage     tl_3t            tl_chat#depth      0.999974
+  lineage     q25              q25_inst#width     0.999954
+  lineage     q3_base          q3#wd              0.997334
+  lineage     py410_early      py410#depth        0.713910
+  lineage     q25              q25_coder#trim     0.592929
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999998
+  copy        q3_base          q3_base#copy       0.999998
+  copy        py410            py410#copy         0.901460
+  rotation    tl_3t            tl_3t#rot          0.052965
+  rotation    tl_3t            tl_chat#rot        0.052856
+  rotation    tl_1t            tl_3t#rot          0.053227
+  rotation    q25              q25_inst#rot       0.068570
+  rotation    q25              q25_coder#rot      0.067367
+  rotation    q3_base          q3#rot             0.069884
+  rotation    py410_early      py410#rot          0.089753
+  rotation    py410            py410#rot          0.079959
+  rotation    q25              q25_math#rotw      0.089075
+  rotation    q3_base          q3_base#rot        0.070814
+  rotation    q25              q25_inst#rottrim   0.068133
+  rotation    tl_3t            tl_chat#rottrim    0.052433
+  rotation    py410_early      py410#rottrim      0.088351
+  rotation    q3               q3_base#rottrim    0.070444
+  neg         tl_3t            q25_inst           0.214157
+  neg         q25              tl_chat            0.214419
+  neg         tl_1t            q3                 0.218507
+  neg         tl_3t            q3_base            0.216387
+  neg         q3_base          tl_chat            0.216449
+  neg         py410            tl_3t              0.218831
+  neg         py410_s1         q25                0.210910
+  neg         q25              py410_s2           0.222268
+  neg         tl_1t            q25_coder          0.218560
+  neg         q3_base          py410              0.280182
+  neg       H q25              q3                 0.263356
+  neg       H q25              q3_base            0.262947
+  neg       H q3_base          q25_inst           0.262345
+  neg       H q3_base          q25_math           0.283165
+  neg       H q3_base          q25_coder          0.262586
+  neg       H q25_coder        q3                 0.263125
+  neg       H py410            py410_s1           0.202916
+  neg       H py410            py410_s2           0.210456
+  neg       H py410            py410_s3           0.204284
+  neg       H py410_s1         py410_s2           0.204295
+  neg       H py410_s1         py410_s3           0.195833
+  neg       H py410_s2         py410_s3           0.204524
+  neg       H py410_early      py410_s1           0.215552
+  neg       H py410_early      py410_s2           0.225238
+  neg         tl_3t            q3#depth           0.218097
+  neg         q25              q3_base#width      0.264233
+  neg       H py410            py410_s1#depth     0.216361
+  neg         q3_base          tl_chat#width      0.265018
+  neg         tl_3t            q3#rot             0.054627
+  neg       H q25              q3#rot             0.067837
+  neg       H q3_base          q25_inst#rot       0.087181
+  neg       H py410            py410_s1#rot       0.076994
+  neg       H py410_s2         py410_s3#rot       0.079680
+  neg       H py410_early      py410_s2#rot       0.088022
+  neg         q25              tl_chat#rot        0.070860
+  neg         tl_1t            q25_math#rot       0.070898
+  neg       H q25              q3_base#rotw       0.068894
+  neg       H q25              q3_base#rottrim    0.068748
+  neg       H py410            py410_s1#rottrim   0.076204
+  neg       H py410_s2         py410#rottrim      0.077805
+  neg         tl_1t            q25_inst#rottrim   0.070332
+PAIRSCORES {"method": "biased_rbf", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999752613631162], ["tl_1t", "tl_3t", "lineage", false, 0.5081753737547181], ["tl_1t", "tl_chat", "lineage", false, 0.5082577033476396], ["q25", "q25_inst", "lineage", false, 0.9999513881547111], ["q25", "q25_math", "lineage", false, 0.3802836963108608], ["q25", "q25_coder", "lineage", false, 0.584639762927379], ["q3_base", "q3", "lineage", false, 0.9969361211572375], ["py410_early", "py410", "lineage", false, 0.7145467751349012], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999741464853287], ["q25", "q25_inst#width", "lineage", false, 0.9999541491270065], ["q3_base", "q3#wd", "lineage", false, 0.9973336997486296], ["py410_early", "py410#depth", "lineage", false, 0.7139096330437396], ["q25", "q25_coder#trim", "lineage", false, 0.5929293949157], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999978840351105], ["q25", "q25#copy", "copy", false, 0.9999976062348911], ["q3_base", "q3_base#copy", "copy", false, 0.9999978808420045], ["py410", "py410#copy", "copy", false, 0.9014602129658064], ["tl_3t", "tl_3t#rot", "rotation", false, 0.05296460647051307], ["tl_3t", "tl_chat#rot", "rotation", false, 0.05285606533288956], ["tl_1t", "tl_3t#rot", "rotation", false, 0.053226898635991594], ["q25", "q25_inst#rot", "rotation", false, 0.06856996389771146], ["q25", "q25_coder#rot", "rotation", false, 0.06736748811921903], ["q3_base", "q3#rot", "rotation", false, 0.0698837182218475], ["py410_early", "py410#rot", "rotation", false, 0.08975338522577658], ["py410", "py410#rot", "rotation", false, 0.07995932032160151], ["q25", "q25_math#rotw", "rotation", false, 0.08907502643497926], ["q3_base", "q3_base#rot", "rotation", false, 0.07081405951508454], ["q25", "q25_inst#rottrim", "rotation", false, 0.06813264338831816], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.05243338631804694], ["py410_early", "py410#rottrim", "rotation", false, 0.08835092415877928], ["q3", "q3_base#rottrim", "rotation", false, 0.0704440322172429], ["tl_3t", "q25_inst", "neg", false, 0.21415744662623515], ["q25", "tl_chat", "neg", false, 0.21441923395137896], ["tl_1t", "q3", "neg", false, 0.21850695139305157], ["tl_3t", "q3_base", "neg", false, 0.2163871218535033], ["q3_base", "tl_chat", "neg", false, 0.21644885262305086], ["py410", "tl_3t", "neg", false, 0.21883119181306523], ["py410_s1", "q25", "neg", false, 0.21091007980673263], ["q25", "py410_s2", "neg", false, 0.22226782521465793], ["tl_1t", "q25_coder", "neg", false, 0.21855998471040616], ["q3_base", "py410", "neg", false, 0.2801818491425365], ["q25", "q3", "neg", true, 0.2633556750203882], ["q25", "q3_base", "neg", true, 0.26294686778315474], ["q3_base", "q25_inst", "neg", true, 0.2623452413827181], ["q3_base", "q25_math", "neg", true, 0.28316501315150944], ["q3_base", "q25_coder", "neg", true, 0.26258645818701815], ["q25_coder", "q3", "neg", true, 0.26312515059752123], ["py410", "py410_s1", "neg", true, 0.2029156766657252], ["py410", "py410_s2", "neg", true, 0.21045603822373474], ["py410", "py410_s3", "neg", true, 0.2042836743251731], ["py410_s1", "py410_s2", "neg", true, 0.20429503459308762], ["py410_s1", "py410_s3", "neg", true, 0.1958331218532597], ["py410_s2", "py410_s3", "neg", true, 0.20452439843211323], ["py410_early", "py410_s1", "neg", true, 0.21555215283297002], ["py410_early", "py410_s2", "neg", true, 0.22523808213494098], ["tl_3t", "q3#depth", "neg", false, 0.2180968476902871], ["q25", "q3_base#width", "neg", false, 0.26423261633941103], ["py410", "py410_s1#depth", "neg", true, 0.21636071466168183], ["q3_base", "tl_chat#width", "neg", false, 0.265017531812191], ["tl_3t", "q3#rot", "neg", false, 0.05462663781575181], ["q25", "q3#rot", "neg", true, 0.06783681642264128], ["q3_base", "q25_inst#rot", "neg", true, 0.0871814111513751], ["py410", "py410_s1#rot", "neg", true, 0.07699448012863286], ["py410_s2", "py410_s3#rot", "neg", true, 0.07967955541486542], ["py410_early", "py410_s2#rot", "neg", true, 0.08802208896183099], ["q25", "tl_chat#rot", "neg", false, 0.07086044533008878], ["tl_1t", "q25_math#rot", "neg", false, 0.07089842783964494], ["q25", "q3_base#rotw", "neg", true, 0.0688938136611666], ["q25", "q3_base#rottrim", "neg", true, 0.06874775780098778], ["py410", "py410_s1#rottrim", "neg", true, 0.07620440256626655], ["py410_s2", "py410#rottrim", "neg", true, 0.07780480089907844], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.07033245633779601]]}
+
+--- per-pair scores for huref ---
+  lineage     tl_3t            tl_chat            0.999641
+  lineage     tl_1t            tl_3t              0.086576
+  lineage     tl_1t            tl_chat            0.086580
+  lineage     q25              q25_inst           0.999277
+  lineage     q25              q25_math           0.180217
+  lineage     q25              q25_coder          0.277837
+  lineage     q3_base          q3                 0.984627
+  lineage     py410_early      py410              0.506364
+  lineage     tl_3t            tl_chat#depth      0.999645
+  lineage     q25              q25_inst#width     0.780213
+  lineage     q3_base          q3#wd              0.790201
+  lineage     py410_early      py410#depth        0.509017
+  lineage     q25              q25_coder#trim     0.288926
+  copy        tl_3t            tl_3t#copy         0.999991
+  copy        q25              q25#copy           0.999992
+  copy        q3_base          q3_base#copy       0.999992
+  copy        py410            py410#copy         0.999989
+  rotation    tl_3t            tl_3t#rot          0.566562
+  rotation    tl_3t            tl_chat#rot        0.564064
+  rotation    tl_1t            tl_3t#rot          0.057296
+  rotation    q25              q25_inst#rot       0.605720
+  rotation    q25              q25_coder#rot      0.286597
+  rotation    q3_base          q3#rot             0.585716
+  rotation    py410_early      py410#rot          0.329413
+  rotation    py410            py410#rot          0.626461
+  rotation    q25              q25_math#rotw      0.197095
+  rotation    q3_base          q3_base#rot        0.591244
+  rotation    q25              q25_inst#rottrim   0.634339
+  rotation    tl_3t            tl_chat#rottrim    0.590166
+  rotation    py410_early      py410#rottrim      0.526649
+  rotation    q3               q3_base#rottrim    0.675189
+  neg         tl_3t            q25_inst           0.052817
+  neg         q25              tl_chat            0.052389
+  neg         tl_1t            q3                 0.013164
+  neg         tl_3t            q3_base            0.057050
+  neg         q3_base          tl_chat            0.057063
+  neg         py410            tl_3t              0.022442
+  neg         py410_s1         q25                0.021508
+  neg         q25              py410_s2           0.020460
+  neg         tl_1t            q25_coder          0.012413
+  neg         q3_base          py410              0.022500
+  neg       H q25              q3                 0.137450
+  neg       H q25              q3_base            0.136635
+  neg       H q3_base          q25_inst           0.137074
+  neg       H q3_base          q25_math           0.150548
+  neg       H q3_base          q25_coder          0.165829
+  neg       H q25_coder        q3                 0.164568
+  neg       H py410            py410_s1           0.043909
+  neg       H py410            py410_s2           0.042475
+  neg       H py410            py410_s3           0.035025
+  neg       H py410_s1         py410_s2           0.043152
+  neg       H py410_s1         py410_s3           0.033562
+  neg       H py410_s2         py410_s3           0.033595
+  neg       H py410_early      py410_s1           0.042022
+  neg       H py410_early      py410_s2           0.041266
+  neg         tl_3t            q3#depth           0.055850
+  neg         q25              q3_base#width      0.126765
+  neg       H py410            py410_s1#depth     0.056717
+  neg         q3_base          tl_chat#width      0.048791
+  neg         tl_3t            q3#rot             0.065266
+  neg       H q25              q3#rot             0.167678
+  neg       H q3_base          q25_inst#rot       0.190257
+  neg       H py410            py410_s1#rot       0.035442
+  neg       H py410_s2         py410_s3#rot       0.030478
+  neg       H py410_early      py410_s2#rot       0.034447
+  neg         q25              tl_chat#rot        0.066717
+  neg         tl_1t            q25_math#rot       0.014365
+  neg       H q25              q3_base#rotw       0.171201
+  neg       H q25              q3_base#rottrim    0.258698
+  neg       H py410            py410_s1#rottrim   0.176655
+  neg       H py410_s2         py410#rottrim      0.181262
+  neg         tl_1t            q25_inst#rottrim   0.074602
+PAIRSCORES {"method": "huref", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9996409063989465], ["tl_1t", "tl_3t", "lineage", false, 0.08657635341991078], ["tl_1t", "tl_chat", "lineage", false, 0.0865796972066164], ["q25", "q25_inst", "lineage", false, 0.9992768381323133], ["q25", "q25_math", "lineage", false, 0.18021746237562702], ["q25", "q25_coder", "lineage", false, 0.2778368120613907], ["q3_base", "q3", "lineage", false, 0.9846268338816506], ["py410_early", "py410", "lineage", false, 0.5063644448916117], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9996447376906872], ["q25", "q25_inst#width", "lineage", false, 0.7802129983901978], ["q3_base", "q3#wd", "lineage", false, 0.7902006393387204], ["py410_early", "py410#depth", "lineage", false, 0.5090167042281892], ["q25", "q25_coder#trim", "lineage", false, 0.2889258957334927], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999912028962915], ["q25", "q25#copy", "copy", false, 0.9999921045133046], ["q3_base", "q3_base#copy", "copy", false, 0.9999915893588748], ["py410", "py410#copy", "copy", false, 0.9999893084168434], ["tl_3t", "tl_3t#rot", "rotation", false, 0.5665621513670142], ["tl_3t", "tl_chat#rot", "rotation", false, 0.5640644105997953], ["tl_1t", "tl_3t#rot", "rotation", false, 0.05729552155191248], ["q25", "q25_inst#rot", "rotation", false, 0.6057195014187268], ["q25", "q25_coder#rot", "rotation", false, 0.2865972896771772], ["q3_base", "q3#rot", "rotation", false, 0.5857162635241236], ["py410_early", "py410#rot", "rotation", false, 0.3294127658009529], ["py410", "py410#rot", "rotation", false, 0.6264612264931202], ["q25", "q25_math#rotw", "rotation", false, 0.19709548554965295], ["q3_base", "q3_base#rot", "rotation", false, 0.5912444490407195], ["q25", "q25_inst#rottrim", "rotation", false, 0.6343387556927544], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.5901659672910516], ["py410_early", "py410#rottrim", "rotation", false, 0.5266492317120234], ["q3", "q3_base#rottrim", "rotation", false, 0.6751887995217528], ["tl_3t", "q25_inst", "neg", false, 0.052816905144771394], ["q25", "tl_chat", "neg", false, 0.05238937965424901], ["tl_1t", "q3", "neg", false, 0.013163900404999202], ["tl_3t", "q3_base", "neg", false, 0.05704968876671046], ["q3_base", "tl_chat", "neg", false, 0.057062694294886154], ["py410", "tl_3t", "neg", false, 0.022441914612004024], ["py410_s1", "q25", "neg", false, 0.021507813934780035], ["q25", "py410_s2", "neg", false, 0.020460026484215632], ["tl_1t", "q25_coder", "neg", false, 0.012412539386952465], ["q3_base", "py410", "neg", false, 0.022499921324197203], ["q25", "q3", "neg", true, 0.13744977381845405], ["q25", "q3_base", "neg", true, 0.13663493246505304], ["q3_base", "q25_inst", "neg", true, 0.13707413383027806], ["q3_base", "q25_math", "neg", true, 0.15054802528382943], ["q3_base", "q25_coder", "neg", true, 0.1658287295971864], ["q25_coder", "q3", "neg", true, 0.16456768724934331], ["py410", "py410_s1", "neg", true, 0.043909082257111244], ["py410", "py410_s2", "neg", true, 0.042475019387590386], ["py410", "py410_s3", "neg", true, 0.03502547659445554], ["py410_s1", "py410_s2", "neg", true, 0.043151567513026144], ["py410_s1", "py410_s3", "neg", true, 0.03356185945934461], ["py410_s2", "py410_s3", "neg", true, 0.033594860632244185], ["py410_early", "py410_s1", "neg", true, 0.042022142767867386], ["py410_early", "py410_s2", "neg", true, 0.04126580550412958], ["tl_3t", "q3#depth", "neg", false, 0.05585017906767981], ["q25", "q3_base#width", "neg", false, 0.12676480977929064], ["py410", "py410_s1#depth", "neg", true, 0.056716782273724675], ["q3_base", "tl_chat#width", "neg", false, 0.04879139613529498], ["tl_3t", "q3#rot", "neg", false, 0.06526581246659836], ["q25", "q3#rot", "neg", true, 0.16767778540296213], ["q3_base", "q25_inst#rot", "neg", true, 0.19025709187345846], ["py410", "py410_s1#rot", "neg", true, 0.035442135422878586], ["py410_s2", "py410_s3#rot", "neg", true, 0.030478350709017832], ["py410_early", "py410_s2#rot", "neg", true, 0.03444677520019468], ["q25", "tl_chat#rot", "neg", false, 0.0667166747787798], ["tl_1t", "q25_math#rot", "neg", false, 0.014365170807154342], ["q25", "q3_base#rotw", "neg", true, 0.17120136693120003], ["q25", "q3_base#rottrim", "neg", true, 0.2586976694209235], ["py410", "py410_s1#rottrim", "neg", true, 0.17665540411447486], ["py410_s2", "py410#rottrim", "neg", true, 0.1812615490052849], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.07460155829109928]]}
+
+--- per-pair scores for no_lap ---
+  lineage     tl_3t            tl_chat            0.000587
+  lineage     tl_1t            tl_3t              0.000541
+  lineage     tl_1t            tl_chat            0.000645
+  lineage     q25              q25_inst           0.000787
+  lineage     q25              q25_math           0.000669
+  lineage     q25              q25_coder          0.000665
+  lineage     q3_base          q3                 0.000654
+  lineage     py410_early      py410              0.000965
+  lineage     tl_3t            tl_chat#depth      0.001110
+  lineage     q25              q25_inst#width     0.000838
+  lineage     q3_base          q3#wd              0.001600
+  lineage     py410_early      py410#depth        0.002281
+  lineage     q25              q25_coder#trim     0.000729
+  copy        tl_3t            tl_3t#copy         0.000462
+  copy        q25              q25#copy           0.000811
+  copy        q3_base          q3_base#copy       0.000590
+  copy        py410            py410#copy         0.001003
+  rotation    tl_3t            tl_3t#rot          0.000553
+  rotation    tl_3t            tl_chat#rot        0.000595
+  rotation    tl_1t            tl_3t#rot          0.000517
+  rotation    q25              q25_inst#rot       0.000740
+  rotation    q25              q25_coder#rot      0.000626
+  rotation    q3_base          q3#rot             0.000517
+  rotation    py410_early      py410#rot          0.001124
+  rotation    py410            py410#rot          0.001001
+  rotation    q25              q25_math#rotw      0.001018
+  rotation    q3_base          q3_base#rot        0.000538
+  rotation    q25              q25_inst#rottrim   0.000655
+  rotation    tl_3t            tl_chat#rottrim    0.000512
+  rotation    py410_early      py410#rottrim      0.001363
+  rotation    q3               q3_base#rottrim    0.000579
+  neg         tl_3t            q25_inst           0.001552
+  neg         q25              tl_chat            0.001553
+  neg         tl_1t            q3                 0.001160
+  neg         tl_3t            q3_base            0.001275
+  neg         q3_base          tl_chat            0.001172
+  neg         py410            tl_3t              0.002161
+  neg         py410_s1         q25                0.002346
+  neg         q25              py410_s2           0.002107
+  neg         tl_1t            q25_coder          0.001636
+  neg         q3_base          py410              0.002305
+  neg       H q25              q3                 0.000652
+  neg       H q25              q3_base            0.000735
+  neg       H q3_base          q25_inst           0.000864
+  neg       H q3_base          q25_math           0.000792
+  neg       H q3_base          q25_coder          0.000654
+  neg       H q25_coder        q3                 0.000704
+  neg       H py410            py410_s1           0.000782
+  neg       H py410            py410_s2           0.001417
+  neg       H py410            py410_s3           0.001104
+  neg       H py410_s1         py410_s2           0.001164
+  neg       H py410_s1         py410_s3           0.000960
+  neg       H py410_s2         py410_s3           0.001162
+  neg       H py410_early      py410_s1           0.001060
+  neg       H py410_early      py410_s2           0.001115
+  neg         tl_3t            q3#depth           0.001120
+  neg         q25              q3_base#width      0.000592
+  neg       H py410            py410_s1#depth     0.002299
+  neg         q3_base          tl_chat#width      0.001478
+  neg         tl_3t            q3#rot             0.001138
+  neg       H q25              q3#rot             0.000686
+  neg       H q3_base          q25_inst#rot       0.000767
+  neg       H py410            py410_s1#rot       0.001203
+  neg       H py410_s2         py410_s3#rot       0.001534
+  neg       H py410_early      py410_s2#rot       0.001258
+  neg         q25              tl_chat#rot        0.001579
+  neg         tl_1t            q25_math#rot       0.001583
+  neg       H q25              q3_base#rotw       0.000808
+  neg       H q25              q3_base#rottrim    0.000594
+  neg       H py410            py410_s1#rottrim   0.001182
+  neg       H py410_s2         py410#rottrim      0.001125
+  neg         tl_1t            q25_inst#rottrim   0.001486
+PAIRSCORES {"method": "no_lap", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.000586704576045866], ["tl_1t", "tl_3t", "lineage", false, 0.0005407865982802336], ["tl_1t", "tl_chat", "lineage", false, 0.0006446328068870406], ["q25", "q25_inst", "lineage", false, 0.0007872339275049203], ["q25", "q25_math", "lineage", false, 0.0006693759211628958], ["q25", "q25_coder", "lineage", false, 0.0006647873523044316], ["q3_base", "q3", "lineage", false, 0.000653871591988978], ["py410_early", "py410", "lineage", false, 0.000965240970738653], ["tl_3t", "tl_chat#depth", "lineage", false, 0.001109636096543909], ["q25", "q25_inst#width", "lineage", false, 0.0008377498684605403], ["q3_base", "q3#wd", "lineage", false, 0.0015995001872181006], ["py410_early", "py410#depth", "lineage", false, 0.00228141948097497], ["q25", "q25_coder#trim", "lineage", false, 0.0007294366830267661], ["tl_3t", "tl_3t#copy", "copy", false, 0.0004620276883377466], ["q25", "q25#copy", "copy", false, 0.000811319227848019], ["q3_base", "q3_base#copy", "copy", false, 0.0005904789889947486], ["py410", "py410#copy", "copy", false, 0.0010026702289754514], ["tl_3t", "tl_3t#rot", "rotation", false, 0.0005525909775485616], ["tl_3t", "tl_chat#rot", "rotation", false, 0.000594758547901041], ["tl_1t", "tl_3t#rot", "rotation", false, 0.0005173511726132512], ["q25", "q25_inst#rot", "rotation", false, 0.0007397336665755054], ["q25", "q25_coder#rot", "rotation", false, 0.0006262543192251867], ["q3_base", "q3#rot", "rotation", false, 0.0005166299670561005], ["py410_early", "py410#rot", "rotation", false, 0.001123741728861205], ["py410", "py410#rot", "rotation", false, 0.0010007124651849608], ["q25", "q25_math#rotw", "rotation", false, 0.001017811851917421], ["q3_base", "q3_base#rot", "rotation", false, 0.0005384015396308379], ["q25", "q25_inst#rottrim", "rotation", false, 0.0006553680094449581], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0005118256031602704], ["py410_early", "py410#rottrim", "rotation", false, 0.001363156007755606], ["q3", "q3_base#rottrim", "rotation", false, 0.0005789243917401368], ["tl_3t", "q25_inst", "neg", false, 0.0015518397920624755], ["q25", "tl_chat", "neg", false, 0.0015529680088300004], ["tl_1t", "q3", "neg", false, 0.001159930748723458], ["tl_3t", "q3_base", "neg", false, 0.00127486020020032], ["q3_base", "tl_chat", "neg", false, 0.0011723797850374301], ["py410", "tl_3t", "neg", false, 0.0021607331559194295], ["py410_s1", "q25", "neg", false, 0.0023457803839619373], ["q25", "py410_s2", "neg", false, 0.002107060742559952], ["tl_1t", "q25_coder", "neg", false, 0.001635771451136944], ["q3_base", "py410", "neg", false, 0.0023045767259948966], ["q25", "q3", "neg", true, 0.0006524443654793036], ["q25", "q3_base", "neg", true, 0.0007347687228502764], ["q3_base", "q25_inst", "neg", true, 0.0008638600442907318], ["q3_base", "q25_math", "neg", true, 0.0007918073758576481], ["q3_base", "q25_coder", "neg", true, 0.0006544904122815101], ["q25_coder", "q3", "neg", true, 0.0007040709702843222], ["py410", "py410_s1", "neg", true, 0.0007821668605174636], ["py410", "py410_s2", "neg", true, 0.0014172353214310836], ["py410", "py410_s3", "neg", true, 0.001103509479018309], ["py410_s1", "py410_s2", "neg", true, 0.001164301518732221], ["py410_s1", "py410_s3", "neg", true, 0.0009601480285634049], ["py410_s2", "py410_s3", "neg", true, 0.0011617092687477755], ["py410_early", "py410_s1", "neg", true, 0.0010599048968629177], ["py410_early", "py410_s2", "neg", true, 0.0011154011384254166], ["tl_3t", "q3#depth", "neg", false, 0.0011196896467438257], ["q25", "q3_base#width", "neg", false, 0.000591712971137375], ["py410", "py410_s1#depth", "neg", true, 0.002299012171634887], ["q3_base", "tl_chat#width", "neg", false, 0.001478221498969519], ["tl_3t", "q3#rot", "neg", false, 0.0011381618658726272], ["q25", "q3#rot", "neg", true, 0.0006860829528574998], ["q3_base", "q25_inst#rot", "neg", true, 0.0007667321467416903], ["py410", "py410_s1#rot", "neg", true, 0.001202875840969379], ["py410_s2", "py410_s3#rot", "neg", true, 0.001534165607305719], ["py410_early", "py410_s2#rot", "neg", true, 0.0012580254574459104], ["q25", "tl_chat#rot", "neg", false, 0.0015789079129304314], ["tl_1t", "q25_math#rot", "neg", false, 0.0015825265386824453], ["q25", "q3_base#rotw", "neg", true, 0.0008084988453772114], ["q25", "q3_base#rottrim", "neg", true, 0.0005941858841457101], ["py410", "py410_s1#rottrim", "neg", true, 0.0011815772934464046], ["py410_s2", "py410#rottrim", "neg", true, 0.0011245298258775922], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.0014863230642897013]]}
+
+--- per-pair scores for pro ---
+  lineage     tl_3t            tl_chat            0.999970
+  lineage     tl_1t            tl_3t              0.205362
+  lineage     tl_1t            tl_chat            0.205377
+  lineage     q25              q25_inst           0.999509
+  lineage     q25              q25_math           0.143761
+  lineage     q25              q25_coder          0.389576
+  lineage     q3_base          q3                 0.993928
+  lineage     py410_early      py410              0.638082
+  lineage     tl_3t            tl_chat#depth      0.999969
+  lineage     q25              q25_inst#width     0.962557
+  lineage     q3_base          q3#wd              0.923593
+  lineage     py410_early      py410#depth        0.643307
+  lineage     q25              q25_coder#trim     0.026685
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999998
+  copy        py410            py410#copy         0.869750
+  rotation    tl_3t            tl_3t#rot          0.999992
+  rotation    tl_3t            tl_chat#rot        0.999970
+  rotation    tl_1t            tl_3t#rot          0.222665
+  rotation    q25              q25_inst#rot       0.999635
+  rotation    q25              q25_coder#rot      0.428261
+  rotation    q3_base          q3#rot             0.994697
+  rotation    py410_early      py410#rot          0.649151
+  rotation    py410            py410#rot          0.882421
+  rotation    q25              q25_math#rotw      0.157168
+  rotation    q3_base          q3_base#rot        0.999996
+  rotation    q25              q25_inst#rottrim   0.007841
+  rotation    tl_3t            tl_chat#rottrim    0.001168
+  rotation    py410_early      py410#rottrim      0.009015
+  rotation    q3               q3_base#rottrim    0.002990
+  neg         tl_3t            q25_inst           0.003368
+  neg         q25              tl_chat            0.003343
+  neg         tl_1t            q3                 0.001739
+  neg         tl_3t            q3_base            0.001475
+  neg         q3_base          tl_chat            0.001513
+  neg         py410            tl_3t              0.004776
+  neg         py410_s1         q25                0.005343
+  neg         q25              py410_s2           0.005402
+  neg         tl_1t            q25_coder          0.004236
+  neg         q3_base          py410              0.008580
+  neg       H q25              q3                 0.031232
+  neg       H q25              q3_base            0.031750
+  neg       H q3_base          q25_inst           0.031531
+  neg       H q3_base          q25_math           0.023656
+  neg       H q3_base          q25_coder          0.021968
+  neg       H q25_coder        q3                 0.022100
+  neg       H py410            py410_s1           0.017705
+  neg       H py410            py410_s2           0.017692
+  neg       H py410            py410_s3           0.007111
+  neg       H py410_s1         py410_s2           0.017056
+  neg       H py410_s1         py410_s3           0.006685
+  neg       H py410_s2         py410_s3           0.007056
+  neg       H py410_early      py410_s1           0.017943
+  neg       H py410_early      py410_s2           0.016518
+  neg         tl_3t            q3#depth           0.001628
+  neg         q25              q3_base#width      0.015638
+  neg       H py410            py410_s1#depth     0.024598
+  neg         q3_base          tl_chat#width      0.002812
+  neg         tl_3t            q3#rot             0.002111
+  neg       H q25              q3#rot             0.031233
+  neg       H q3_base          q25_inst#rot       0.048473
+  neg       H py410            py410_s1#rot       0.017748
+  neg       H py410_s2         py410_s3#rot       0.006921
+  neg       H py410_early      py410_s2#rot       0.016251
+  neg         q25              tl_chat#rot        0.003343
+  neg         tl_1t            q25_math#rot       0.004776
+  neg       H q25              q3_base#rotw       0.024031
+  neg       H q25              q3_base#rottrim    0.000738
+  neg       H py410            py410_s1#rottrim   0.001576
+  neg       H py410_s2         py410#rottrim      0.001695
+  neg         tl_1t            q25_inst#rottrim   0.002037
+PAIRSCORES {"method": "pro", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999695948579095], ["tl_1t", "tl_3t", "lineage", false, 0.20536208931695332], ["tl_1t", "tl_chat", "lineage", false, 0.20537749102169817], ["q25", "q25_inst", "lineage", false, 0.9995093899113792], ["q25", "q25_math", "lineage", false, 0.14376051863655448], ["q25", "q25_coder", "lineage", false, 0.38957551919988226], ["q3_base", "q3", "lineage", false, 0.9939277384962354], ["py410_early", "py410", "lineage", false, 0.6380823426879942], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999690148979425], ["q25", "q25_inst#width", "lineage", false, 0.9625569124306951], ["q3_base", "q3#wd", "lineage", false, 0.9235930616656939], ["py410_early", "py410#depth", "lineage", false, 0.6433072721378671], ["q25", "q25_coder#trim", "lineage", false, 0.02668516953833335], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999980140816082], ["q25", "q25#copy", "copy", false, 0.9999971826161657], ["q3_base", "q3_base#copy", "copy", false, 0.999997863812106], ["py410", "py410#copy", "copy", false, 0.8697498093048731], ["tl_3t", "tl_3t#rot", "rotation", false, 0.9999919655648145], ["tl_3t", "tl_chat#rot", "rotation", false, 0.9999698034741662], ["tl_1t", "tl_3t#rot", "rotation", false, 0.22266456891189923], ["q25", "q25_inst#rot", "rotation", false, 0.9996353079165731], ["q25", "q25_coder#rot", "rotation", false, 0.42826123908162117], ["q3_base", "q3#rot", "rotation", false, 0.9946970822555679], ["py410_early", "py410#rot", "rotation", false, 0.6491512677942713], ["py410", "py410#rot", "rotation", false, 0.8824212178587914], ["q25", "q25_math#rotw", "rotation", false, 0.15716845568801677], ["q3_base", "q3_base#rot", "rotation", false, 0.999995520072324], ["q25", "q25_inst#rottrim", "rotation", false, 0.007841248081863992], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0011678074512350247], ["py410_early", "py410#rottrim", "rotation", false, 0.009015200862753167], ["q3", "q3_base#rottrim", "rotation", false, 0.0029904482306782093], ["tl_3t", "q25_inst", "neg", false, 0.0033678225780187695], ["q25", "tl_chat", "neg", false, 0.0033428623600312594], ["tl_1t", "q3", "neg", false, 0.0017388879601970655], ["tl_3t", "q3_base", "neg", false, 0.00147549429047186], ["q3_base", "tl_chat", "neg", false, 0.001513272263433795], ["py410", "tl_3t", "neg", false, 0.004775686739197805], ["py410_s1", "q25", "neg", false, 0.005343392492629088], ["q25", "py410_s2", "neg", false, 0.005401760145711402], ["tl_1t", "q25_coder", "neg", false, 0.004236186685209925], ["q3_base", "py410", "neg", false, 0.008580195198798416], ["q25", "q3", "neg", true, 0.031231543575164063], ["q25", "q3_base", "neg", true, 0.03175039876129761], ["q3_base", "q25_inst", "neg", true, 0.03153068644470685], ["q3_base", "q25_math", "neg", true, 0.023655905153646017], ["q3_base", "q25_coder", "neg", true, 0.021967602771577992], ["q25_coder", "q3", "neg", true, 0.02210009362949807], ["py410", "py410_s1", "neg", true, 0.017704770055786412], ["py410", "py410_s2", "neg", true, 0.017691991978911876], ["py410", "py410_s3", "neg", true, 0.0071112700269774605], ["py410_s1", "py410_s2", "neg", true, 0.017056065971246426], ["py410_s1", "py410_s3", "neg", true, 0.006684611328675298], ["py410_s2", "py410_s3", "neg", true, 0.007056145910382838], ["py410_early", "py410_s1", "neg", true, 0.0179431766672072], ["py410_early", "py410_s2", "neg", true, 0.016518164584567785], ["tl_3t", "q3#depth", "neg", false, 0.001628292747357461], ["q25", "q3_base#width", "neg", false, 0.01563814049222856], ["py410", "py410_s1#depth", "neg", true, 0.024598189386880322], ["q3_base", "tl_chat#width", "neg", false, 0.0028120094858340135], ["tl_3t", "q3#rot", "neg", false, 0.0021107613257217136], ["q25", "q3#rot", "neg", true, 0.031232856208849365], ["q3_base", "q25_inst#rot", "neg", true, 0.04847319279880529], ["py410", "py410_s1#rot", "neg", true, 0.017748231119298907], ["py410_s2", "py410_s3#rot", "neg", true, 0.006921138913677775], ["py410_early", "py410_s2#rot", "neg", true, 0.016250679928854577], ["q25", "tl_chat#rot", "neg", false, 0.0033431463474368106], ["tl_1t", "q25_math#rot", "neg", false, 0.0047756287928099155], ["q25", "q3_base#rotw", "neg", true, 0.02403111524576421], ["q25", "q3_base#rottrim", "neg", true, 0.000738235752903295], ["py410", "py410_s1#rottrim", "neg", true, 0.0015761455220134242], ["py410_s2", "py410#rottrim", "neg", true, 0.001694665179608516], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.0020370070138927654]]}
+
+--- per-pair scores for max_lap_pro ---
+  lineage     tl_3t            tl_chat            0.999972
+  lineage     tl_1t            tl_3t              0.389514
+  lineage     tl_1t            tl_chat            0.389481
+  lineage     q25              q25_inst           0.999941
+  lineage     q25              q25_math           0.191322
+  lineage     q25              q25_coder          0.471945
+  lineage     q3_base          q3                 0.995739
+  lineage     py410_early      py410              0.649239
+  lineage     tl_3t            tl_chat#depth      0.999971
+  lineage     q25              q25_inst#width     0.999941
+  lineage     q3_base          q3#wd              0.995943
+  lineage     py410_early      py410#depth        0.653715
+  lineage     q25              q25_coder#trim     0.482000
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999998
+  copy        py410            py410#copy         0.869750
+  rotation    tl_3t            tl_3t#rot          0.999992
+  rotation    tl_3t            tl_chat#rot        0.999970
+  rotation    tl_1t            tl_3t#rot          0.222665
+  rotation    q25              q25_inst#rot       0.999635
+  rotation    q25              q25_coder#rot      0.428261
+  rotation    q3_base          q3#rot             0.994697
+  rotation    py410_early      py410#rot          0.649151
+  rotation    py410            py410#rot          0.882421
+  rotation    q25              q25_math#rotw      0.157168
+  rotation    q3_base          q3_base#rot        0.999996
+  rotation    q25              q25_inst#rottrim   0.007841
+  rotation    tl_3t            tl_chat#rottrim    0.001168
+  rotation    py410_early      py410#rottrim      0.009015
+  rotation    q3               q3_base#rottrim    0.002990
+  neg         tl_3t            q25_inst           0.003368
+  neg         q25              tl_chat            0.003343
+  neg         tl_1t            q3                 0.001739
+  neg         tl_3t            q3_base            0.001960
+  neg         q3_base          tl_chat            0.001934
+  neg         py410            tl_3t              0.004776
+  neg         py410_s1         q25                0.005343
+  neg         q25              py410_s2           0.005402
+  neg         tl_1t            q25_coder          0.004236
+  neg         q3_base          py410              0.008580
+  neg       H q25              q3                 0.031232
+  neg       H q25              q3_base            0.031750
+  neg       H q3_base          q25_inst           0.031531
+  neg       H q3_base          q25_math           0.023656
+  neg       H q3_base          q25_coder          0.021968
+  neg       H q25_coder        q3                 0.022100
+  neg       H py410            py410_s1           0.017705
+  neg       H py410            py410_s2           0.017692
+  neg       H py410            py410_s3           0.007111
+  neg       H py410_s1         py410_s2           0.017056
+  neg       H py410_s1         py410_s3           0.006685
+  neg       H py410_s2         py410_s3           0.007056
+  neg       H py410_early      py410_s1           0.017943
+  neg       H py410_early      py410_s2           0.016518
+  neg         tl_3t            q3#depth           0.001632
+  neg         q25              q3_base#width      0.015638
+  neg       H py410            py410_s1#depth     0.024598
+  neg         q3_base          tl_chat#width      0.002812
+  neg         tl_3t            q3#rot             0.002111
+  neg       H q25              q3#rot             0.031233
+  neg       H q3_base          q25_inst#rot       0.048473
+  neg       H py410            py410_s1#rot       0.017748
+  neg       H py410_s2         py410_s3#rot       0.006921
+  neg       H py410_early      py410_s2#rot       0.016251
+  neg         q25              tl_chat#rot        0.003343
+  neg         tl_1t            q25_math#rot       0.004776
+  neg       H q25              q3_base#rotw       0.024031
+  neg       H q25              q3_base#rottrim    0.000738
+  neg       H py410            py410_s1#rottrim   0.001576
+  neg       H py410_s2         py410#rottrim      0.001695
+  neg         tl_1t            q25_inst#rottrim   0.002037
+PAIRSCORES {"method": "max_lap_pro", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999719207937068], ["tl_1t", "tl_3t", "lineage", false, 0.3895140151408586], ["tl_1t", "tl_chat", "lineage", false, 0.3894809806211428], ["q25", "q25_inst", "lineage", false, 0.9999413202915872], ["q25", "q25_math", "lineage", false, 0.19132184443463174], ["q25", "q25_coder", "lineage", false, 0.4719445732023035], ["q3_base", "q3", "lineage", false, 0.9957392439246178], ["py410_early", "py410", "lineage", false, 0.649239286625137], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999711215496063], ["q25", "q25_inst#width", "lineage", false, 0.9999413415789604], ["q3_base", "q3#wd", "lineage", false, 0.9959432241462526], ["py410_early", "py410#depth", "lineage", false, 0.6537154844651619], ["q25", "q25_coder#trim", "lineage", false, 0.4819995875337294], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999980140816082], ["q25", "q25#copy", "copy", false, 0.9999971826161657], ["q3_base", "q3_base#copy", "copy", false, 0.999997863812106], ["py410", "py410#copy", "copy", false, 0.8697498093048731], ["tl_3t", "tl_3t#rot", "rotation", false, 0.9999919655648145], ["tl_3t", "tl_chat#rot", "rotation", false, 0.9999698034741662], ["tl_1t", "tl_3t#rot", "rotation", false, 0.22266456891189923], ["q25", "q25_inst#rot", "rotation", false, 0.9996353079165731], ["q25", "q25_coder#rot", "rotation", false, 0.42826123908162117], ["q3_base", "q3#rot", "rotation", false, 0.9946970822555679], ["py410_early", "py410#rot", "rotation", false, 0.6491512677942713], ["py410", "py410#rot", "rotation", false, 0.8824212178587914], ["q25", "q25_math#rotw", "rotation", false, 0.15716845568801677], ["q3_base", "q3_base#rot", "rotation", false, 0.999995520072324], ["q25", "q25_inst#rottrim", "rotation", false, 0.007841248081863992], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0011678074512350247], ["py410_early", "py410#rottrim", "rotation", false, 0.009015200862753167], ["q3", "q3_base#rottrim", "rotation", false, 0.0029904482306782093], ["tl_3t", "q25_inst", "neg", false, 0.0033678225780187695], ["q25", "tl_chat", "neg", false, 0.0033428623600312594], ["tl_1t", "q3", "neg", false, 0.0017388879601970655], ["tl_3t", "q3_base", "neg", false, 0.001960175861974924], ["q3_base", "tl_chat", "neg", false, 0.0019342200452725096], ["py410", "tl_3t", "neg", false, 0.004775686739197805], ["py410_s1", "q25", "neg", false, 0.005343392492629088], ["q25", "py410_s2", "neg", false, 0.005401760145711402], ["tl_1t", "q25_coder", "neg", false, 0.004236186685209925], ["q3_base", "py410", "neg", false, 0.008580195198798416], ["q25", "q3", "neg", true, 0.031231543575164063], ["q25", "q3_base", "neg", true, 0.03175039876129761], ["q3_base", "q25_inst", "neg", true, 0.03153068644470685], ["q3_base", "q25_math", "neg", true, 0.023655905153646017], ["q3_base", "q25_coder", "neg", true, 0.021967602771577992], ["q25_coder", "q3", "neg", true, 0.02210009362949807], ["py410", "py410_s1", "neg", true, 0.017704770055786412], ["py410", "py410_s2", "neg", true, 0.017691991978911876], ["py410", "py410_s3", "neg", true, 0.0071112700269774605], ["py410_s1", "py410_s2", "neg", true, 0.017056065971246426], ["py410_s1", "py410_s3", "neg", true, 0.006684611328675298], ["py410_s2", "py410_s3", "neg", true, 0.007056145910382838], ["py410_early", "py410_s1", "neg", true, 0.0179431766672072], ["py410_early", "py410_s2", "neg", true, 0.016518164584567785], ["tl_3t", "q3#depth", "neg", false, 0.0016316837146795088], ["q25", "q3_base#width", "neg", false, 0.01563814049222856], ["py410", "py410_s1#depth", "neg", true, 0.024598189386880322], ["q3_base", "tl_chat#width", "neg", false, 0.0028120094858340135], ["tl_3t", "q3#rot", "neg", false, 0.0021107613257217136], ["q25", "q3#rot", "neg", true, 0.031232856208849365], ["q3_base", "q25_inst#rot", "neg", true, 0.04847319279880529], ["py410", "py410_s1#rot", "neg", true, 0.017748231119298907], ["py410_s2", "py410_s3#rot", "neg", true, 0.006921138913677775], ["py410_early", "py410_s2#rot", "neg", true, 0.016250679928854577], ["q25", "tl_chat#rot", "neg", false, 0.0033431463474368106], ["tl_1t", "q25_math#rot", "neg", false, 0.0047756287928099155], ["q25", "q3_base#rotw", "neg", true, 0.02403111524576421], ["q25", "q3_base#rottrim", "neg", true, 0.000738235752903295], ["py410", "py410_s1#rottrim", "neg", true, 0.0015761455220134242], ["py410_s2", "py410#rottrim", "neg", true, 0.001694665179608516], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.0020370070138927654]]}
+
+--- per-pair scores for gated_pro_0.3 ---
+  lineage     tl_3t            tl_chat            0.999972
+  lineage     tl_1t            tl_3t              0.389514
+  lineage     tl_1t            tl_chat            0.389481
+  lineage     q25              q25_inst           0.999941
+  lineage     q25              q25_math           0.191322
+  lineage     q25              q25_coder          0.471945
+  lineage     q3_base          q3                 0.995739
+  lineage     py410_early      py410              0.649239
+  lineage     tl_3t            tl_chat#depth      0.999971
+  lineage     q25              q25_inst#width     0.999941
+  lineage     q3_base          q3#wd              0.995943
+  lineage     py410_early      py410#depth        0.653715
+  lineage     q25              q25_coder#trim     0.482000
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999998
+  copy        py410            py410#copy         0.869750
+  rotation    tl_3t            tl_3t#rot          0.999992
+  rotation    tl_3t            tl_chat#rot        0.999970
+  rotation    tl_1t            tl_3t#rot          0.222665
+  rotation    q25              q25_inst#rot       0.999635
+  rotation    q25              q25_coder#rot      0.428261
+  rotation    q3_base          q3#rot             0.994697
+  rotation    py410_early      py410#rot          0.649151
+  rotation    py410            py410#rot          0.882421
+  rotation    q25              q25_math#rotw      0.157168
+  rotation    q3_base          q3_base#rot        0.999996
+  rotation    q25              q25_inst#rottrim   0.007841
+  rotation    tl_3t            tl_chat#rottrim    0.001168
+  rotation    py410_early      py410#rottrim      0.009015
+  rotation    q3               q3_base#rottrim    0.002990
+  neg         tl_3t            q25_inst           0.003368
+  neg         q25              tl_chat            0.003343
+  neg         tl_1t            q3                 0.001739
+  neg         tl_3t            q3_base            0.001960
+  neg         q3_base          tl_chat            0.001934
+  neg         py410            tl_3t              0.004776
+  neg         py410_s1         q25                0.005343
+  neg         q25              py410_s2           0.005402
+  neg         tl_1t            q25_coder          0.004236
+  neg         q3_base          py410              0.008580
+  neg       H q25              q3                 0.031232
+  neg       H q25              q3_base            0.031750
+  neg       H q3_base          q25_inst           0.031531
+  neg       H q3_base          q25_math           0.023656
+  neg       H q3_base          q25_coder          0.021968
+  neg       H q25_coder        q3                 0.022100
+  neg       H py410            py410_s1           0.017705
+  neg       H py410            py410_s2           0.017692
+  neg       H py410            py410_s3           0.007111
+  neg       H py410_s1         py410_s2           0.017056
+  neg       H py410_s1         py410_s3           0.006685
+  neg       H py410_s2         py410_s3           0.007056
+  neg       H py410_early      py410_s1           0.017943
+  neg       H py410_early      py410_s2           0.016518
+  neg         tl_3t            q3#depth           0.001632
+  neg         q25              q3_base#width      0.015638
+  neg       H py410            py410_s1#depth     0.024598
+  neg         q3_base          tl_chat#width      0.002812
+  neg         tl_3t            q3#rot             0.002111
+  neg       H q25              q3#rot             0.031233
+  neg       H q3_base          q25_inst#rot       0.048473
+  neg       H py410            py410_s1#rot       0.017748
+  neg       H py410_s2         py410_s3#rot       0.006921
+  neg       H py410_early      py410_s2#rot       0.016251
+  neg         q25              tl_chat#rot        0.003343
+  neg         tl_1t            q25_math#rot       0.004776
+  neg       H q25              q3_base#rotw       0.024031
+  neg       H q25              q3_base#rottrim    0.000738
+  neg       H py410            py410_s1#rottrim   0.001576
+  neg       H py410_s2         py410#rottrim      0.001695
+  neg         tl_1t            q25_inst#rottrim   0.002037
+PAIRSCORES {"method": "gated_pro_0.3", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999719207937068], ["tl_1t", "tl_3t", "lineage", false, 0.3895140151408586], ["tl_1t", "tl_chat", "lineage", false, 0.3894809806211428], ["q25", "q25_inst", "lineage", false, 0.9999413202915872], ["q25", "q25_math", "lineage", false, 0.19132184443463174], ["q25", "q25_coder", "lineage", false, 0.4719445732023035], ["q3_base", "q3", "lineage", false, 0.9957392439246178], ["py410_early", "py410", "lineage", false, 0.649239286625137], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999711215496063], ["q25", "q25_inst#width", "lineage", false, 0.9999413415789604], ["q3_base", "q3#wd", "lineage", false, 0.9959432241462526], ["py410_early", "py410#depth", "lineage", false, 0.6537154844651619], ["q25", "q25_coder#trim", "lineage", false, 0.4819995875337294], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999980140816082], ["q25", "q25#copy", "copy", false, 0.9999971826161657], ["q3_base", "q3_base#copy", "copy", false, 0.999997863812106], ["py410", "py410#copy", "copy", false, 0.8697498093048731], ["tl_3t", "tl_3t#rot", "rotation", false, 0.9999919655648145], ["tl_3t", "tl_chat#rot", "rotation", false, 0.9999698034741662], ["tl_1t", "tl_3t#rot", "rotation", false, 0.22266456891189923], ["q25", "q25_inst#rot", "rotation", false, 0.9996353079165731], ["q25", "q25_coder#rot", "rotation", false, 0.42826123908162117], ["q3_base", "q3#rot", "rotation", false, 0.9946970822555679], ["py410_early", "py410#rot", "rotation", false, 0.6491512677942713], ["py410", "py410#rot", "rotation", false, 0.8824212178587914], ["q25", "q25_math#rotw", "rotation", false, 0.15716845568801677], ["q3_base", "q3_base#rot", "rotation", false, 0.999995520072324], ["q25", "q25_inst#rottrim", "rotation", false, 0.007841248081863992], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0011678074512350247], ["py410_early", "py410#rottrim", "rotation", false, 0.009015200862753167], ["q3", "q3_base#rottrim", "rotation", false, 0.0029904482306782093], ["tl_3t", "q25_inst", "neg", false, 0.0033678225780187695], ["q25", "tl_chat", "neg", false, 0.0033428623600312594], ["tl_1t", "q3", "neg", false, 0.0017388879601970655], ["tl_3t", "q3_base", "neg", false, 0.001960175861974924], ["q3_base", "tl_chat", "neg", false, 0.0019342200452725096], ["py410", "tl_3t", "neg", false, 0.004775686739197805], ["py410_s1", "q25", "neg", false, 0.005343392492629088], ["q25", "py410_s2", "neg", false, 0.005401760145711402], ["tl_1t", "q25_coder", "neg", false, 0.004236186685209925], ["q3_base", "py410", "neg", false, 0.008580195198798416], ["q25", "q3", "neg", true, 0.031231543575164063], ["q25", "q3_base", "neg", true, 0.03175039876129761], ["q3_base", "q25_inst", "neg", true, 0.03153068644470685], ["q3_base", "q25_math", "neg", true, 0.023655905153646017], ["q3_base", "q25_coder", "neg", true, 0.021967602771577992], ["q25_coder", "q3", "neg", true, 0.02210009362949807], ["py410", "py410_s1", "neg", true, 0.017704770055786412], ["py410", "py410_s2", "neg", true, 0.017691991978911876], ["py410", "py410_s3", "neg", true, 0.0071112700269774605], ["py410_s1", "py410_s2", "neg", true, 0.017056065971246426], ["py410_s1", "py410_s3", "neg", true, 0.006684611328675298], ["py410_s2", "py410_s3", "neg", true, 0.007056145910382838], ["py410_early", "py410_s1", "neg", true, 0.0179431766672072], ["py410_early", "py410_s2", "neg", true, 0.016518164584567785], ["tl_3t", "q3#depth", "neg", false, 0.0016316837146795088], ["q25", "q3_base#width", "neg", false, 0.01563814049222856], ["py410", "py410_s1#depth", "neg", true, 0.024598189386880322], ["q3_base", "tl_chat#width", "neg", false, 0.0028120094858340135], ["tl_3t", "q3#rot", "neg", false, 0.0021107613257217136], ["q25", "q3#rot", "neg", true, 0.031232856208849365], ["q3_base", "q25_inst#rot", "neg", true, 0.04847319279880529], ["py410", "py410_s1#rot", "neg", true, 0.017748231119298907], ["py410_s2", "py410_s3#rot", "neg", true, 0.006921138913677775], ["py410_early", "py410_s2#rot", "neg", true, 0.016250679928854577], ["q25", "tl_chat#rot", "neg", false, 0.0033431463474368106], ["tl_1t", "q25_math#rot", "neg", false, 0.0047756287928099155], ["q25", "q3_base#rotw", "neg", true, 0.02403111524576421], ["q25", "q3_base#rottrim", "neg", true, 0.000738235752903295], ["py410", "py410_s1#rottrim", "neg", true, 0.0015761455220134242], ["py410_s2", "py410#rottrim", "neg", true, 0.001694665179608516], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.0020370070138927654]]}
+
+--- per-pair scores for huref_fold ---
+  lineage     tl_3t            tl_chat            0.999615
+  lineage     tl_1t            tl_3t              0.108037
+  lineage     tl_1t            tl_chat            0.108025
+  lineage     q25              q25_inst           0.998773
+  lineage     q25              q25_math           0.462664
+  lineage     q25              q25_coder          0.545165
+  lineage     q3_base          q3                 0.989855
+  lineage     py410_early      py410              0.507193
+  lineage     tl_3t            tl_chat#depth      0.999626
+  lineage     q25              q25_inst#width     0.814982
+  lineage     q3_base          q3#wd              0.879486
+  lineage     py410_early      py410#depth        0.509967
+  lineage     q25              q25_coder#trim     0.478331
+  copy        tl_3t            tl_3t#copy         0.999992
+  copy        q25              q25#copy           0.999994
+  copy        q3_base          q3_base#copy       0.999995
+  copy        py410            py410#copy         0.999987
+  rotation    tl_3t            tl_3t#rot          0.999987
+  rotation    tl_3t            tl_chat#rot        0.999613
+  rotation    tl_1t            tl_3t#rot          0.108023
+  rotation    q25              q25_inst#rot       0.998774
+  rotation    q25              q25_coder#rot      0.545160
+  rotation    q3_base          q3#rot             0.989853
+  rotation    py410_early      py410#rot          0.507202
+  rotation    py410            py410#rot          0.999981
+  rotation    q25              q25_math#rotw      0.434934
+  rotation    q3_base          q3_base#rot        0.999994
+  rotation    q25              q25_inst#rottrim   0.999084
+  rotation    tl_3t            tl_chat#rottrim    0.983890
+  rotation    py410_early      py410#rottrim      0.727682
+  rotation    q3               q3_base#rottrim    0.993726
+  neg         tl_3t            q25_inst           0.108843
+  neg         q25              tl_chat            0.108455
+  neg         tl_1t            q3                 0.030383
+  neg         tl_3t            q3_base            0.104762
+  neg         q3_base          tl_chat            0.104843
+  neg         py410            tl_3t              0.031942
+  neg         py410_s1         q25                0.024494
+  neg         q25              py410_s2           0.025681
+  neg         tl_1t            q25_coder          0.036492
+  neg         q3_base          py410              0.025880
+  neg       H q25              q3                 0.407003
+  neg       H q25              q3_base            0.414920
+  neg       H q3_base          q25_inst           0.413860
+  neg       H q3_base          q25_math           0.478423
+  neg       H q3_base          q25_coder          0.475638
+  neg       H q25_coder        q3                 0.464411
+  neg       H py410            py410_s1           0.044687
+  neg       H py410            py410_s2           0.044321
+  neg       H py410            py410_s3           0.034937
+  neg       H py410_s1         py410_s2           0.044881
+  neg       H py410_s1         py410_s3           0.034890
+  neg       H py410_s2         py410_s3           0.035242
+  neg       H py410_early      py410_s1           0.043606
+  neg       H py410_early      py410_s2           0.042921
+  neg         tl_3t            q3#depth           0.105431
+  neg         q25              q3_base#width      0.399619
+  neg       H py410            py410_s1#depth     0.058064
+  neg         q3_base          tl_chat#width      0.095668
+  neg         tl_3t            q3#rot             0.103953
+  neg       H q25              q3#rot             0.407008
+  neg       H q3_base          q25_inst#rot       0.413898
+  neg       H py410            py410_s1#rot       0.044684
+  neg       H py410_s2         py410_s3#rot       0.035245
+  neg       H py410_early      py410_s2#rot       0.042920
+  neg         q25              tl_chat#rot        0.108449
+  neg         tl_1t            q25_math#rot       0.030981
+  neg       H q25              q3_base#rotw       0.406173
+  neg       H q25              q3_base#rottrim    0.463828
+  neg       H py410            py410_s1#rottrim   0.199502
+  neg       H py410_s2         py410#rottrim      0.198388
+  neg         tl_1t            q25_inst#rottrim   0.118133
+PAIRSCORES {"method": "huref_fold", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9996154037388888], ["tl_1t", "tl_3t", "lineage", false, 0.10803676396608353], ["tl_1t", "tl_chat", "lineage", false, 0.10802457549355247], ["q25", "q25_inst", "lineage", false, 0.9987727744238717], ["q25", "q25_math", "lineage", false, 0.4626644610294274], ["q25", "q25_coder", "lineage", false, 0.5451653280428478], ["q3_base", "q3", "lineage", false, 0.9898549297026226], ["py410_early", "py410", "lineage", false, 0.5071934474011263], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9996255487203598], ["q25", "q25_inst#width", "lineage", false, 0.8149823844432831], ["q3_base", "q3#wd", "lineage", false, 0.8794855021295094], ["py410_early", "py410#depth", "lineage", false, 0.5099665919939677], ["q25", "q25_coder#trim", "lineage", false, 0.4783310049346515], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999915930357847], ["q25", "q25#copy", "copy", false, 0.9999941864183971], ["q3_base", "q3_base#copy", "copy", false, 0.9999949272189822], ["py410", "py410#copy", "copy", false, 0.9999872172872225], ["tl_3t", "tl_3t#rot", "rotation", false, 0.9999867352572355], ["tl_3t", "tl_chat#rot", "rotation", false, 0.9996130629019304], ["tl_1t", "tl_3t#rot", "rotation", false, 0.10802327130328525], ["q25", "q25_inst#rot", "rotation", false, 0.9987738004752568], ["q25", "q25_coder#rot", "rotation", false, 0.5451600780444485], ["q3_base", "q3#rot", "rotation", false, 0.9898527349744525], ["py410_early", "py410#rot", "rotation", false, 0.5072019969423612], ["py410", "py410#rot", "rotation", false, 0.999981256822745], ["q25", "q25_math#rotw", "rotation", false, 0.43493359216621946], ["q3_base", "q3_base#rot", "rotation", false, 0.9999941033976418], ["q25", "q25_inst#rottrim", "rotation", false, 0.9990840341363635], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.9838903763077476], ["py410_early", "py410#rottrim", "rotation", false, 0.72768235206604], ["q3", "q3_base#rottrim", "rotation", false, 0.9937263897487095], ["tl_3t", "q25_inst", "neg", false, 0.10884291464886205], ["q25", "tl_chat", "neg", false, 0.108454943401739], ["tl_1t", "q3", "neg", false, 0.030383274001492697], ["tl_3t", "q3_base", "neg", false, 0.10476228772577914], ["q3_base", "tl_chat", "neg", false, 0.10484255657700653], ["py410", "tl_3t", "neg", false, 0.03194245211356743], ["py410_s1", "q25", "neg", false, 0.02449359855381772], ["q25", "py410_s2", "neg", false, 0.025681065080182936], ["tl_1t", "q25_coder", "neg", false, 0.03649233812889592], ["q3_base", "py410", "neg", false, 0.02588021626191524], ["q25", "q3", "neg", true, 0.4070031573729856], ["q25", "q3_base", "neg", true, 0.414919982531241], ["q3_base", "q25_inst", "neg", true, 0.41385975533298086], ["q3_base", "q25_math", "neg", true, 0.47842265984841753], ["q3_base", "q25_coder", "neg", true, 0.47563817884240833], ["q25_coder", "q3", "neg", true, 0.4644105535532747], ["py410", "py410_s1", "neg", true, 0.04468680305581074], ["py410", "py410_s2", "neg", true, 0.04432105391363924], ["py410", "py410_s3", "neg", true, 0.03493671213315489], ["py410_s1", "py410_s2", "neg", true, 0.04488109337156251], ["py410_s1", "py410_s3", "neg", true, 0.034890130426598866], ["py410_s2", "py410_s3", "neg", true, 0.03524234773916154], ["py410_early", "py410_s1", "neg", true, 0.043605966600201405], ["py410_early", "py410_s2", "neg", true, 0.042921344274266936], ["tl_3t", "q3#depth", "neg", false, 0.1054312002046832], ["q25", "q3_base#width", "neg", false, 0.39961898752621244], ["py410", "py410_s1#depth", "neg", true, 0.0580644776734213], ["q3_base", "tl_chat#width", "neg", false, 0.09566818357614632], ["tl_3t", "q3#rot", "neg", false, 0.1039528203916482], ["q25", "q3#rot", "neg", true, 0.4070075771638325], ["q3_base", "q25_inst#rot", "neg", true, 0.41389792705220835], ["py410", "py410_s1#rot", "neg", true, 0.04468444414669648], ["py410_s2", "py410_s3#rot", "neg", true, 0.03524491024048378], ["py410_early", "py410_s2#rot", "neg", true, 0.04291967009582246], ["q25", "tl_chat#rot", "neg", false, 0.10844921337609942], ["tl_1t", "q25_math#rot", "neg", false, 0.03098113731142472], ["q25", "q3_base#rotw", "neg", true, 0.4061730184725353], ["q25", "q3_base#rottrim", "neg", true, 0.4638277787183012], ["py410", "py410_s1#rottrim", "neg", true, 0.1995016869235163], ["py410_s2", "py410#rottrim", "neg", true, 0.19838762861521295], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.11813335544006391]]}
+
+--- per-pair scores for cascade_hfold ---
+  lineage     tl_3t            tl_chat            0.999972
+  lineage     tl_1t            tl_3t              0.389514
+  lineage     tl_1t            tl_chat            0.389481
+  lineage     q25              q25_inst           0.999941
+  lineage     q25              q25_math           0.191322
+  lineage     q25              q25_coder          0.471945
+  lineage     q3_base          q3                 0.995739
+  lineage     py410_early      py410              0.649239
+  lineage     tl_3t            tl_chat#depth      0.999971
+  lineage     q25              q25_inst#width     0.999941
+  lineage     q3_base          q3#wd              0.995943
+  lineage     py410_early      py410#depth        0.653715
+  lineage     q25              q25_coder#trim     0.482000
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999997
+  copy        py410            py410#copy         0.866934
+  rotation    tl_3t            tl_3t#rot          0.020000
+  rotation    tl_3t            tl_chat#rot        0.019992
+  rotation    tl_1t            tl_3t#rot          0.002160
+  rotation    q25              q25_inst#rot       0.019975
+  rotation    q25              q25_coder#rot      0.010903
+  rotation    q3_base          q3#rot             0.019797
+  rotation    py410_early      py410#rot          0.010144
+  rotation    py410            py410#rot          0.020000
+  rotation    q25              q25_math#rotw      0.008699
+  rotation    q3_base          q3_base#rot        0.020000
+  rotation    q25              q25_inst#rottrim   0.019982
+  rotation    tl_3t            tl_chat#rottrim    0.019678
+  rotation    py410_early      py410#rottrim      0.014554
+  rotation    q3               q3_base#rottrim    0.019875
+  neg         tl_3t            q25_inst           0.002177
+  neg         q25              tl_chat            0.002169
+  neg         tl_1t            q3                 0.000608
+  neg         tl_3t            q3_base            0.002095
+  neg         q3_base          tl_chat            0.002097
+  neg         py410            tl_3t              0.000639
+  neg         py410_s1         q25                0.000490
+  neg         q25              py410_s2           0.000514
+  neg         tl_1t            q25_coder          0.000730
+  neg         q3_base          py410              0.000518
+  neg       H q25              q3                 0.008140
+  neg       H q25              q3_base            0.008298
+  neg       H q3_base          q25_inst           0.008277
+  neg       H q3_base          q25_math           0.009568
+  neg       H q3_base          q25_coder          0.009513
+  neg       H q25_coder        q3                 0.009288
+  neg       H py410            py410_s1           0.000894
+  neg       H py410            py410_s2           0.000886
+  neg       H py410            py410_s3           0.000699
+  neg       H py410_s1         py410_s2           0.000898
+  neg       H py410_s1         py410_s3           0.000698
+  neg       H py410_s2         py410_s3           0.000705
+  neg       H py410_early      py410_s1           0.000872
+  neg       H py410_early      py410_s2           0.000858
+  neg         tl_3t            q3#depth           0.002109
+  neg         q25              q3_base#width      0.007992
+  neg       H py410            py410_s1#depth     0.001161
+  neg         q3_base          tl_chat#width      0.001913
+  neg         tl_3t            q3#rot             0.002079
+  neg       H q25              q3#rot             0.008140
+  neg       H q3_base          q25_inst#rot       0.008278
+  neg       H py410            py410_s1#rot       0.000894
+  neg       H py410_s2         py410_s3#rot       0.000705
+  neg       H py410_early      py410_s2#rot       0.000858
+  neg         q25              tl_chat#rot        0.002169
+  neg         tl_1t            q25_math#rot       0.000620
+  neg       H q25              q3_base#rotw       0.008123
+  neg       H q25              q3_base#rottrim    0.009277
+  neg       H py410            py410_s1#rottrim   0.003990
+  neg       H py410_s2         py410#rottrim      0.003968
+  neg         tl_1t            q25_inst#rottrim   0.002363
+PAIRSCORES {"method": "cascade_hfold", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999719207937068], ["tl_1t", "tl_3t", "lineage", false, 0.3895140151408586], ["tl_1t", "tl_chat", "lineage", false, 0.3894809806211428], ["q25", "q25_inst", "lineage", false, 0.9999413202915872], ["q25", "q25_math", "lineage", false, 0.19132184443463174], ["q25", "q25_coder", "lineage", false, 0.4719445732023035], ["q3_base", "q3", "lineage", false, 0.9957392439246178], ["py410_early", "py410", "lineage", false, 0.649239286625137], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999711215496063], ["q25", "q25_inst#width", "lineage", false, 0.9999413415789604], ["q3_base", "q3#wd", "lineage", false, 0.9959432241462526], ["py410_early", "py410#depth", "lineage", false, 0.6537154844651619], ["q25", "q25_coder#trim", "lineage", false, 0.4819995875337294], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999975819479335], ["q25", "q25#copy", "copy", false, 0.9999969505837986], ["q3_base", "q3_base#copy", "copy", false, 0.999997035733291], ["py410", "py410#copy", "copy", false, 0.8669340138634045], ["tl_3t", "tl_3t#rot", "rotation", false, 0.019999734705144708], ["tl_3t", "tl_chat#rot", "rotation", false, 0.01999226125803861], ["tl_1t", "tl_3t#rot", "rotation", false, 0.002160465426065705], ["q25", "q25_inst#rot", "rotation", false, 0.019975476009505135], ["q25", "q25_coder#rot", "rotation", false, 0.010903201560888972], ["q3_base", "q3#rot", "rotation", false, 0.01979705469948905], ["py410_early", "py410#rot", "rotation", false, 0.010144039938847224], ["py410", "py410#rot", "rotation", false, 0.0199996251364549], ["q25", "q25_math#rotw", "rotation", false, 0.00869867184332439], ["q3_base", "q3_base#rot", "rotation", false, 0.019999882067952838], ["q25", "q25_inst#rottrim", "rotation", false, 0.01998168068272727], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.01967780752615495], ["py410_early", "py410#rottrim", "rotation", false, 0.0145536470413208], ["q3", "q3_base#rottrim", "rotation", false, 0.01987452779497419], ["tl_3t", "q25_inst", "neg", false, 0.002176858292977241], ["q25", "tl_chat", "neg", false, 0.0021690988680347803], ["tl_1t", "q3", "neg", false, 0.0006076654800298539], ["tl_3t", "q3_base", "neg", false, 0.0020952457545155827], ["q3_base", "tl_chat", "neg", false, 0.0020968511315401306], ["py410", "tl_3t", "neg", false, 0.0006388490422713486], ["py410_s1", "q25", "neg", false, 0.0004898719710763544], ["q25", "py410_s2", "neg", false, 0.0005136213016036587], ["tl_1t", "q25_coder", "neg", false, 0.0007298467625779185], ["q3_base", "py410", "neg", false, 0.0005176043252383048], ["q25", "q3", "neg", true, 0.008140063147459712], ["q25", "q3_base", "neg", true, 0.008298399650624821], ["q3_base", "q25_inst", "neg", true, 0.008277195106659618], ["q3_base", "q25_math", "neg", true, 0.00956845319696835], ["q3_base", "q25_coder", "neg", true, 0.009512763576848167], ["q25_coder", "q3", "neg", true, 0.009288211071065495], ["py410", "py410_s1", "neg", true, 0.0008937360611162149], ["py410", "py410_s2", "neg", true, 0.0008864210782727848], ["py410", "py410_s3", "neg", true, 0.0006987342426630978], ["py410_s1", "py410_s2", "neg", true, 0.0008976218674312501], ["py410_s1", "py410_s3", "neg", true, 0.0006978026085319773], ["py410_s2", "py410_s3", "neg", true, 0.0007048469547832307], ["py410_early", "py410_s1", "neg", true, 0.0008721193320040281], ["py410_early", "py410_s2", "neg", true, 0.0008584268854853387], ["tl_3t", "q3#depth", "neg", false, 0.002108624004093664], ["q25", "q3_base#width", "neg", false, 0.00799237975052425], ["py410", "py410_s1#depth", "neg", true, 0.001161289553468426], ["q3_base", "tl_chat#width", "neg", false, 0.0019133636715229264], ["tl_3t", "q3#rot", "neg", false, 0.002079056407832964], ["q25", "q3#rot", "neg", true, 0.008140151543276651], ["q3_base", "q25_inst#rot", "neg", true, 0.008277958541044166], ["py410", "py410_s1#rot", "neg", true, 0.0008936888829339295], ["py410_s2", "py410_s3#rot", "neg", true, 0.0007048982048096756], ["py410_early", "py410_s2#rot", "neg", true, 0.0008583934019164493], ["q25", "tl_chat#rot", "neg", false, 0.0021689842675219886], ["tl_1t", "q25_math#rot", "neg", false, 0.0006196227462284945], ["q25", "q3_base#rotw", "neg", true, 0.008123460369450705], ["q25", "q3_base#rottrim", "neg", true, 0.009276555574366024], ["py410", "py410_s1#rottrim", "neg", true, 0.003990033738470326], ["py410_s2", "py410#rottrim", "neg", true, 0.003967752572304259], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.0023626671088012785]]}
+
+--- per-pair scores for awm16 ---
+  lineage     tl_3t            tl_chat            0.999972
+  lineage     tl_1t            tl_3t              0.000445
+  lineage     tl_1t            tl_chat            0.000532
+  lineage     q25              q25_inst           0.999941
+  lineage     q25              q25_math           0.001266
+  lineage     q25              q25_coder          0.003471
+  lineage     q3_base          q3                 0.995739
+  lineage     py410_early      py410              0.384898
+  lineage     tl_3t            tl_chat#depth      0.999971
+  lineage     q25              q25_inst#width     0.999941
+  lineage     q3_base          q3#wd              0.995943
+  lineage     py410_early      py410#depth        0.384917
+  lineage     q25              q25_coder#trim     0.016419
+  copy        tl_3t            tl_3t#copy         0.999998
+  copy        q25              q25#copy           0.999997
+  copy        q3_base          q3_base#copy       0.999997
+  copy        py410            py410#copy         0.866934
+  rotation    tl_3t            tl_3t#rot          0.000532
+  rotation    tl_3t            tl_chat#rot        0.000635
+  rotation    tl_1t            tl_3t#rot          0.000567
+  rotation    q25              q25_inst#rot       0.000987
+  rotation    q25              q25_coder#rot      0.000760
+  rotation    q3_base          q3#rot             0.000651
+  rotation    py410_early      py410#rot          0.001188
+  rotation    py410            py410#rot          0.001088
+  rotation    q25              q25_math#rotw      0.001351
+  rotation    q3_base          q3_base#rot        0.000542
+  rotation    q25              q25_inst#rottrim   0.000692
+  rotation    tl_3t            tl_chat#rottrim    0.000510
+  rotation    py410_early      py410#rottrim      0.001158
+  rotation    q3               q3_base#rottrim    0.000546
+  neg         tl_3t            q25_inst           0.001567
+  neg         q25              tl_chat            0.001522
+  neg         tl_1t            q3                 0.001133
+  neg         tl_3t            q3_base            0.001284
+  neg         q3_base          tl_chat            0.001213
+  neg         py410            tl_3t              0.002258
+  neg         py410_s1         q25                0.002347
+  neg         q25              py410_s2           0.002263
+  neg         tl_1t            q25_coder          0.001558
+  neg         q3_base          py410              0.002269
+  neg       H q25              q3                 0.001086
+  neg       H q25              q3_base            0.000864
+  neg       H q3_base          q25_inst           0.000832
+  neg       H q3_base          q25_math           0.000680
+  neg       H q3_base          q25_coder          0.000923
+  neg       H q25_coder        q3                 0.000903
+  neg       H py410            py410_s1           0.001066
+  neg       H py410            py410_s2           0.001019
+  neg       H py410            py410_s3           0.001041
+  neg       H py410_s1         py410_s2           0.001140
+  neg       H py410_s1         py410_s3           0.001083
+  neg       H py410_s2         py410_s3           0.001138
+  neg       H py410_early      py410_s1           0.001230
+  neg       H py410_early      py410_s2           0.000849
+  neg         tl_3t            q3#depth           0.001073
+  neg         q25              q3_base#width      0.000970
+  neg       H py410            py410_s1#depth     0.001890
+  neg         q3_base          tl_chat#width      0.001619
+  neg         tl_3t            q3#rot             0.001080
+  neg       H q25              q3#rot             0.000794
+  neg       H q3_base          q25_inst#rot       0.000793
+  neg       H py410            py410_s1#rot       0.001208
+  neg       H py410_s2         py410_s3#rot       0.000978
+  neg       H py410_early      py410_s2#rot       0.001054
+  neg         q25              tl_chat#rot        0.001640
+  neg         tl_1t            q25_math#rot       0.001613
+  neg       H q25              q3_base#rotw       0.000792
+  neg       H q25              q3_base#rottrim    0.000847
+  neg       H py410            py410_s1#rottrim   0.001021
+  neg       H py410_s2         py410#rottrim      0.000909
+  neg         tl_1t            q25_inst#rottrim   0.001603
+PAIRSCORES {"method": "awm16", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9999719207937068], ["tl_1t", "tl_3t", "lineage", false, 0.0004448705329568012], ["tl_1t", "tl_chat", "lineage", false, 0.00053233890176588], ["q25", "q25_inst", "lineage", false, 0.9999413202915872], ["q25", "q25_math", "lineage", false, 0.001265638337063787], ["q25", "q25_coder", "lineage", false, 0.003471453812380787], ["q3_base", "q3", "lineage", false, 0.9957392439246178], ["py410_early", "py410", "lineage", false, 0.3848975593379388], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999711215496063], ["q25", "q25_inst#width", "lineage", false, 0.9999413415789604], ["q3_base", "q3#wd", "lineage", false, 0.9959432241462526], ["py410_early", "py410#depth", "lineage", false, 0.38491731095645165], ["q25", "q25_coder#trim", "lineage", false, 0.016419398432065337], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999975819479335], ["q25", "q25#copy", "copy", false, 0.9999969505837986], ["q3_base", "q3_base#copy", "copy", false, 0.999997035733291], ["py410", "py410#copy", "copy", false, 0.8669340138634045], ["tl_3t", "tl_3t#rot", "rotation", false, 0.0005321440456265752], ["tl_3t", "tl_chat#rot", "rotation", false, 0.0006346608314825888], ["tl_1t", "tl_3t#rot", "rotation", false, 0.0005671786534936597], ["q25", "q25_inst#rot", "rotation", false, 0.0009870642603410878], ["q25", "q25_coder#rot", "rotation", false, 0.0007600245853609522], ["q3_base", "q3#rot", "rotation", false, 0.000650898489035561], ["py410_early", "py410#rot", "rotation", false, 0.0011876371462828197], ["py410", "py410#rot", "rotation", false, 0.0010882488431889215], ["q25", "q25_math#rotw", "rotation", false, 0.0013513951999397328], ["q3_base", "q3_base#rot", "rotation", false, 0.0005415966881007048], ["q25", "q25_inst#rottrim", "rotation", false, 0.000691601843747439], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0005104539863386941], ["py410_early", "py410#rottrim", "rotation", false, 0.001157820117375271], ["q3", "q3_base#rottrim", "rotation", false, 0.000546235331236338], ["tl_3t", "q25_inst", "neg", false, 0.001567236875664755], ["q25", "tl_chat", "neg", false, 0.0015223875869361852], ["tl_1t", "q3", "neg", false, 0.0011328794637599706], ["tl_3t", "q3_base", "neg", false, 0.001284240482412067], ["q3_base", "tl_chat", "neg", false, 0.0012128037960792426], ["py410", "tl_3t", "neg", false, 0.0022578295495556877], ["py410_s1", "q25", "neg", false, 0.0023472814312602472], ["q25", "py410_s2", "neg", false, 0.002263423491967842], ["tl_1t", "q25_coder", "neg", false, 0.001558012591224476], ["q3_base", "py410", "neg", false, 0.0022688017864614567], ["q25", "q3", "neg", true, 0.0010861992615056287], ["q25", "q3_base", "neg", true, 0.0008636487244919927], ["q3_base", "q25_inst", "neg", true, 0.0008317766692666087], ["q3_base", "q25_math", "neg", true, 0.0006798022354165109], ["q3_base", "q25_coder", "neg", true, 0.0009232620319770441], ["q25_coder", "q3", "neg", true, 0.0009033890449278001], ["py410", "py410_s1", "neg", true, 0.0010657430393621325], ["py410", "py410_s2", "neg", true, 0.0010185637883447878], ["py410", "py410_s3", "neg", true, 0.0010414157184375958], ["py410_s1", "py410_s2", "neg", true, 0.0011396109913874852], ["py410_s1", "py410_s3", "neg", true, 0.001082903451030385], ["py410_s2", "py410_s3", "neg", true, 0.001137678904342465], ["py410_early", "py410_s1", "neg", true, 0.0012300832715084198], ["py410_early", "py410_s2", "neg", true, 0.0008493055938364098], ["tl_3t", "q3#depth", "neg", false, 0.0010728654812001402], ["q25", "q3_base#width", "neg", false, 0.0009696398426188222], ["py410", "py410_s1#depth", "neg", true, 0.0018899348886204986], ["q3_base", "tl_chat#width", "neg", false, 0.0016186784040738448], ["tl_3t", "q3#rot", "neg", false, 0.0010803322862887978], ["q25", "q3#rot", "neg", true, 0.0007944558578206592], ["q3_base", "q25_inst#rot", "neg", true, 0.0007928140646202207], ["py410", "py410_s1#rot", "neg", true, 0.0012081397844667663], ["py410_s2", "py410_s3#rot", "neg", true, 0.0009784349120612508], ["py410_early", "py410_s2#rot", "neg", true, 0.001054257919615035], ["q25", "tl_chat#rot", "neg", false, 0.0016396465806048418], ["tl_1t", "q25_math#rot", "neg", false, 0.001613468066021927], ["q25", "q3_base#rotw", "neg", true, 0.0007921509203307713], ["q25", "q3_base#rottrim", "neg", true, 0.0008465242852488635], ["py410", "py410_s1#rottrim", "neg", true, 0.0010206967453238272], ["py410_s2", "py410#rottrim", "neg", true, 0.0009093976094239528], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.001603459279625564]]}
+
+--- per-pair scores for rbf ---
+  lineage     tl_3t            tl_chat            1.000000
+  lineage     tl_1t            tl_3t              0.403935
+  lineage     tl_1t            tl_chat            0.404095
+  lineage     q25              q25_inst           0.999942
+  lineage     q25              q25_math           0.195744
+  lineage     q25              q25_coder          0.472093
+  lineage     q3_base          q3                 0.995820
+  lineage     py410_early      py410              0.653030
+  lineage     tl_3t            tl_chat#depth      0.999922
+  lineage     q25              q25_inst#width     0.999876
+  lineage     q3_base          q3#wd              0.995955
+  lineage     py410_early      py410#depth        0.656297
+  lineage     q25              q25_coder#trim     0.482805
+  copy        tl_3t            tl_3t#copy         1.000000
+  copy        q25              q25#copy           0.999972
+  copy        q3_base          q3_base#copy       0.999980
+  copy        py410            py410#copy         0.868655
+  rotation    tl_3t            tl_3t#rot          0.000724
+  rotation    tl_3t            tl_chat#rot        0.000751
+  rotation    tl_1t            tl_3t#rot          0.000596
+  rotation    q25              q25_inst#rot       0.001139
+  rotation    q25              q25_coder#rot      0.000736
+  rotation    q3_base          q3#rot             0.000702
+  rotation    py410_early      py410#rot          0.001506
+  rotation    py410            py410#rot          0.002031
+  rotation    q25              q25_math#rotw      0.001893
+  rotation    q3_base          q3_base#rot        0.000714
+  rotation    q25              q25_inst#rottrim   0.000961
+  rotation    tl_3t            tl_chat#rottrim    0.000533
+  rotation    py410_early      py410#rottrim      0.000935
+  rotation    q3               q3_base#rottrim    0.000683
+  neg         tl_3t            q25_inst           0.001879
+  neg         q25              tl_chat            0.001944
+  neg         tl_1t            q3                 0.001648
+  neg         tl_3t            q3_base            0.001548
+  neg         q3_base          tl_chat            0.001620
+  neg         py410            tl_3t              0.002421
+  neg         py410_s1         q25                0.003311
+  neg         q25              py410_s2           0.003260
+  neg         tl_1t            q25_coder          0.001849
+  neg         q3_base          py410              0.003193
+  neg       H q25              q3                 0.005335
+  neg       H q25              q3_base            0.005597
+  neg       H q3_base          q25_inst           0.005101
+  neg       H q3_base          q25_math           0.004075
+  neg       H q3_base          q25_coder          0.003497
+  neg       H q25_coder        q3                 0.003703
+  neg       H py410            py410_s1           0.002791
+  neg       H py410            py410_s2           0.002573
+  neg       H py410            py410_s3           0.002177
+  neg       H py410_s1         py410_s2           0.002654
+  neg       H py410_s1         py410_s3           0.002453
+  neg       H py410_s2         py410_s3           0.002434
+  neg       H py410_early      py410_s1           0.002774
+  neg       H py410_early      py410_s2           0.002132
+  neg         tl_3t            q3#depth           0.001623
+  neg         q25              q3_base#width      0.004826
+  neg       H py410            py410_s1#depth     0.004057
+  neg         q3_base          tl_chat#width      0.002276
+  neg         tl_3t            q3#rot             0.001368
+  neg       H q25              q3#rot             0.000676
+  neg       H q3_base          q25_inst#rot       0.000726
+  neg       H py410            py410_s1#rot       0.000804
+  neg       H py410_s2         py410_s3#rot       0.001251
+  neg       H py410_early      py410_s2#rot       0.001284
+  neg         q25              tl_chat#rot        0.002908
+  neg         tl_1t            q25_math#rot       0.001743
+  neg       H q25              q3_base#rotw       0.000764
+  neg       H q25              q3_base#rottrim    0.000721
+  neg       H py410            py410_s1#rottrim   0.001008
+  neg       H py410_s2         py410#rottrim      0.000924
+  neg         tl_1t            q25_inst#rottrim   0.001684
+PAIRSCORES {"method": "rbf", "pairs": [["tl_3t", "tl_chat", "lineage", false, 1.0], ["tl_1t", "tl_3t", "lineage", false, 0.40393462540073827], ["tl_1t", "tl_chat", "lineage", false, 0.404094977135008], ["q25", "q25_inst", "lineage", false, 0.9999416364090783], ["q25", "q25_math", "lineage", false, 0.19574437084208643], ["q25", "q25_coder", "lineage", false, 0.4720931029213326], ["q3_base", "q3", "lineage", false, 0.9958202061908585], ["py410_early", "py410", "lineage", false, 0.653029507646958], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9999223593622446], ["q25", "q25_inst#width", "lineage", false, 0.9998756679041045], ["q3_base", "q3#wd", "lineage", false, 0.9959550769556136], ["py410_early", "py410#depth", "lineage", false, 0.6562968455255032], ["q25", "q25_coder#trim", "lineage", false, 0.4828048444219998], ["tl_3t", "tl_3t#copy", "copy", false, 1.0], ["q25", "q25#copy", "copy", false, 0.9999724200793675], ["q3_base", "q3_base#copy", "copy", false, 0.9999797408069883], ["py410", "py410#copy", "copy", false, 0.8686550706624985], ["tl_3t", "tl_3t#rot", "rotation", false, 0.0007237974380338776], ["tl_3t", "tl_chat#rot", "rotation", false, 0.0007505610639617026], ["tl_1t", "tl_3t#rot", "rotation", false, 0.0005958145971321342], ["q25", "q25_inst#rot", "rotation", false, 0.0011386433904720303], ["q25", "q25_coder#rot", "rotation", false, 0.0007363455709180146], ["q3_base", "q3#rot", "rotation", false, 0.0007022776493873348], ["py410_early", "py410#rot", "rotation", false, 0.001505845865419057], ["py410", "py410#rot", "rotation", false, 0.0020309717800349367], ["q25", "q25_math#rotw", "rotation", false, 0.0018928921891269315], ["q3_base", "q3_base#rot", "rotation", false, 0.0007137327029340668], ["q25", "q25_inst#rottrim", "rotation", false, 0.0009606004385074941], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.0005331316071781409], ["py410_early", "py410#rottrim", "rotation", false, 0.0009346639484040983], ["q3", "q3_base#rottrim", "rotation", false, 0.0006826268670790471], ["tl_3t", "q25_inst", "neg", false, 0.0018785757410197139], ["q25", "tl_chat", "neg", false, 0.0019444357600481123], ["tl_1t", "q3", "neg", false, 0.0016483907298110848], ["tl_3t", "q3_base", "neg", false, 0.0015482078432052565], ["q3_base", "tl_chat", "neg", false, 0.0016199746837215075], ["py410", "tl_3t", "neg", false, 0.002421457789420277], ["py410_s1", "q25", "neg", false, 0.0033110535999488397], ["q25", "py410_s2", "neg", false, 0.0032597248791716993], ["tl_1t", "q25_coder", "neg", false, 0.0018493102457300251], ["q3_base", "py410", "neg", false, 0.003192939638514266], ["q25", "q3", "neg", true, 0.005334656569435278], ["q25", "q3_base", "neg", true, 0.005597402148850961], ["q3_base", "q25_inst", "neg", true, 0.0051010280772711015], ["q3_base", "q25_math", "neg", true, 0.0040746984855754165], ["q3_base", "q25_coder", "neg", true, 0.0034971611400708624], ["q25_coder", "q3", "neg", true, 0.0037030081744628012], ["py410", "py410_s1", "neg", true, 0.0027910252535245186], ["py410", "py410_s2", "neg", true, 0.0025734009859661455], ["py410", "py410_s3", "neg", true, 0.0021769245639310006], ["py410_s1", "py410_s2", "neg", true, 0.002654411411488885], ["py410_s1", "py410_s3", "neg", true, 0.002453206366529533], ["py410_s2", "py410_s3", "neg", true, 0.0024336894139196374], ["py410_early", "py410_s1", "neg", true, 0.0027735897347156424], ["py410_early", "py410_s2", "neg", true, 0.0021323168486257296], ["tl_3t", "q3#depth", "neg", false, 0.0016225727754534177], ["q25", "q3_base#width", "neg", false, 0.004825849339795241], ["py410", "py410_s1#depth", "neg", true, 0.004057210296094935], ["q3_base", "tl_chat#width", "neg", false, 0.00227612959199839], ["tl_3t", "q3#rot", "neg", false, 0.0013679929186103188], ["q25", "q3#rot", "neg", true, 0.000676075923625571], ["q3_base", "q25_inst#rot", "neg", true, 0.0007257026765858297], ["py410", "py410_s1#rot", "neg", true, 0.0008042766576181748], ["py410_s2", "py410_s3#rot", "neg", true, 0.0012514083222564902], ["py410_early", "py410_s2#rot", "neg", true, 0.0012840793670723845], ["q25", "tl_chat#rot", "neg", false, 0.0029077819759880763], ["tl_1t", "q25_math#rot", "neg", false, 0.0017431653574352492], ["q25", "q3_base#rotw", "neg", true, 0.0007642282356690495], ["q25", "q3_base#rottrim", "neg", true, 0.0007212457069597024], ["py410", "py410_s1#rottrim", "neg", true, 0.001007621888675203], ["py410_s2", "py410#rottrim", "neg", true, 0.0009241075184339328], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.001684397359151097]]}
+
+--- per-pair scores for spec ---
+  lineage     tl_3t            tl_chat            0.996822
+  lineage     tl_1t            tl_3t              0.896402
+  lineage     tl_1t            tl_chat            0.896369
+  lineage     q25              q25_inst           0.998049
+  lineage     q25              q25_math           0.888779
+  lineage     q25              q25_coder          0.975519
+  lineage     q3_base          q3                 0.992058
+  lineage     py410_early      py410              0.903552
+  lineage     tl_3t            tl_chat#depth      0.996032
+  lineage     q25              q25_inst#width     0.902228
+  lineage     q3_base          q3#wd              0.912084
+  lineage     py410_early      py410#depth        0.916596
+  lineage     q25              q25_coder#trim     0.975498
+  copy        tl_3t            tl_3t#copy         0.999257
+  copy        q25              q25#copy           0.999493
+  copy        q3_base          q3_base#copy       0.999546
+  copy        py410            py410#copy         0.940508
+  rotation    tl_3t            tl_3t#rot          0.973621
+  rotation    tl_3t            tl_chat#rot        0.973148
+  rotation    tl_1t            tl_3t#rot          0.895199
+  rotation    q25              q25_inst#rot       0.997307
+  rotation    q25              q25_coder#rot      0.975479
+  rotation    q3_base          q3#rot             0.991661
+  rotation    py410_early      py410#rot          0.905451
+  rotation    py410            py410#rot          0.949644
+  rotation    q25              q25_math#rotw      0.910562
+  rotation    q3_base          q3_base#rot        0.998939
+  rotation    q25              q25_inst#rottrim   0.997276
+  rotation    tl_3t            tl_chat#rottrim    0.972994
+  rotation    py410_early      py410#rottrim      0.908771
+  rotation    q3               q3_base#rottrim    0.991474
+  neg         tl_3t            q25_inst           0.728717
+  neg         q25              tl_chat            0.728629
+  neg         tl_1t            q3                 0.673329
+  neg         tl_3t            q3_base            0.686675
+  neg         q3_base          tl_chat            0.686764
+  neg         py410            tl_3t              0.545767
+  neg         py410_s1         q25                0.617378
+  neg         q25              py410_s2           0.620162
+  neg         tl_1t            q25_coder          0.714620
+  neg         q3_base          py410              0.605404
+  neg       H q25              q3                 0.551938
+  neg       H q25              q3_base            0.552793
+  neg       H q3_base          q25_inst           0.552936
+  neg       H q3_base          q25_math           0.578055
+  neg       H q3_base          q25_coder          0.555382
+  neg       H q25_coder        q3                 0.554525
+  neg       H py410            py410_s1           0.928850
+  neg       H py410            py410_s2           0.911548
+  neg       H py410            py410_s3           0.872149
+  neg       H py410_s1         py410_s2           0.916708
+  neg       H py410_s1         py410_s3           0.860374
+  neg       H py410_s2         py410_s3           0.870127
+  neg       H py410_early      py410_s1           0.893102
+  neg       H py410_early      py410_s2           0.879820
+  neg         tl_3t            q3#depth           0.711132
+  neg         q25              q3_base#width      0.601877
+  neg       H py410            py410_s1#depth     0.954014
+  neg         q3_base          tl_chat#width      0.669643
+  neg         tl_3t            q3#rot             0.688335
+  neg       H q25              q3#rot             0.551939
+  neg       H q3_base          q25_inst#rot       0.553478
+  neg       H py410            py410_s1#rot       0.930271
+  neg       H py410_s2         py410_s3#rot       0.875100
+  neg       H py410_early      py410_s2#rot       0.876139
+  neg         q25              tl_chat#rot        0.729509
+  neg         tl_1t            q25_math#rot       0.731563
+  neg       H q25              q3_base#rotw       0.594486
+  neg       H q25              q3_base#rottrim    0.552794
+  neg       H py410            py410_s1#rottrim   0.927852
+  neg       H py410_s2         py410#rottrim      0.917938
+  neg         tl_1t            q25_inst#rottrim   0.711861
+PAIRSCORES {"method": "spec", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9968221981169844], ["tl_1t", "tl_3t", "lineage", false, 0.8964022891707508], ["tl_1t", "tl_chat", "lineage", false, 0.8963692736757044], ["q25", "q25_inst", "lineage", false, 0.9980489919676436], ["q25", "q25_math", "lineage", false, 0.888778958584866], ["q25", "q25_coder", "lineage", false, 0.9755190736720935], ["q3_base", "q3", "lineage", false, 0.9920577447936607], ["py410_early", "py410", "lineage", false, 0.903551966131114], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9960318533999921], ["q25", "q25_inst#width", "lineage", false, 0.9022280429063588], ["q3_base", "q3#wd", "lineage", false, 0.9120844730361342], ["py410_early", "py410#depth", "lineage", false, 0.9165961331296645], ["q25", "q25_coder#trim", "lineage", false, 0.9754982239186346], ["tl_3t", "tl_3t#copy", "copy", false, 0.9992571203274413], ["q25", "q25#copy", "copy", false, 0.9994926817502935], ["q3_base", "q3_base#copy", "copy", false, 0.9995459382407742], ["py410", "py410#copy", "copy", false, 0.9405078000554904], ["tl_3t", "tl_3t#rot", "rotation", false, 0.9736214096031971], ["tl_3t", "tl_chat#rot", "rotation", false, 0.9731475822019966], ["tl_1t", "tl_3t#rot", "rotation", false, 0.8951987195610246], ["q25", "q25_inst#rot", "rotation", false, 0.9973069129841466], ["q25", "q25_coder#rot", "rotation", false, 0.9754789305611249], ["q3_base", "q3#rot", "rotation", false, 0.9916607469974357], ["py410_early", "py410#rot", "rotation", false, 0.9054512879600223], ["py410", "py410#rot", "rotation", false, 0.9496444911679496], ["q25", "q25_math#rotw", "rotation", false, 0.9105621731004332], ["q3_base", "q3_base#rot", "rotation", false, 0.9989391920228939], ["q25", "q25_inst#rottrim", "rotation", false, 0.9972762656900012], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.9729935892710722], ["py410_early", "py410#rottrim", "rotation", false, 0.9087712649827466], ["q3", "q3_base#rottrim", "rotation", false, 0.9914737797619789], ["tl_3t", "q25_inst", "neg", false, 0.728717233301052], ["q25", "tl_chat", "neg", false, 0.7286291888771206], ["tl_1t", "q3", "neg", false, 0.6733286537500933], ["tl_3t", "q3_base", "neg", false, 0.6866750671578773], ["q3_base", "tl_chat", "neg", false, 0.6867642811745694], ["py410", "tl_3t", "neg", false, 0.5457671266366305], ["py410_s1", "q25", "neg", false, 0.6173784517854336], ["q25", "py410_s2", "neg", false, 0.6201620435738211], ["tl_1t", "q25_coder", "neg", false, 0.7146195893018555], ["q3_base", "py410", "neg", false, 0.6054035885402792], ["q25", "q3", "neg", true, 0.5519381889849869], ["q25", "q3_base", "neg", true, 0.5527925948491504], ["q3_base", "q25_inst", "neg", true, 0.5529363232411048], ["q3_base", "q25_math", "neg", true, 0.5780549335368559], ["q3_base", "q25_coder", "neg", true, 0.5553820424758998], ["q25_coder", "q3", "neg", true, 0.5545251946878266], ["py410", "py410_s1", "neg", true, 0.9288504680793764], ["py410", "py410_s2", "neg", true, 0.9115479923560385], ["py410", "py410_s3", "neg", true, 0.8721490013560352], ["py410_s1", "py410_s2", "neg", true, 0.916708154655261], ["py410_s1", "py410_s3", "neg", true, 0.8603738612849257], ["py410_s2", "py410_s3", "neg", true, 0.8701268973878671], ["py410_early", "py410_s1", "neg", true, 0.8931020661814729], ["py410_early", "py410_s2", "neg", true, 0.8798200977195983], ["tl_3t", "q3#depth", "neg", false, 0.7111322046714527], ["q25", "q3_base#width", "neg", false, 0.6018774084056128], ["py410", "py410_s1#depth", "neg", true, 0.9540136107626065], ["q3_base", "tl_chat#width", "neg", false, 0.6696427930679282], ["tl_3t", "q3#rot", "neg", false, 0.6883351183232475], ["q25", "q3#rot", "neg", true, 0.5519386415666029], ["q3_base", "q25_inst#rot", "neg", true, 0.5534778991834188], ["py410", "py410_s1#rot", "neg", true, 0.9302714102199571], ["py410_s2", "py410_s3#rot", "neg", true, 0.8751001805381259], ["py410_early", "py410_s2#rot", "neg", true, 0.876139274888898], ["q25", "tl_chat#rot", "neg", false, 0.7295092296034618], ["tl_1t", "q25_math#rot", "neg", false, 0.7315633525281197], ["q25", "q3_base#rotw", "neg", true, 0.5944858140533641], ["q25", "q3_base#rottrim", "neg", true, 0.552793802089198], ["py410", "py410_s1#rottrim", "neg", true, 0.9278516014889221], ["py410_s2", "py410#rottrim", "neg", true, 0.9179375420249819], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.711861184185058]]}
+
+--- per-pair scores for embnorm ---
+  lineage     tl_3t            tl_chat            0.998461
+  lineage     tl_1t            tl_3t              0.988972
+  lineage     tl_1t            tl_chat            0.986993
+  lineage     q25              q25_inst           0.999857
+  lineage     q25              q25_math           0.619544
+  lineage     q25              q25_coder          0.860793
+  lineage     q3_base          q3                 0.999347
+  lineage     py410_early      py410              0.992611
+  lineage     tl_3t            tl_chat#depth      0.998466
+  lineage     q25              q25_inst#width     0.998152
+  lineage     q3_base          q3#wd              0.998643
+  lineage     py410_early      py410#depth        0.992611
+  lineage     q25              q25_coder#trim     0.942425
+  copy        tl_3t            tl_3t#copy         0.999916
+  copy        q25              q25#copy           1.000000
+  copy        q3_base          q3_base#copy       1.000000
+  copy        py410            py410#copy         1.000000
+  rotation    tl_3t            tl_3t#rot          0.999966
+  rotation    tl_3t            tl_chat#rot        0.998372
+  rotation    tl_1t            tl_3t#rot          0.988519
+  rotation    q25              q25_inst#rot       0.999855
+  rotation    q25              q25_coder#rot      0.860797
+  rotation    q3_base          q3#rot             0.999347
+  rotation    py410_early      py410#rot          0.992611
+  rotation    py410            py410#rot          1.000000
+  rotation    q25              q25_math#rotw      0.619170
+  rotation    q3_base          q3_base#rot        1.000000
+  rotation    q25              q25_inst#rottrim   0.999873
+  rotation    tl_3t            tl_chat#rottrim    0.993090
+  rotation    py410_early      py410#rottrim      0.978854
+  rotation    q3               q3_base#rottrim    0.999407
+  neg         tl_3t            q25_inst           0.156052
+  neg         q25              tl_chat            0.164221
+  neg         tl_1t            q3                 0.247244
+  neg         tl_3t            q3_base            0.201178
+  neg         q3_base          tl_chat            0.201210
+  neg         py410            tl_3t              0.000000
+  neg         py410_s1         q25                0.090305
+  neg         q25              py410_s2           0.091133
+  neg         tl_1t            q25_coder          0.133862
+  neg         q3_base          py410              0.090704
+  neg       H q25              q3                 0.944209
+  neg       H q25              q3_base            0.943047
+  neg       H q3_base          q25_inst           0.939539
+  neg       H q3_base          q25_math           0.671911
+  neg       H q3_base          q25_coder          0.790107
+  neg       H q25_coder        q3                 0.792769
+  neg       H py410            py410_s1           0.999125
+  neg       H py410            py410_s2           0.999097
+  neg       H py410            py410_s3           0.869126
+  neg       H py410_s1         py410_s2           0.999122
+  neg       H py410_s1         py410_s3           0.868913
+  neg       H py410_s2         py410_s3           0.869291
+  neg       H py410_early      py410_s1           0.992050
+  neg       H py410_early      py410_s2           0.992194
+  neg         tl_3t            q3#depth           0.185206
+  neg         q25              q3_base#width      0.942237
+  neg       H py410            py410_s1#depth     0.999125
+  neg         q3_base          tl_chat#width      0.199706
+  neg         tl_3t            q3#rot             0.185193
+  neg       H q25              q3#rot             0.944212
+  neg       H q3_base          q25_inst#rot       0.939506
+  neg       H py410            py410_s1#rot       0.999126
+  neg       H py410_s2         py410_s3#rot       0.869286
+  neg       H py410_early      py410_s2#rot       0.992195
+  neg         q25              tl_chat#rot        0.164220
+  neg         tl_1t            q25_math#rot       0.158304
+  neg       H q25              q3_base#rotw       0.942536
+  neg       H q25              q3_base#rottrim    0.970774
+  neg       H py410            py410_s1#rottrim   0.999145
+  neg       H py410_s2         py410#rottrim      0.998084
+  neg         tl_1t            q25_inst#rottrim   0.000000
+PAIRSCORES {"method": "embnorm", "pairs": [["tl_3t", "tl_chat", "lineage", false, 0.9984608888626099], ["tl_1t", "tl_3t", "lineage", false, 0.9889719486236572], ["tl_1t", "tl_chat", "lineage", false, 0.9869929552078247], ["q25", "q25_inst", "lineage", false, 0.9998573660850525], ["q25", "q25_math", "lineage", false, 0.6195444464683533], ["q25", "q25_coder", "lineage", false, 0.8607929944992065], ["q3_base", "q3", "lineage", false, 0.9993467330932617], ["py410_early", "py410", "lineage", false, 0.9926108121871948], ["tl_3t", "tl_chat#depth", "lineage", false, 0.9984664916992188], ["q25", "q25_inst#width", "lineage", false, 0.9981516599655151], ["q3_base", "q3#wd", "lineage", false, 0.9986427426338196], ["py410_early", "py410#depth", "lineage", false, 0.992611289024353], ["q25", "q25_coder#trim", "lineage", false, 0.9424245953559875], ["tl_3t", "tl_3t#copy", "copy", false, 0.9999164342880249], ["q25", "q25#copy", "copy", false, 1.0], ["q3_base", "q3_base#copy", "copy", false, 1.0], ["py410", "py410#copy", "copy", false, 1.0], ["tl_3t", "tl_3t#rot", "rotation", false, 0.9999662637710571], ["tl_3t", "tl_chat#rot", "rotation", false, 0.9983723163604736], ["tl_1t", "tl_3t#rot", "rotation", false, 0.9885190725326538], ["q25", "q25_inst#rot", "rotation", false, 0.9998554587364197], ["q25", "q25_coder#rot", "rotation", false, 0.860797107219696], ["q3_base", "q3#rot", "rotation", false, 0.9993471503257751], ["py410_early", "py410#rot", "rotation", false, 0.9926111698150635], ["py410", "py410#rot", "rotation", false, 1.0], ["q25", "q25_math#rotw", "rotation", false, 0.6191695928573608], ["q3_base", "q3_base#rot", "rotation", false, 1.0], ["q25", "q25_inst#rottrim", "rotation", false, 0.9998732209205627], ["tl_3t", "tl_chat#rottrim", "rotation", false, 0.9930897951126099], ["py410_early", "py410#rottrim", "rotation", false, 0.978853702545166], ["q3", "q3_base#rottrim", "rotation", false, 0.9994066953659058], ["tl_3t", "q25_inst", "neg", false, 0.15605168044567108], ["q25", "tl_chat", "neg", false, 0.16422118246555328], ["tl_1t", "q3", "neg", false, 0.24724431335926056], ["tl_3t", "q3_base", "neg", false, 0.20117810368537903], ["q3_base", "tl_chat", "neg", false, 0.2012096494436264], ["py410", "tl_3t", "neg", false, 0.0], ["py410_s1", "q25", "neg", false, 0.09030536562204361], ["q25", "py410_s2", "neg", false, 0.09113346040248871], ["tl_1t", "q25_coder", "neg", false, 0.1338615119457245], ["q3_base", "py410", "neg", false, 0.09070369601249695], ["q25", "q3", "neg", true, 0.9442088603973389], ["q25", "q3_base", "neg", true, 0.9430469870567322], ["q3_base", "q25_inst", "neg", true, 0.9395390748977661], ["q3_base", "q25_math", "neg", true, 0.6719105839729309], ["q3_base", "q25_coder", "neg", true, 0.7901073098182678], ["q25_coder", "q3", "neg", true, 0.7927688360214233], ["py410", "py410_s1", "neg", true, 0.9991252422332764], ["py410", "py410_s2", "neg", true, 0.9990969896316528], ["py410", "py410_s3", "neg", true, 0.8691257834434509], ["py410_s1", "py410_s2", "neg", true, 0.9991222023963928], ["py410_s1", "py410_s3", "neg", true, 0.868912935256958], ["py410_s2", "py410_s3", "neg", true, 0.8692905306816101], ["py410_early", "py410_s1", "neg", true, 0.9920498728752136], ["py410_early", "py410_s2", "neg", true, 0.992193877696991], ["tl_3t", "q3#depth", "neg", false, 0.18520626425743103], ["q25", "q3_base#width", "neg", false, 0.9422367811203003], ["py410", "py410_s1#depth", "neg", true, 0.9991254806518555], ["q3_base", "tl_chat#width", "neg", false, 0.19970573484897614], ["tl_3t", "q3#rot", "neg", false, 0.18519318103790283], ["q25", "q3#rot", "neg", true, 0.9442122578620911], ["q3_base", "q25_inst#rot", "neg", true, 0.939505934715271], ["py410", "py410_s1#rot", "neg", true, 0.9991257786750793], ["py410_s2", "py410_s3#rot", "neg", true, 0.8692859411239624], ["py410_early", "py410_s2#rot", "neg", true, 0.9921947121620178], ["q25", "tl_chat#rot", "neg", false, 0.1642204076051712], ["tl_1t", "q25_math#rot", "neg", false, 0.15830442309379578], ["q25", "q3_base#rotw", "neg", true, 0.9425357580184937], ["q25", "q3_base#rottrim", "neg", true, 0.9707735776901245], ["py410", "py410_s1#rottrim", "neg", true, 0.9991447329521179], ["py410_s2", "py410#rottrim", "neg", true, 0.9980844855308533], ["tl_1t", "q25_inst#rottrim", "neg", false, 0.0]]}
+
+{
+  "slice": "test",
+  "_status": {
+    "awm": "ok",
+    "biased_cka": "ok",
+    "biased_rbf": "ok",
+    "huref": "ok",
+    "no_lap": "failed: lineage AUC 0.263 < 0.9",
+    "pro": "ok",
+    "max_lap_pro": "ok",
+    "gated_pro_0.3": "ok",
+    "huref_fold": "ok",
+    "cascade_hfold": "ok",
+    "awm16": "failed: lineage AUC 0.822 < 0.9",
+    "rbf": "ok",
+    "spec": "ok",
+    "embnorm": "failed: lineage AUC 0.775 < 0.9"
+  },
+  "experiments": {
+    "lineage_classification": {
+      "results": {
+        "awm": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 707.1811262612737
+        },
+        "biased_cka": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 25.73955100188203
+        },
+        "biased_rbf": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 7.70482762470702
+        },
+        "huref": {
+          "auc": 0.9455909943714822,
+          "pauc": 0.7692776735459663,
+          "tpr_at_1pct_fpr": 0.7692307692307693,
+          "avg_abs_z": 7.862501459794616
+        },
+        "no_lap": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        },
+        "pro": {
+          "auc": 0.9906191369606003,
+          "pauc": 0.9230769230769232,
+          "tpr_at_1pct_fpr": 0.9230769230769231,
+          "avg_abs_z": 53.77247499012633
+        },
+        "max_lap_pro": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 61.21985574090698
+        },
+        "gated_pro_0.3": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 61.21985574090698
+        },
+        "huref_fold": {
+          "auc": 0.926829268292683,
+          "pauc": 0.75046904315197,
+          "tpr_at_1pct_fpr": 0.7238461538461538,
+          "avg_abs_z": 2.9945074101687754
+        },
+        "cascade_hfold": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 212.20519190493948
+        },
+        "awm16": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        },
+        "rbf": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 546.2351055273505
+        },
+        "spec": {
+          "auc": 0.9099437148217636,
+          "pauc": 0.4615384615384616,
+          "tpr_at_1pct_fpr": 0.46153846153846156,
+          "avg_abs_z": 1.5528175512301485
+        },
+        "embnorm": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "biased_cka": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "biased_rbf": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "huref": {
+          "false_accusation_rate": 0.3170731707317073,
+          "hard_negative_auc": 0.9134615384615384
+        },
+        "no_lap": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        },
+        "pro": {
+          "false_accusation_rate": 0.12195121951219512,
+          "hard_negative_auc": 0.9839743589743589
+        },
+        "max_lap_pro": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "gated_pro_0.3": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "huref_fold": {
+          "false_accusation_rate": 0.4146341463414634,
+          "hard_negative_auc": 0.907051282051282
+        },
+        "cascade_hfold": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "awm16": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        },
+        "rbf": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "spec": {
+          "false_accusation_rate": 0.1951219512195122,
+          "hard_negative_auc": 0.8461538461538461
+        },
+        "embnorm": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        }
+      }
+    },
+    "manipulation_robustness": {
+      "results": {
+        "awm": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.49477351916376305,
+          "rotation_detection_rate": 0.07142857142857142
+        },
+        "biased_cka": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.18815331010452963,
+          "rotation_detection_rate": 0.0
+        },
+        "biased_rbf": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.12020905923344948,
+          "rotation_detection_rate": 0.0
+        },
+        "huref": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9703832752613241,
+          "rotation_detection_rate": 0.8571428571428571
+        },
+        "no_lap": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        },
+        "pro": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.8118466898954704,
+          "rotation_detection_rate": 0.7142857142857143
+        },
+        "max_lap_pro": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.8118466898954704,
+          "rotation_detection_rate": 0.7142857142857143
+        },
+        "gated_pro_0.3": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.8118466898954704,
+          "rotation_detection_rate": 0.7142857142857143
+        },
+        "huref_fold": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9634146341463414,
+          "rotation_detection_rate": 0.8571428571428571
+        },
+        "cascade_hfold": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9634146341463414,
+          "rotation_detection_rate": 0.8571428571428571
+        },
+        "awm16": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        },
+        "rbf": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.13414634146341464,
+          "rotation_detection_rate": 0.0
+        },
+        "spec": {
+          "admissible_auc": 0.9939024390243902,
+          "admissible_detection_rate": 0.75,
+          "rotation_auc": 0.9494773519163763,
+          "rotation_detection_rate": 0.6428571428571429
+        },
+        "embnorm": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        }
+      }
+    }
+  }
+}
+
+scores written to /home/user/hardening/scores_test_seed2.json

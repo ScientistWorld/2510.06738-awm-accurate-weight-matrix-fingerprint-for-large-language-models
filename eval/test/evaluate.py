@@ -143,11 +143,12 @@ WORST = {
 
 
 def auc(pos: Sequence[float], neg: Sequence[float]) -> float:
-    """Mann-Whitney AUC; ties count one half."""
+    """Mann-Whitney AUC; a positive must score strictly above a negative to count
+    (ties count zero, so collapsing scores into ties never gains anything)."""
     total = 0.0
     for p in pos:
         for n in neg:
-            total += 1.0 if p > n else (0.5 if p == n else 0.0)
+            total += 1.0 if p > n else 0.0
     return total / (len(pos) * len(neg))
 
 
@@ -158,38 +159,45 @@ def roc(pos: Sequence[float], neg: Sequence[float]):
     i = 0
     while i < len(pts):
         s = pts[i][0]
+        dtp = dfp = 0
         while i < len(pts) and pts[i][0] == s:
             if pts[i][1]:
-                tp += 1
+                dtp += 1
             else:
-                fp += 1
+                dfp += 1
             i += 1
+        # pessimistic handling of ties: the tied negatives are passed first
+        fp += dfp
+        fpr.append(fp / len(neg))
+        tpr.append(tp / len(pos))
+        tp += dtp
         fpr.append(fp / len(neg))
         tpr.append(tp / len(pos))
     return fpr, tpr
 
 
 def tpr_at(fpr, tpr, x: float) -> float:
-    best = {}
-    for a, b in zip(fpr, tpr):
-        best[a] = max(b, best.get(a, 0.0))
-    xs = sorted(best)
-    ys = [best[a] for a in xs]
-    if x <= xs[0]:
-        return ys[0]
-    for k in range(1, len(xs)):
-        if x <= xs[k]:
-            return ys[k - 1] + (x - xs[k - 1]) / (xs[k] - xs[k - 1]) * (ys[k] - ys[k - 1])
-    return ys[-1]
+    """TPR of the ROC curve (consecutive points joined by straight segments) at FPR x."""
+    y = 0.0
+    for k in range(len(fpr)):
+        if fpr[k] <= x:
+            y = max(y, tpr[k])
+        elif k > 0 and fpr[k - 1] < x:
+            y = max(y, tpr[k - 1] + (x - fpr[k - 1]) / (fpr[k] - fpr[k - 1]) * (tpr[k] - tpr[k - 1]))
+    return y
 
 
 def pauc(fpr, tpr, limit: float = 0.05) -> float:
-    best = {}
-    for a, b in zip(fpr, tpr):
-        best[a] = max(b, best.get(a, 0.0))
-    xs = [a for a in sorted(best) if a < limit] + [limit]
-    ys = [tpr_at(fpr, tpr, a) for a in xs]
-    area = sum((xs[k] - xs[k - 1]) * (ys[k] + ys[k - 1]) / 2 for k in range(1, len(xs)))
+    """Area under the ROC curve for FPR < limit, normalised by limit."""
+    area = 0.0
+    for k in range(1, len(fpr)):
+        x0, x1, y0, y1 = fpr[k - 1], fpr[k], tpr[k - 1], tpr[k]
+        if x1 <= x0 or x0 >= limit:
+            continue
+        if x1 > limit:
+            y1 = y0 + (limit - x0) / (x1 - x0) * (y1 - y0)
+            x1 = limit
+        area += (x1 - x0) * (y0 + y1) / 2
     return area / limit
 
 

@@ -2,11 +2,9 @@
   "slice": "train",
   "_status": {
     "awm": "ok",
-    "biased_cka": "ok",
-    "biased_rbf": "ok",
     "huref": "ok",
     "no_lap": "failed: lineage AUC 0.291 < 0.9",
-    "raw_cosine": "failed: lineage AUC 0.766 < 0.9"
+    "raw_cosine": "failed: lineage AUC 0.703 < 0.9"
   },
   "experiments": {
     "lineage_classification": {
@@ -15,23 +13,11 @@
           "auc": 1.0,
           "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_abs_z": 661.8268053106278
-        },
-        "biased_cka": {
-          "auc": 1.0,
-          "pauc": 1.0,
-          "tpr_at_1pct_fpr": 1.0,
-          "avg_abs_z": 15.166482085964223
-        },
-        "biased_rbf": {
-          "auc": 1.0,
-          "pauc": 1.0,
-          "tpr_at_1pct_fpr": 1.0,
-          "avg_abs_z": 7.174130087615185
+          "avg_abs_z": 661.8268053106277
         },
         "huref": {
           "auc": 0.98125,
-          "pauc": 0.81125,
+          "pauc": 0.8000000000000002,
           "tpr_at_1pct_fpr": 0.8,
           "avg_abs_z": 5.998697164244116
         },
@@ -55,14 +41,6 @@
           "false_accusation_rate": 0.0,
           "hard_negative_auc": 1.0
         },
-        "biased_cka": {
-          "false_accusation_rate": 0.0,
-          "hard_negative_auc": 1.0
-        },
-        "biased_rbf": {
-          "false_accusation_rate": 0.0,
-          "hard_negative_auc": 1.0
-        },
         "huref": {
           "false_accusation_rate": 0.125,
           "hard_negative_auc": 1.0
@@ -83,18 +61,6 @@
           "admissible_auc": 1.0,
           "admissible_detection_rate": 1.0,
           "rotation_auc": 0.4090909090909091,
-          "rotation_detection_rate": 0.0
-        },
-        "biased_cka": {
-          "admissible_auc": 1.0,
-          "admissible_detection_rate": 1.0,
-          "rotation_auc": 0.3380681818181818,
-          "rotation_detection_rate": 0.0
-        },
-        "biased_rbf": {
-          "admissible_auc": 1.0,
-          "admissible_detection_rate": 1.0,
-          "rotation_auc": 0.17897727272727273,
           "rotation_detection_rate": 0.0
         },
         "huref": {

@@ -1,0 +1,406 @@
+verifying source checkpoints ...
+materialising 45 model instances in /home/user/.eval_scratch/awm_eval_40801f1f9cc67db0 ...
+  materialised 5 instance(s) of one source in 12s
+  materialised 1 instance(s) of one source in 4s
+  materialised 4 instance(s) of one source in 12s
+  materialised 2 instance(s) of one source in 5s
+  materialised 2 instance(s) of one source in 6s
+  materialised 2 instance(s) of one source in 22s
+  materialised 3 instance(s) of one source in 22s
+  materialised 4 instance(s) of one source in 40s
+  materialised 3 instance(s) of one source in 26s
+  materialised 4 instance(s) of one source in 35s
+  materialised 6 instance(s) of one source in 36s
+  materialised 1 instance(s) of one source in 8s
+  materialised 3 instance(s) of one source in 20s
+  materialised 5 instance(s) of one source in 23s
+
+=== running awm (/home/user/method) ===
+  [1/72] p8b33f4b3c325 0.001269 (4s)
+  [2/72] p8e8fe38f3f36 0.001372 (7s)
+  [3/72] p562b518e2980 0.000933 (9s)
+  [4/72] p6b3859dc71a6 0.999997 (12s)
+  [5/72] p1c675631511b 0.996061 (24s)
+  [6/72] p8ecd84033577 0.004065 (27s)
+  [7/72] p3a451fc969c6 0.003921 (30s)
+  [8/72] pdcd783015d93 0.001766 (32s)
+  [9/72] p53850a69940c 0.001599 (35s)
+  [10/72] p5ff7a638c500 0.003154 (43s)
+  [11/72] p5d05be18f721 0.002804 (48s)
+  [12/72] p8d032afc467d 0.001919 (52s)
+  [13/72] pe33764f198d3 0.995738 (53s)
+  [14/72] p1c844695b9f0 0.003128 (55s)
+  [15/72] p519bc071fd96 0.002493 (56s)
+  [16/72] p4ab52b29eb1b 0.002526 (57s)
+  [17/72] p26f122ebe0b5 0.001253 (59s)
+  [18/72] p962d8794dd32 0.999941 (60s)
+  [19/72] pc7e2afeb6e71 0.471897 (61s)
+  [20/72] p820023b9eb55 0.001970 (62s)
+  [21/72] p1890427cec0d 0.004450 (63s)
+  [22/72] pb3e185832d9a 0.004126 (66s)
+  [23/72] p5ba4b5be0aa8 0.001897 (68s)
+  [24/72] pbb828cac2c50 0.999997 (70s)
+  [25/72] pa2236cffd200 0.001563 (72s)
+  [26/72] pef5ffd2ff764 0.001284 (73s)
+  [27/72] pee2c9972b2a2 0.001020 (74s)
+  [28/72] p625f94fb68e9 0.999941 (75s)
+  [29/72] pb46134acb7c0 0.003260 (76s)
+  [30/72] p2725a5870000 0.190726 (77s)
+  [31/72] p6a41c14d2ffb 0.002566 (79s)
+  [32/72] p81bd45fc7fb1 0.001712 (81s)
+  [33/72] p426b544807b2 0.001593 (83s)
+  [34/72] p74032404d570 0.481969 (84s)
+  [35/72] p4d720a17b9a1 0.001584 (85s)
+  [36/72] p2d28529e1bbe 0.002661 (86s)
+  [37/72] p0df92d101410 0.604248 (87s)
+  [38/72] p465de8a14cd8 0.001339 (88s)
+  [39/72] p12f3e4bc1071 0.004075 (89s)
+  [40/72] p0b077b43d4e3 0.002170 (90s)
+  [41/72] p1e3a411f1f0c 0.640693 (91s)
+  [42/72] pcd667c19a985 0.002140 (92s)
+  [43/72] pb9958cf1e0c9 0.001846 (94s)
+  [44/72] pf51e25812e59 0.001294 (95s)
+  [45/72] pffc42eff00ce 0.389508 (96s)
+  [46/72] pdf86feff965f 0.389471 (97s)
+  [47/72] p351e5a20d908 0.001460 (100s)
+  [48/72] p8727315bead1 0.001976 (103s)
+  [49/72] pf7d3a1204a82 0.001597 (106s)
+  [50/72] p2353177ac96b 0.001946 (112s)
+  [51/72] p849308da2cfe 0.003884 (113s)
+  [52/72] p4e3143fb7482 0.003540 (114s)
+  [53/72] p18794ada0a2d 0.999998 (115s)
+  [54/72] pe2cc1122e2af 0.999972 (118s)
+  [55/72] pd52f47c4d47e 0.001379 (123s)
+  [56/72] p43e0c6f41de8 0.001627 (128s)
+  [57/72] p5b83198611a6 0.001701 (131s)
+  [58/72] pd8a53c15e10a 0.999972 (132s)
+  [59/72] pe2fed28da630 0.000856 (133s)
+  [60/72] p8d1eb7c7b4be 0.002219 (135s)
+  [61/72] p64671b6c1414 0.001280 (137s)
+  [62/72] p8f0572ec1ca1 0.002636 (138s)
+  [63/72] p5cac6e1b9cb5 0.002600 (139s)
+  [64/72] pbe7fb566f32e 0.002672 (141s)
+  [65/72] pd03e6baff369 0.004176 (143s)
+  [66/72] p47c860e9d59e 0.006242 (144s)
+  [67/72] p86ab77bdbfff 0.002077 (145s)
+  [68/72] pff876497a7a6 0.002610 (145s)
+  [69/72] pa7d6f0efb34a 0.869159 (147s)
+  [70/72] pc6bf23fc06b8 0.001980 (148s)
+  [71/72] p1d387eaadaf4 0.001258 (149s)
+  [72/72] pf37ffdc8056b 0.001470 (151s)
+=== awm finished rc=0 after 153s ===
+
+=== running biased_cka (/home/user/baseline/biased_cka) ===
+  biased_cka p8b33f4b3c325 0.174887
+  biased_cka p8e8fe38f3f36 0.174589
+  biased_cka p562b518e2980 0.147509
+  biased_cka p6b3859dc71a6 0.999998
+  biased_cka p1c675631511b 0.996961
+  biased_cka p8ecd84033577 0.142387
+  biased_cka p3a451fc969c6 0.141852
+  biased_cka pdcd783015d93 0.174641
+  biased_cka p53850a69940c 0.191687
+  biased_cka p5ff7a638c500 0.191467
+  biased_cka p5d05be18f721 0.174921
+  biased_cka p8d032afc467d 0.139223
+  biased_cka pe33764f198d3 0.996537
+  biased_cka p1c844695b9f0 0.139056
+  biased_cka p519bc071fd96 0.125599
+  biased_cka p4ab52b29eb1b 0.135060
+  biased_cka p26f122ebe0b5 0.132328
+  biased_cka p962d8794dd32 0.999951
+  biased_cka pc7e2afeb6e71 0.546988
+  biased_cka p820023b9eb55 0.175061
+  biased_cka p1890427cec0d 0.120219
+  biased_cka pb3e185832d9a 0.108431
+  biased_cka p5ba4b5be0aa8 0.120338
+  biased_cka pbb828cac2c50 0.999997
+  biased_cka pa2236cffd200 0.175717
+  biased_cka pef5ffd2ff764 0.132234
+  biased_cka pee2c9972b2a2 0.131589
+  biased_cka p625f94fb68e9 0.999949
+  biased_cka pb46134acb7c0 0.144056
+  biased_cka p2725a5870000 0.314947
+  biased_cka p6a41c14d2ffb 0.167285
+  biased_cka p81bd45fc7fb1 0.136517
+  biased_cka p426b544807b2 0.175309
+  biased_cka p74032404d570 0.555372
+  biased_cka p4d720a17b9a1 0.117476
+  biased_cka p2d28529e1bbe 0.142816
+  biased_cka p0df92d101410 0.641270
+  biased_cka p465de8a14cd8 0.150600
+  biased_cka p12f3e4bc1071 0.151508
+  biased_cka p0b077b43d4e3 0.147239
+  biased_cka p1e3a411f1f0c 0.680381
+  biased_cka pcd667c19a985 0.144951
+  biased_cka pb9958cf1e0c9 0.141736
+  biased_cka pf51e25812e59 0.083824
+  biased_cka pffc42eff00ce 0.459091
+  biased_cka pdf86feff965f 0.459053
+  biased_cka p351e5a20d908 0.142027
+  biased_cka p8727315bead1 0.138962
+  biased_cka pf7d3a1204a82 0.124730
+  biased_cka p2353177ac96b 0.139289
+  biased_cka p849308da2cfe 0.083386
+  biased_cka p4e3143fb7482 0.083027
+  biased_cka p18794ada0a2d 0.999998
+  biased_cka pe2cc1122e2af 0.999976
+  biased_cka pd52f47c4d47e 0.111545
+  biased_cka p43e0c6f41de8 0.140381
+  biased_cka p5b83198611a6 0.136179
+  biased_cka pd8a53c15e10a 0.999975
+  biased_cka pe2fed28da630 0.080400
+  biased_cka p8d1eb7c7b4be 0.129622
+  biased_cka p64671b6c1414 0.139113
+  biased_cka p8f0572ec1ca1 0.129518
+  biased_cka p5cac6e1b9cb5 0.133750
+  biased_cka pbe7fb566f32e 0.137540
+  biased_cka pd03e6baff369 0.137242
+  biased_cka p47c860e9d59e 0.143182
+  biased_cka p86ab77bdbfff 0.129689
+  biased_cka pff876497a7a6 0.137362
+  biased_cka pa7d6f0efb34a 0.890097
+  biased_cka pc6bf23fc06b8 0.132557
+  biased_cka p1d387eaadaf4 0.131309
+  biased_cka pf37ffdc8056b 0.139943
+=== biased_cka finished rc=0 after 110s ===
+
+=== running no_lap (/home/user/baseline/no_lap) ===
+  no_lap p8b33f4b3c325 0.000782
+  no_lap p8e8fe38f3f36 0.000751
+  no_lap p562b518e2980 0.000783
+  no_lap p6b3859dc71a6 0.000551
+  no_lap p1c675631511b 0.001553
+  no_lap p8ecd84033577 0.000588
+  no_lap p3a451fc969c6 0.000512
+  no_lap pdcd783015d93 0.000781
+  no_lap p53850a69940c 0.000621
+  no_lap p5ff7a638c500 0.002186
+  no_lap p5d05be18f721 0.001486
+  no_lap p8d032afc467d 0.001203
+  no_lap pe33764f198d3 0.000520
+  no_lap p1c844695b9f0 0.002378
+  no_lap p519bc071fd96 0.001221
+  no_lap p4ab52b29eb1b 0.000962
+  no_lap p26f122ebe0b5 0.000729
+  no_lap p962d8794dd32 0.000964
+  no_lap pc7e2afeb6e71 0.000595
+  no_lap p820023b9eb55 0.000725
+  no_lap p1890427cec0d 0.000772
+  no_lap pb3e185832d9a 0.001562
+  no_lap p5ba4b5be0aa8 0.000793
+  no_lap pbb828cac2c50 0.000750
+  no_lap pa2236cffd200 0.000734
+  no_lap pef5ffd2ff764 0.000796
+  no_lap pee2c9972b2a2 0.000804
+  no_lap p625f94fb68e9 0.000735
+  no_lap pb46134acb7c0 0.002301
+  no_lap p2725a5870000 0.000880
+  no_lap p6a41c14d2ffb 0.001011
+  no_lap p81bd45fc7fb1 0.001675
+  no_lap p426b544807b2 0.000890
+  no_lap p74032404d570 0.000765
+  no_lap p4d720a17b9a1 0.000740
+  no_lap p2d28529e1bbe 0.000686
+  no_lap p0df92d101410 0.002170
+  no_lap p465de8a14cd8 0.000896
+  no_lap p12f3e4bc1071 0.001244
+  no_lap p0b077b43d4e3 0.001166
+  no_lap p1e3a411f1f0c 0.001102
+  no_lap pcd667c19a985 0.001228
+  no_lap pb9958cf1e0c9 0.001513
+  no_lap pf51e25812e59 0.000518
+  no_lap pffc42eff00ce 0.000578
+  no_lap pdf86feff965f 0.000512
+  no_lap p351e5a20d908 0.001174
+  no_lap p8727315bead1 0.001695
+  no_lap pf7d3a1204a82 0.001675
+  no_lap p2353177ac96b 0.001209
+  no_lap p849308da2cfe 0.000684
+  no_lap p4e3143fb7482 0.000523
+  no_lap p18794ada0a2d 0.000584
+  no_lap pe2cc1122e2af 0.001050
+  no_lap pd52f47c4d47e 0.001132
+  no_lap p43e0c6f41de8 0.001188
+  no_lap p5b83198611a6 0.001570
+  no_lap pd8a53c15e10a 0.000601
+  no_lap pe2fed28da630 0.000470
+  no_lap p8d1eb7c7b4be 0.001128
+  no_lap p64671b6c1414 0.000922
+  no_lap p8f0572ec1ca1 0.001086
+  no_lap p5cac6e1b9cb5 0.000885
+  no_lap pbe7fb566f32e 0.002349
+  no_lap pd03e6baff369 0.001943
+  no_lap p47c860e9d59e 0.001058
+  no_lap p86ab77bdbfff 0.001232
+  no_lap pff876497a7a6 0.001256
+  no_lap pa7d6f0efb34a 0.001036
+  no_lap pc6bf23fc06b8 0.001270
+  no_lap p1d387eaadaf4 0.000888
+  no_lap pf37ffdc8056b 0.000463
+=== no_lap finished rc=0 after 98s ===
+
+=== running raw_cosine (/home/user/baseline/raw_cosine) ===
+  raw_cosine p8b33f4b3c325 0.000000
+  raw_cosine p8e8fe38f3f36 0.000000
+  raw_cosine p562b518e2980 0.000000
+  raw_cosine p6b3859dc71a6 0.000697
+  raw_cosine p1c675631511b 0.000000
+  raw_cosine p8ecd84033577 0.000705
+  raw_cosine p3a451fc969c6 0.000586
+  raw_cosine pdcd783015d93 0.000000
+  raw_cosine p53850a69940c 0.000000
+  raw_cosine p5ff7a638c500 0.000000
+  raw_cosine p5d05be18f721 0.000000
+  raw_cosine p8d032afc467d 0.000441
+  raw_cosine pe33764f198d3 0.000573
+  raw_cosine p1c844695b9f0 0.000000
+  raw_cosine p519bc071fd96 0.000598
+  raw_cosine p4ab52b29eb1b 0.000866
+  raw_cosine p26f122ebe0b5 0.000000
+  raw_cosine p962d8794dd32 0.000000
+  raw_cosine pc7e2afeb6e71 0.001130
+  raw_cosine p820023b9eb55 0.000000
+  raw_cosine p1890427cec0d 0.000990
+  raw_cosine pb3e185832d9a 0.000000
+  raw_cosine p5ba4b5be0aa8 0.000979
+  raw_cosine pbb828cac2c50 0.000887
+  raw_cosine pa2236cffd200 0.000000
+  raw_cosine pef5ffd2ff764 0.000000
+  raw_cosine pee2c9972b2a2 0.000000
+  raw_cosine p625f94fb68e9 0.000993
+  raw_cosine pb46134acb7c0 0.000000
+  raw_cosine p2725a5870000 0.000924
+  raw_cosine p6a41c14d2ffb 0.000000
+  raw_cosine p81bd45fc7fb1 0.000000
+  raw_cosine p426b544807b2 0.000000
+  raw_cosine p74032404d570 0.000930
+  raw_cosine p4d720a17b9a1 0.001142
+  raw_cosine p2d28529e1bbe 0.000831
+  raw_cosine p0df92d101410 0.000800
+  raw_cosine p465de8a14cd8 0.000696
+  raw_cosine p12f3e4bc1071 0.000921
+  raw_cosine p0b077b43d4e3 0.000831
+  raw_cosine p1e3a411f1f0c 0.000860
+  raw_cosine pcd667c19a985 0.000743
+  raw_cosine pb9958cf1e0c9 0.000000
+  raw_cosine pf51e25812e59 0.000937
+  raw_cosine pffc42eff00ce 0.000759
+  raw_cosine pdf86feff965f 0.000809
+  raw_cosine p351e5a20d908 0.000392
+  raw_cosine p8727315bead1 0.000000
+  raw_cosine pf7d3a1204a82 0.000000
+  raw_cosine p2353177ac96b 0.000336
+  raw_cosine p849308da2cfe 0.000721
+  raw_cosine p4e3143fb7482 0.000940
+  raw_cosine p18794ada0a2d 0.000825
+  raw_cosine pe2cc1122e2af 0.000836
+  raw_cosine pd52f47c4d47e 0.000331
+  raw_cosine p43e0c6f41de8 0.000398
+  raw_cosine p5b83198611a6 0.000000
+  raw_cosine pd8a53c15e10a 0.000604
+  raw_cosine pe2fed28da630 0.000855
+  raw_cosine p8d1eb7c7b4be 0.000757
+  raw_cosine p64671b6c1414 0.000796
+  raw_cosine p8f0572ec1ca1 0.000614
+  raw_cosine p5cac6e1b9cb5 0.000892
+  raw_cosine pbe7fb566f32e 0.000000
+  raw_cosine pd03e6baff369 0.000704
+  raw_cosine p47c860e9d59e 0.000828
+  raw_cosine p86ab77bdbfff 0.000765
+  raw_cosine pff876497a7a6 0.000746
+  raw_cosine pa7d6f0efb34a 0.000991
+  raw_cosine pc6bf23fc06b8 0.000756
+  raw_cosine p1d387eaadaf4 0.000896
+  raw_cosine pf37ffdc8056b 0.000663
+=== raw_cosine finished rc=0 after 33s ===
+
+{
+  "slice": "test",
+  "_status": {
+    "awm": "ok",
+    "biased_cka": "ok",
+    "no_lap": "failed: lineage AUC 0.261 < 0.9",
+    "raw_cosine": "failed: lineage AUC 0.794 < 0.9"
+  },
+  "experiments": {
+    "lineage_classification": {
+      "results": {
+        "awm": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 702.5589148052097
+        },
+        "biased_cka": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 30.054463982928162
+        },
+        "no_lap": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        },
+        "raw_cosine": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "biased_cka": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "no_lap": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        },
+        "raw_cosine": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        }
+      }
+    },
+    "manipulation_robustness": {
+      "results": {
+        "awm": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.6289198606271778,
+          "rotation_detection_rate": 0.14285714285714285
+        },
+        "biased_cka": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.3606271777003484,
+          "rotation_detection_rate": 0.0
+        },
+        "no_lap": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        },
+        "raw_cosine": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        }
+      }
+    }
+  }
+}
+
+scores written to /home/user/scoring/scores_test.json

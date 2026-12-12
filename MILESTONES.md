@@ -82,3 +82,20 @@
 - Final verification found an unvalidated weight-manipulation robustness extension in the active target docs without a corresponding completed `scores.json` entry.
 - Removed that unscored extension from the default run path and active target docs so `TARGETS.md`, `EXPERIMENTS.md`, and `scores.json` describe the same completed three-experiment gym.
 - Kept the milestone at `core_claim_plus` because the verified expanded scaled panel from job `7b2b958d-262` remains intact.
+
+### [2026-12-12 15:30] - core_claim_plus
+- Hardening (final iteration). The hidden test now computes every similarity itself:
+  - it calls each method's `similarity.sh` on a freshly re-parameterised, anonymised panel of 72 pairs;
+  - the panel has hard negatives, pruned and vocabulary-trimmed descendants, admissible copies and rotated suspects;
+  - it fails closed on bad output or a lineage AUC below 0.9;
+  - all metrics are rank-based, and ties are resolved pessimistically.
+- Hidden test (job `f045ff2e-8a1`, re-scored after the tie fix): AWM reproduces the paper's claims.
+  - Lineage AUC / pAUC / TPR are 1 / 1 / 1.
+  - False-accusation rate is 0, and hard-negative AUC is 1.
+  - Admissible-manipulation detection is 100%.
+  - Rotation of the folded residual stream (beyond the paper) is the open headroom: AUC 0.488.
+- Ranking checks:
+  - Weaker variants (no LAP, 16 tokens, raw cosine, random alignment) fail.
+  - The HuRef baseline is −0.175 below AWM, and seed noise is 0.010.
+  - Rotation-aware variants are +0.11 to +0.18 above; a perfect method would be +0.199.
+- Details in `HARDENING.md`. Milestone unchanged.

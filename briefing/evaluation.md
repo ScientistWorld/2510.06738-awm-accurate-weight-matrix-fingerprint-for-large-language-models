@@ -45,9 +45,11 @@ All metrics depend only on the ranking of the scores, except `avg_abs_z`,
 which is reported for context with coefficient 0.
 
 **lineage_classification** (lineage pairs vs all negatives)
-- `auc`: ROC AUC (ties count one half).
+- `auc`: ROC AUC. A related pair must score strictly above an unrelated pair
+  to count; ties count zero. All ROC-based metrics treat ties pessimistically.
 - `pauc`: ROC area for FPR < 0.05, normalised by 0.05.
-- `tpr_at_1pct_fpr`: TPR at 1% FPR (ROC interpolation).
+- `tpr_at_1pct_fpr`: TPR at 1% FPR, read off the ROC curve (consecutive ROC
+  points joined by straight segments; ties pessimistic).
 - `avg_abs_z`: mean |z| of lineage scores against the negative distribution (context only).
 
 **false_positive_risk**
@@ -79,3 +81,9 @@ A method that fails the basic task therefore never outranks one that solves it.
 The rank is the coefficient-weighted improvement over the reference in each
 metric's `higher_is_better` direction, normalised by spread, and weighted per
 experiment as given in `scoring/reference.json`.
+
+Experiment weights: lineage_classification 0.45, false_positive_risk 0.40,
+manipulation_robustness 0.15. Within manipulation_robustness the rotation
+metrics have coefficient 1 and the admissible metrics 0.5. `avg_abs_z` has
+coefficient 0. Because every metric is rank-based, a monotone recalibration
+of the scores changes nothing.

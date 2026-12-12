@@ -1,73 +1,185 @@
 {
-  "_notes": "Paper: AWM (arXiv 2510.06738). Paper numbers are kept as reported. Rank metrics (AUC, pAUC, TPR, detection rates, false-accusation rate) are scale-free and listed directly; numbers that depend on the paper's panel scale (|Z|, mean similarities) are under keys starting with '_'. Setup scaled: the paper uses 60 positive and 90 negative pairs of 7B-13B models; this gym uses public 0.16B-2B checkpoints (train panel 56 pairs, hidden test 72 pairs), every model re-parameterised and anonymised. Rows named paper_* are the paper's competing methods on the paper's panel; the gym's own baselines (raw_cosine, no_lap, biased_cka, biased_rbf, huref) are not reported by the paper and carry no numbers here. Rotation metrics are outside the paper (see manipulation_robustness.notes).",
+  "_notes": "Paper: AWM (arXiv 2510.06738). Paper numbers are kept as reported. Rank metrics (AUC, pAUC, TPR, detection rates, false-accusation rate) are scale-free and listed directly; numbers that depend on the paper's panel scale (|Z|, mean similarities) are under keys starting with '_'. Setup scaled: the paper uses 60 positive and 90 negative pairs of 7B-13B models; this gym uses public 0.16B-2B checkpoints (train panel 56 pairs, hidden test 72 pairs), every model re-parameterised and anonymised. Rows named paper_* are the paper's competing methods on the paper's panel; the gym's own baselines (raw_cosine, no_lap, huref) are not reported by the paper and carry no numbers here. Rotation metrics are outside the paper (see manipulation_robustness.notes). Weights: lineage classification 0.45 and false-positive risk 0.40 carry the paper's headline claim (perfect separation of the 150 pairs with near-zero similarity for independent models); manipulation robustness 0.15 because only its admissible part is a paper experiment (Table 6) and the rotation part is a hardening extension.",
   "experiments": {
     "lineage_classification": {
       "description": "Real descendants (instruction/chat tuning, continued pretraining on code/math, longer pretraining, plus pruned and vocabulary-trimmed descendants) vs all unrelated pairs. Paper Table 3, column 'All'.",
-      "weight": 0.4,
+      "weight": 0.45,
       "primary_metric": "pauc",
       "metrics": {
-        "auc": {"higher_is_better": true, "coefficient": 1.0, "description": "ROC AUC of lineage pairs vs all negatives (ties count one half)."},
-        "pauc": {"higher_is_better": true, "coefficient": 1.0, "description": "ROC area for FPR < 0.05, normalised by 0.05."},
-        "tpr_at_1pct_fpr": {"higher_is_better": true, "coefficient": 1.0, "description": "True positive rate at 1% false positive rate (ROC interpolation)."},
-        "avg_abs_z": {"higher_is_better": true, "coefficient": 0.0, "description": "Mean |z| of lineage scores against the negative distribution. Context only: a monotone rescaling of the scores can inflate it."}
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC AUC of lineage pairs vs all negatives (a tie between a lineage pair and a negative counts zero)."
+        },
+        "pauc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC area for FPR < 0.05, normalised by 0.05 (ties resolved pessimistically)."
+        },
+        "tpr_at_1pct_fpr": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "True positive rate at 1% false positive rate, read off the ROC curve (ties resolved pessimistically)."
+        },
+        "avg_abs_z": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean |z| of lineage scores against the negative distribution. Context only: a monotone rescaling of the scores can inflate it."
+        }
       },
       "results": {
-        "awm": {"type": "proposed", "auc": 1.0, "pauc": 1.0, "tpr_at_1pct_fpr": 1.0},
-        "paper_huref": {"type": "baseline", "auc": 0.957, "pauc": 0.906, "tpr_at_1pct_fpr": 0.867},
-        "paper_reef": {"type": "baseline", "auc": 0.778, "pauc": 0.362, "tpr_at_1pct_fpr": 0.300},
-        "paper_intrinsic_fingerprint": {"type": "baseline", "auc": 0.957, "pauc": 0.770, "tpr_at_1pct_fpr": 0.750},
-        "paper_pcs": {"type": "baseline", "auc": 0.860, "pauc": 0.472, "tpr_at_1pct_fpr": 0.433},
-        "raw_cosine": {"type": "baseline"},
-        "no_lap": {"type": "baseline"},
-        "biased_cka": {"type": "baseline"},
-        "biased_rbf": {"type": "baseline"},
-        "huref": {"type": "baseline"}
+        "awm": {
+          "type": "proposed",
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0
+        },
+        "paper_huref": {
+          "type": "baseline",
+          "auc": 0.957,
+          "pauc": 0.906,
+          "tpr_at_1pct_fpr": 0.867
+        },
+        "paper_reef": {
+          "type": "baseline",
+          "auc": 0.778,
+          "pauc": 0.362,
+          "tpr_at_1pct_fpr": 0.3
+        },
+        "paper_intrinsic_fingerprint": {
+          "type": "baseline",
+          "auc": 0.957,
+          "pauc": 0.77,
+          "tpr_at_1pct_fpr": 0.75
+        },
+        "paper_pcs": {
+          "type": "baseline",
+          "auc": 0.86,
+          "pauc": 0.472,
+          "tpr_at_1pct_fpr": 0.433
+        },
+        "raw_cosine": {
+          "type": "baseline"
+        },
+        "no_lap": {
+          "type": "baseline"
+        },
+        "huref": {
+          "type": "baseline"
+        }
       },
       "_paper_scale": {
-        "avg_abs_z_table3_all": {"awm": 302.936, "huref": 28.142, "reef": 1.285, "intrinsic_fingerprint": 1.392, "pcs": 57.457},
-        "avg_abs_z_table4_mean_over_categories": {"awm_linear_unbiased": 304.706, "awm_linear_biased": 15.744, "awm_rbf_unbiased": 450.639, "awm_rbf_biased": 9.951}
+        "avg_abs_z_table3_all": {
+          "awm": 302.936,
+          "huref": 28.142,
+          "reef": 1.285,
+          "intrinsic_fingerprint": 1.392,
+          "pcs": 57.457
+        },
+        "avg_abs_z_table4_mean_over_categories": {
+          "awm_linear_unbiased": 304.706,
+          "awm_linear_biased": 15.744,
+          "awm_rbf_unbiased": 450.639,
+          "awm_rbf_biased": 9.951
+        }
       },
       "notes": "The gym's huref baseline implements only HuRef's attention invariant (E W_Q W_K^T E^T over shared tokens, raw weights), not the full HuRef pipeline, so the paper_huref row is context rather than a target for it."
     },
     "false_positive_risk": {
       "description": "False-accusation risk on unrelated pairs, including hard negatives (same tokenizer; same architecture, data and tokenizer with a different seed). The paper's perfect AUC over 90 independent pairs implies no unrelated pair at or above the weakest related pair.",
-      "weight": 0.3,
+      "weight": 0.4,
       "primary_metric": "false_accusation_rate",
       "metrics": {
-        "false_accusation_rate": {"higher_is_better": false, "coefficient": 1.0, "description": "Fraction of unrelated pairs scoring at or above the weakest lineage pair (innocent models accused at the threshold that catches every real descendant)."},
-        "hard_negative_auc": {"higher_is_better": true, "coefficient": 1.0, "description": "ROC AUC of lineage pairs vs the hard negatives only."}
+        "false_accusation_rate": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Fraction of unrelated pairs scoring at or above the weakest lineage pair (innocent models accused at the threshold that catches every real descendant)."
+        },
+        "hard_negative_auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC AUC of lineage pairs vs the hard negatives only."
+        }
       },
       "results": {
-        "awm": {"type": "proposed", "false_accusation_rate": 0.0, "hard_negative_auc": 1.0},
-        "raw_cosine": {"type": "baseline"},
-        "no_lap": {"type": "baseline"},
-        "biased_cka": {"type": "baseline"},
-        "biased_rbf": {"type": "baseline"},
-        "huref": {"type": "baseline"}
+        "awm": {
+          "type": "proposed",
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "raw_cosine": {
+          "type": "baseline"
+        },
+        "no_lap": {
+          "type": "baseline"
+        },
+        "huref": {
+          "type": "baseline"
+        }
       },
       "_paper_scale": {
-        "mean_negative_similarity_percent": {"awm_7b": 0.49, "awm_13b": 0.26, "huref_7b": 3.56, "huref_13b": 2.17, "reef_7b": 42.47, "reef_13b": 47.44},
-        "max_negative_similarity_percent": {"awm_7b": 1.5, "awm_13b": 0.8, "huref_7b": 8.0, "huref_13b": 5.0, "reef_7b": 95.0, "reef_13b": 98.0}
+        "mean_negative_similarity_percent": {
+          "awm_7b": 0.49,
+          "awm_13b": 0.26,
+          "huref_7b": 3.56,
+          "huref_13b": 2.17,
+          "reef_7b": 42.47,
+          "reef_13b": 47.44
+        },
+        "max_negative_similarity_percent": {
+          "awm_7b": 1.5,
+          "awm_13b": 0.8,
+          "huref_7b": 8.0,
+          "huref_13b": 5.0,
+          "reef_7b": 95.0,
+          "reef_13b": 98.0
+        }
       },
       "notes": "awm values are implied by the paper's AUC = 1.0 over its 90 independent pairs (Table 3) and its near-zero independent-pair similarities (Table 1)."
     },
     "manipulation_robustness": {
       "description": "Detection of related models after function-preserving weight changes: re-parameterised copies (the manipulations of paper Section 4 / Table 6) and, beyond the paper, rotation of the whole hidden state after folding the normalisation layers (some also width-pruned or vocabulary-trimmed).",
-      "weight": 0.3,
+      "weight": 0.15,
       "primary_metric": "rotation_auc",
       "metrics": {
-        "admissible_auc": {"higher_is_better": true, "coefficient": 0.5, "description": "ROC AUC of re-parameterised copies vs all negatives."},
-        "admissible_detection_rate": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of re-parameterised copies scoring above every negative."},
-        "rotation_auc": {"higher_is_better": true, "coefficient": 1.0, "description": "ROC AUC of rotated related suspects vs all negatives."},
-        "rotation_detection_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of rotated related suspects scoring above every negative."}
+        "admissible_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "ROC AUC of re-parameterised copies vs all negatives."
+        },
+        "admissible_detection_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of re-parameterised copies scoring above every negative."
+        },
+        "rotation_auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC AUC of rotated related suspects vs all negatives."
+        },
+        "rotation_detection_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of rotated related suspects scoring above every negative."
+        }
       },
       "results": {
-        "awm": {"type": "proposed", "admissible_auc": 1.0, "admissible_detection_rate": 1.0, "rotation_auc": 0.665, "rotation_detection_rate": 0.0},
-        "raw_cosine": {"type": "baseline"},
-        "no_lap": {"type": "baseline"},
-        "biased_cka": {"type": "baseline"},
-        "biased_rbf": {"type": "baseline"},
-        "huref": {"type": "baseline"}
+        "awm": {
+          "type": "proposed",
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.409,
+          "rotation_detection_rate": 0.0
+        },
+        "raw_cosine": {
+          "type": "baseline"
+        },
+        "no_lap": {
+          "type": "baseline"
+        },
+        "huref": {
+          "type": "baseline"
+        }
       },
       "notes": "admissible_* for awm: paper Table 6 (100% detection under permutation, sign, constant scaling and RoPE-compatible orthogonal transforms on five 7-8B models). rotation_* are not reported by the paper, which argues (Appendix B) that orthogonal transforms of the hidden state cannot pass through RMSNorm; they can once the norm weights are folded into the adjacent layers. The awm rotation values here are this reproduction's train-panel measurement, not paper numbers."
     }
