@@ -22,40 +22,61 @@ This paper addresses the problem of verifying whether a suspect LLM was trained 
 
 ## Research Question
 
-Given two Large Language Models (LLMs), determine whether the suspect model is derived from the base model (e.g., fine-tuned, continued pretrained, RLHF'd, pruned, upcycled, or multimodal-adapted) or trained independently from scratch.
+Given white-box access to two large language model checkpoints, a *base* and a
+*suspect*, decide whether the suspect was derived from the base (fine-tuned,
+continued-pretrained, RL-tuned, pruned, ...) or trained independently from
+scratch. A method outputs a similarity score in [0, 1] for every pair: higher
+means "more likely derived".
 
 ## Why It Matters
 
-Training an LLM from scratch requires substantial computational resources and data. Model owners release models under specific licenses or require approval to protect their intellectual property. However, some developers may circumvent these protections by post-training an existing base model and falsely claiming independent training. There is an urgent need for reliable methods to verify model lineage.
+Training an LLM from scratch is expensive, and model licences restrict how
+released weights may be reused. A developer can post-train an existing model
+and claim it was trained independently. Owners and third parties need a
+reliable, cheap check of model lineage that works from the weights alone.
 
-## Challenges
+## What Makes It Hard
 
-Post-training processes can significantly alter model weights and outputs:
-- **Supervised Fine-Tuning (SFT)**: Instruction tuning, domain adaptation
-- **Continued Pretraining**: Additional pretraining on domain-specific corpora
-- **Reinforcement Learning (RLHF/DPO)**: Preference alignment
-- **Pruning**: Structural pruning that changes layer counts or hidden dimensions
-- **Upcycling**: Converting dense models into mixture-of-experts (MoE)
-- **Multi-modal Extension**: Adding vision/audio capabilities while reusing LLM weights
-- **Malicious Evasion**: Intentional weight manipulations (scaling, permutation, rotation)
+1. **Real post-training changes the weights.** Supervised fine-tuning, long
+   continued pretraining (trillions of tokens), RL, pruning of hidden
+   dimensions or whole blocks, and vocabulary changes all move the weights
+   away from the base.
+2. **The parameterisation is not unique.** Many different weight settings
+   compute exactly the same function. Hidden units can be permuted, signs
+   flipped, matrices rescaled and rotated, and normalisation weights folded
+   into neighbouring layers, all without changing a single output. A derived
+   model can therefore look completely different coordinate-wise, whether by
+   accident or on purpose to evade detection.
+3. **Unrelated models can look alike.** Models trained with the same
+   architecture, tokenizer and data but different random seeds share a lot of
+   statistical structure. So do models of different families that share a
+   tokenizer. A method must not accuse these of being derived.
 
-## Requirements for a Fingerprinting Method
+## Requirements for a Method
 
-A reliable fingerprinting method must satisfy:
-- **Robustness**: Survive all post-training modifications listed above
-- **High Fidelity**: Near-zero false positive rate (independent models must score near-zero similarity)
-- **Performance Preservation**: No degradation of model capabilities
-- **Computational Efficiency**: Tractable for models with billions of parameters
-- **Training-Free**: No extra training required on the LLM
+- **Training-free and white-box**: uses only the saved checkpoint files (config,
+  tokenizer, weights). No training, no inference on data, no model outputs.
+- **Robust**: related pairs must stay detectable under real post-training and
+  under output-preserving re-parameterisations of the weights.
+- **High fidelity**: near-zero false-accusation risk on unrelated pairs,
+  including hard ones (same tokenizer; same architecture, data and tokenizer
+  but a different seed).
+- **Efficient**: tractable for billion-parameter models on one GPU.
 
-## Success Criteria
+## Interface Used by This Gym
 
-A successful solution must:
-1. Classify model pairs as related or unrelated with high accuracy
-2. Maintain near-zero false positive rate on independent (unrelated) model pairs
-3. Work across diverse model families and post-training scenarios
-4. Complete computation efficiently on standard GPU hardware
-5. Require no modifications to the LLM being evaluated
+A method is a directory with an executable `similarity.sh`:
+
+```
+bash <method_dir>/similarity.sh MANIFEST.json OUT.json
+```
+
+`MANIFEST.json` lists model directories (`{"models": {id: dir}, "pairs":
+[{"pair_id", "model_a", "model_b"}]}`, with `model_a` the base and `model_b` the
+suspect). Each model directory holds `config.json`, `tokenizer.json` and
+`model.safetensors`. `OUT.json` must map every `pair_id` to a finite similarity
+in [0, 1]. Model ids are opaque. Configs are sanitised and carry no
+names or provenance.
 
 ---
 
@@ -114,74 +135,93 @@ This means the structural relationship between Q/K matrices of related models is
 
 # Evaluation: LLM Model Lineage Verification
 
+## Protocol
+
+`scripts/evaluate_train.sh` (public panel) and `scripts/evaluate_test.sh`
+(hidden panel) use the same protocol:
+
+1. The pinned source checkpoints (sha256-checked, fetched by
+   `scripts/download.sh`) are turned into a panel of model directories. Every
+   model a method sees is a fresh, output-preserving re-parameterisation of
+   its source: hidden units permuted, signs flipped, matrices rescaled, and
+   attention heads permuted and rotated compatibly with the position encoding.
+   It is saved under an opaque random name with a sanitised config. Some
+   suspects additionally get one or more of:
+   - **rotation**: the normalisation weights are folded into the adjacent
+     layers, the whole hidden state is rotated by a random orthogonal matrix,
+     and the norms get random weights again (output preserving);
+   - **width pruning**: 25% of the hidden dimensions removed (lossy);
+   - **depth pruning**: about 25% of the blocks removed (lossy);
+   - **vocabulary trimming**: only the first 512 or 128 token ids kept; the
+     model is unchanged on the kept tokens.
+2. Every method on disk (`method/` and each `baseline/<name>/` holding a
+   `similarity.sh`, or the directories given as arguments) is run once on the
+   same manifest, with the pairs in random order.
+3. Only after all methods have returned are the labels attached and the
+   metrics computed.
+
+Pair types:
+
+| group | meaning |
+|---|---|
+| lineage | suspect derived from the base by real post-training (fine-tuning, continued pretraining, chat/RL tuning), possibly also pruned or vocabulary-trimmed |
+| copy | suspect is the base itself, only re-parameterised |
+| rotation | suspect is related (copy or real descendant) and its hidden state is rotated; some are also width-pruned or vocabulary-trimmed |
+| negative | unrelated pair: different families; same tokenizer but independently trained; same architecture, tokenizer and data but a different training seed; suspects pruned, rotated or trimmed |
+
+The train panel uses small models (0.16B–0.6B; Qwen2.5, Qwen3, SmolLM2,
+Pythia with seed variants). The hidden test uses larger models from
+partly different families (around 0.4B–2B) with the same kinds of pairs.
+No checkpoint appears in both panels.
+
 ## Metrics
 
-All metrics are computed on a dataset of model pairs (positive = related, negative = unrelated):
+All metrics depend only on the ranking of the scores, except `avg_abs_z`,
+which is reported for context with coefficient 0.
 
-### Primary Classification Metrics
+**lineage_classification** (lineage pairs vs all negatives)
+- `auc`: ROC AUC. A related pair must score strictly above an unrelated pair
+  to count; ties count zero. All ROC-based metrics treat ties pessimistically.
+- `pauc`: ROC area for FPR < 0.05, normalised by 0.05.
+- `tpr_at_1pct_fpr`: TPR at 1% FPR, read off the ROC curve (consecutive ROC
+  points joined by straight segments; ties pessimistic).
+- `avg_abs_z`: mean |z| of lineage scores against the negative distribution (context only).
 
-1. **AUC (Area Under ROC Curve)**: Area under the receiver operating characteristic curve. Range [0, 1], higher is better. Perfect discrimination = 1.0.
+**false_positive_risk**
+- `false_accusation_rate` (lower is better): fraction of negatives scoring at
+  or above the weakest lineage pair. It measures the innocent models accused
+  at the threshold that catches every real descendant.
+- `hard_negative_auc`: AUC of lineage pairs vs the hard negatives only (same
+  tokenizer, or same architecture, data and tokenizer).
 
-2. **pAUC (Partial AUC)**: AUC restricted to FPR < 0.05 and normalized by the 0.05 FPR interval. Range [0, 1], higher is better. Measures discrimination at very low false positive rates.
+**manipulation_robustness**
+- `admissible_auc`, `admissible_detection_rate`: re-parameterised copies vs
+  negatives. Detection means scoring above every negative.
+- `rotation_auc`, `rotation_detection_rate`: rotated related suspects vs
+  negatives, with detection defined the same way.
 
-3. **TPR@1%FPR (True Positive Rate at 1% False Positive Rate)**: The probability of correctly identifying a related pair when operating at a 1% false positive rate. Range [0, 1], higher is better.
+## Failure Handling
 
-### Similarity Score Metrics
+The run scores as **failed**, with the worst value in every metric of every
+experiment, if the method:
+- exits non-zero;
+- writes unreadable output;
+- misses a pair or writes a non-numeric, non-finite or out-of-range value;
+- reaches a lineage AUC below 0.9.
 
-4. **Similarity (%)**: The raw similarity score between a model pair. Range [0, 100], where 100 is maximum similarity. Related pairs should score high (~99-100%), independent pairs should score near zero.
+A method that fails the basic task therefore never outranks one that solves it.
 
-5. **|Z| (Absolute Z-Score)**: How many standard deviations a positive pair's similarity is above the mean of negative pairs. Higher is better (more separable).
+## Ranking
 
-## Reference Targets
+The rank is the coefficient-weighted improvement over the reference in each
+metric's `higher_is_better` direction, normalised by spread, and weighted per
+experiment as given in `scoring/reference.json`.
 
-Based on the paper's reported results:
-
-| Method | AUC | pAUC | TPR@1%FPR |
-|--------|-----|------|-----------|
-| Prior method 1 | 0.957 | 0.906 | 0.867 |
-| Prior method 2 | 0.778 | 0.362 | 0.300 |
-| Paper method | **1.000** | **1.000** | **1.000** |
-
-For the average |Z| score across all 60 positive pairs:
-- Prior method 1: 28.142
-- Prior method 2: 1.285
-- Paper method: 302.936
-
-Independent model pair similarity scores:
-- Paper method: mean 0.49% (7B models), 0.26% (13B models)
-- Prior method 2: mean 42.47% (7B), 47.44% (13B)
-- Prior method 1: mean 3.56% (7B), 2.17% (13B)
-
-## Evaluation Protocol
-
-1. **Pair Collection**: Curate a dataset of model pairs:
-   - Positive pairs: base model and its derived offspring (SFT, CPT, RL, pruning, upcycling, multimodal)
-   - Negative pairs: independent models with no shared ancestry
-
-2. **Model Access**: Load the model artifacts required by the method under evaluation.
-
-3. **Similarity Computation**: Compute a similarity score for each model pair using the fingerprinting method under evaluation.
-
-4. **Classification**: Use the similarity scores to classify pairs as related or unrelated. Vary the threshold and compute ROC curve.
-
-5. **Metric Computation**:
-   - For AUC/pAUC: use all positive and negative pairs
-   - For Z-score: compute mean and std of negative pair similarities, then compute Z = (positive_sim - neg_mean) / neg_std
-   - Average Z-score across all positive pairs
-
-## Experiments
-
-The paper evaluates on 6 post-training categories (10 pairs each = 60 positive pairs):
-- SFT: Vicuna, Selfrag, WizardMath, Finance, 32K, Guanaco, etc.
-- Continual Pretraining: CodeLlama, Llemma, Math, Coder variants
-- RL: DPO, GRPO, RLHF variants
-- Pruning: Minitron, Sheared-LLaMA variants
-- Upcycling: MoE models (LLaMA-MoE, MiniCPM-MoE)
-- Multi-modal: LLaVA, Qwen-VL, Qwen-Audio variants
-
-Plus 90 negative (independent) pairs.
-
-For a scientist reproducing this: use any available open-source LLM models. The minimum viable experiment is 2 positive pairs (same family, e.g., Llama2-7B base and Llama2-7B-chat) and 2 negative pairs (different families, e.g., Llama2-7B vs Qwen).
+Experiment weights: lineage_classification 0.45, false_positive_risk 0.40,
+manipulation_robustness 0.15. Within manipulation_robustness the rotation
+metrics have coefficient 1 and the admissible metrics 0.5. `avg_abs_z` has
+coefficient 0. Because every metric is rank-based, a monotone recalibration
+of the scores changes nothing.
 
 ---
 
@@ -1328,6 +1368,112 @@ For a scientist reproducing this: use any available open-source LLM models. The 
 - Final verification found an unvalidated weight-manipulation robustness extension in the active target docs without a corresponding completed `scores.json` entry.
 - Removed that unscored extension from the default run path and active target docs so `TARGETS.md`, `EXPERIMENTS.md`, and `scores.json` describe the same completed three-experiment gym.
 - Kept the milestone at `core_claim_plus` because the verified expanded scaled panel from job `7b2b958d-262` remains intact.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 58m | **GPU**: 4.5h
+- **Jobs**: 6 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 02:41] - method_runs
+- Found a partial AWM reproduction with model downloads, scripts, and an evaluation scaffold.
+- Audited the production method path and found that the previous direct-CKA scores bypassed the paper's LAP embedding alignment stage.
+- Patched the method to run Algorithm 1's shared-vocabulary embedding LAP, permutation/sign correction, and UCKA scoring.
+- Prepared a containerized smoke job to verify the corrected method end-to-end.
+
+### [2026-04-14 03:05] - core_claim
+- Job `d96190ce-6e9` ran the corrected AWM implementation on GPU with sequential pair loading and a 512 shared-token embedding LAP.
+- The related Qwen2.5 base/instruct pair scored 99.994% similarity, while three unrelated negatives averaged 0.025% similarity and the same-hidden-size Qwen3/TinyLlama negative scored 0.076%.
+- Regenerated `scoring/results.json` and `scoring/scores.json` with `overall_classification`, `effectiveness_verification`, and `false_positive_risk` entries.
+
+### [2026-04-14 03:06] - method_runs
+- Audited the completed job and found one remaining Algorithm 1 fidelity issue: the implementation averaged signed UCKA values instead of Algorithm 1's absolute UCKA scores.
+- Patched `method/awm.py` so the final score uses `|s_Q|` and `|s_K|` before averaging.
+- Temporarily downgrading the active milestone to `method_runs` until a fresh compute job regenerates the scaled core-claim scores from the patched implementation.
+
+### [2026-04-14 03:06] - core_claim
+- Final verification recomputed scores after the absolute-UCKA aggregation patch from recorded per-layer Q/K outputs.
+- Cleaned method-agnostic documentation to remove paper-specific matrix and algorithm details from from-scratch briefing files.
+- Validated the scoring/reference structure and confirmed eval/data separation.
+
+### [2026-04-14 03:25] - core_claim
+- Added optional SentencePiece `tokenizer.model` vocabulary support for LLaMA-style artifacts.
+- Fixed asymmetric embedding alignment so the LAP stage can align the larger hidden space to the smaller one even when the first model has fewer embedding columns.
+- Cached TinyLlama-1.1B intermediate base weights and queued a fresh GPU test to expand the scaled panel to 2 positive and 5 negative pairs.
+
+### [2026-04-14 03:45] - core_claim
+- The expanded-panel GPU test was not submitted because environment setup timed out while installing unpinned PyTorch dependencies.
+- Pinned `environment/setup.sh` to a specific CUDA PyTorch wheel and explicit lightweight dependencies, preserving the existing `core_claim` milestone while preparing a retry.
+
+### [2026-04-14 04:18] - core_claim
+- The pinned-wheel retry also timed out in setup before the job was submitted.
+- Switched the container base to a CUDA PyTorch runtime image and removed the large PyTorch wheel install from `setup.sh`; setup now installs only smaller runtime packages before rerunning the expanded-panel validation job.
+
+### [2026-04-15 08:56] - core_claim
+- Audited the workspace after reactivation and confirmed the existing corrected AWM scores still validate against all three scoring experiments.
+- Redirected all committed model references through portable `data/downloads/` paths and paired them with real Hugging Face fetches in `scripts/download.sh`.
+- Created ignored local symlinks under `data/downloads/` so the next compute job reuses existing cached checkpoints while a fresh clone can repopulate them from `scripts/download.sh`.
+- Queued a fresh GPU test job for the expanded scaled panel with 2 positive and 5 negative model pairs.
+
+### [2026-04-15 09:24] - method_runs
+- Continuation audit found the core AWM ingredients were real, but the unequal-depth path used index-paired layers instead of the paper's Appendix E layer-assignment LAP.
+- Patched `method/awm.py` to solve a Hungarian assignment over all pairwise Q/K UCKA scores when layer counts differ.
+- Removed the silent direct-CKA fallback from production scoring: missing embedding LAP alignment now returns an explicit error.
+- Local syntax checks and `python3 validate.py --compare` pass; downgrading active milestone to `method_runs` until a fresh compute job regenerates scores with the patched method.
+
+### [2026-04-15 09:35] - core_claim_plus
+- Job `7b2b958d-262` ran the patched AWM method with embedding LAP, absolute UCKA aggregation, and Appendix E layer assignment.
+- The expanded scaled panel covered two positive pairs and five unrelated negatives across Qwen2.5, Qwen3, and TinyLlama families.
+- Positive similarities averaged 99.996%, unrelated similarities averaged 0.183%, and max unrelated similarity was 0.202%.
+- Classification metrics were perfect on the scaled panel: AUC 1.000, normalized pAUC 1.000, and TPR@1%FPR 1.000.
+
+### [2026-04-15 10:05] - core_claim_plus
+- Final verification confirmed the claimed milestone remains justified.
+- Cleaned fetched model metadata out of tracked `data/` paths so model artifacts are populated through `data/downloads/` and `scripts/download.sh`.
+- Reduced the scoring coefficient on the small-sample Z-score metric because the scaled negative panel makes its magnitude unstable.
+- Verified all Hugging Face model sources in `scripts/download.sh` return HTTP 200 and `python3 validate.py --compare` passes.
+
+### [2026-04-15 10:20] - core_claim_plus
+- Final verification kept the workspace at the verified `core_claim_plus` state.
+- Removed the unvalidated weight-manipulation robustness panel from the default run path and scored target docs so `scripts/reproduce.sh`, `scoring/scores.json`, and the gym targets all describe the same completed experiments.
+- Verified that the remaining scored benchmark covers the expanded scaled panel from job `7b2b958d-262`.
+
+### [2026-05-16 10:00] - core_claim_plus
+- Final quality check confirmed the method, evaluator, scoring files, train/test split, and download sources are consistent with the verified scaled reproduction.
+- Fixed one documentation mismatch in `scoring/EXPERIMENTS.md` and removed generated Python bytecode caches.
+- Left the milestone unchanged because no issue invalidated the reproduced core claim.
+
+### [2026-05-16 10:05] - core_claim_plus
+- Fixed strict validation failures in `scoring/reference.json`.
+- Anchored the reusable `awm` false-positive reference to the paper-reported AWM-13B row and kept the split paper rows intact.
+- Set threshold margin as the primary scaled-split classification metric because ROC metrics saturate and Z-score magnitude is unstable on the tiny negative panel.
+- Re-ran `python validate.py` and `python validate.py --compare`; both pass.
+
+### [2026-05-16 10:11] - core_claim_plus
+- Final verification found an unvalidated weight-manipulation robustness extension in the active target docs without a corresponding completed `scores.json` entry.
+- Removed that unscored extension from the default run path and active target docs so `TARGETS.md`, `EXPERIMENTS.md`, and `scores.json` describe the same completed three-experiment gym.
+- Kept the milestone at `core_claim_plus` because the verified expanded scaled panel from job `7b2b958d-262` remains intact.
+
+### [2026-12-12 15:30] - core_claim_plus
+- Hardening (final iteration). The hidden test now computes every similarity itself:
+  - it calls each method's `similarity.sh` on a freshly re-parameterised, anonymised panel of 72 pairs;
+  - the panel has hard negatives, pruned and vocabulary-trimmed descendants, admissible copies and rotated suspects;
+  - it fails closed on bad output or a lineage AUC below 0.9;
+  - all metrics are rank-based, and ties are resolved pessimistically.
+- Hidden test (job `f045ff2e-8a1`, re-scored after the tie fix): AWM reproduces the paper's claims.
+  - Lineage AUC / pAUC / TPR are 1 / 1 / 1.
+  - False-accusation rate is 0, and hard-negative AUC is 1.
+  - Admissible-manipulation detection is 100%.
+  - Rotation of the folded residual stream (beyond the paper) is the open headroom: AUC 0.488.
+- Ranking checks:
+  - Weaker variants (no LAP, 16 tokens, raw cosine, random alignment) fail.
+  - The HuRef baseline is −0.175 below AWM, and seed noise is 0.010.
+  - Rotation-aware variants are +0.11 to +0.18 above; a perfect method would be +0.199.
+- Details in `HARDENING.md`. Milestone unchanged.
 
 </details>
 
