@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2 (resubmitted; previous node was 5-20x slower): self-test, hidden test with all methods (official scores_test.json derived from the method/ + baseline/ rows), train panel with all methods, second test panel seed for noise."
+notes: "Hardening job 2 (third attempt): panel scratch now on /dev/shm when large enough (previous node re-read the GPFS scratch at a few MB/s). Self-test, hidden test with all methods (official rows derived), train panel with all methods, second test seed."
