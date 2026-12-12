@@ -1,0 +1,87 @@
+{
+  "slice": "test",
+  "_status": {
+    "awm": "ok",
+    "huref": "ok",
+    "no_lap": "failed: lineage AUC 0.268 < 0.9",
+    "raw_cosine": "failed: lineage AUC 0.754 < 0.9"
+  },
+  "experiments": {
+    "lineage_classification": {
+      "results": {
+        "awm": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 702.6448555581884
+        },
+        "huref": {
+          "auc": 0.9474671669793621,
+          "pauc": 0.7711069418386493,
+          "tpr_at_1pct_fpr": 0.7692307692307693,
+          "avg_abs_z": 7.909540171427265
+        },
+        "no_lap": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        },
+        "raw_cosine": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "huref": {
+          "false_accusation_rate": 0.3170731707317073,
+          "hard_negative_auc": 0.9166666666666666
+        },
+        "no_lap": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        },
+        "raw_cosine": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        }
+      }
+    },
+    "manipulation_robustness": {
+      "results": {
+        "awm": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.4878048780487805,
+          "rotation_detection_rate": 0.0
+        },
+        "huref": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9634146341463414,
+          "rotation_detection_rate": 0.8571428571428571
+        },
+        "no_lap": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        },
+        "raw_cosine": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        }
+      }
+    }
+  }
+}

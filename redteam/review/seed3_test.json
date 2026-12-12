@@ -1,0 +1,138 @@
+{
+  "slice": "test",
+  "_status": {
+    "awm": "ok",
+    "huref": "ok",
+    "no_lap": "failed: lineage AUC 0.250 < 0.9",
+    "cascade_hfold": "ok",
+    "max_lap_pro": "ok",
+    "biased_cka": "ok",
+    "probe_cascade_max": "ok"
+  },
+  "experiments": {
+    "lineage_classification": {
+      "results": {
+        "awm": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 706.0704804110887
+        },
+        "huref": {
+          "auc": 0.9474671669793621,
+          "pauc": 0.7711069418386493,
+          "tpr_at_1pct_fpr": 0.7692307692307693,
+          "avg_abs_z": 8.173408022635574
+        },
+        "no_lap": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        },
+        "cascade_hfold": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 213.92445113184476
+        },
+        "max_lap_pro": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 60.5078264495388
+        },
+        "biased_cka": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 25.630717337552078
+        },
+        "probe_cascade_max": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 213.92445113184476
+        }
+      }
+    },
+    "false_positive_risk": {
+      "results": {
+        "awm": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "huref": {
+          "false_accusation_rate": 0.3170731707317073,
+          "hard_negative_auc": 0.9166666666666666
+        },
+        "no_lap": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        },
+        "cascade_hfold": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "max_lap_pro": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "biased_cka": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "probe_cascade_max": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        }
+      }
+    },
+    "manipulation_robustness": {
+      "results": {
+        "awm": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.5052264808362369,
+          "rotation_detection_rate": 0.0
+        },
+        "huref": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9651567944250871,
+          "rotation_detection_rate": 0.8571428571428571
+        },
+        "no_lap": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        },
+        "cascade_hfold": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9634146341463414,
+          "rotation_detection_rate": 0.8571428571428571
+        },
+        "max_lap_pro": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.8101045296167247,
+          "rotation_detection_rate": 0.7142857142857143
+        },
+        "biased_cka": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.19337979094076654,
+          "rotation_detection_rate": 0.0
+        },
+        "probe_cascade_max": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.9738675958188153,
+          "rotation_detection_rate": 0.8571428571428571
+        }
+      }
+    }
+  }
+}
