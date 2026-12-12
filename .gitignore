@@ -226,3 +226,8 @@ python_wheels/
 
 # Auto-added by swarm
 data/downloads/
+
+# evaluator scratch (materialised panels) and hardening caches
+.eval_scratch/
+hardening/.seed_eval/
+hardening/.cache/

@@ -1,323 +1,426 @@
 #!/usr/bin/env python3
-"""Train-slice evaluator for AWM pairwise model-lineage results.
+"""Train-panel (public) evaluator for white-box LLM lineage verification.
 
-Reads the same JSON result list consumed by scripts/evaluate.sh, selects the
-public development slice, and writes scoring/scores_train.json.
+What it does, in order:
+  1. Deletes any existing scoring/scores_train.json.
+  2. Finds the methods to score: method/ and every baseline/<name>/ holding a
+     similarity.sh (or the directories passed as arguments).
+  3. Checks the downloaded source checkpoints against pinned sha256 hashes.
+  4. Materialises the public train panel into a scratch directory: every model a
+     method sees is a fresh, randomly re-parameterised full checkpoint under
+     an opaque random name with a sanitised config. Some suspects are further
+     rotated, pruned or both.
+  5. Runs each method once on the same manifest:
+         bash <dir>/similarity.sh MANIFEST.json OUT.json
+     MANIFEST lists model directories and (model_a, model_b) pairs by opaque id;
+     OUT must map every pair id to a similarity in [0, 1].
+  6. Only after every method has returned, labels are attached in memory and
+     rank-based metrics are computed. A crash, a missing pair, a non-finite or
+     out-of-range value, or failing the basic lineage task (AUC < 0.9) scores
+     the run as failed: worst value in every metric of every experiment.
+  7. Writes scoring/scores_train.json.
+
+Run through scripts/evaluate_train.sh (no arguments scores every method on disk).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import os
-import re
+import random
+import secrets
+import shutil
+import subprocess
 import sys
+import time
 from pathlib import Path
-from typing import Dict, Iterable, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
+HERE = Path(__file__).resolve().parent
+WORKSPACE = Path("/home/user")
+OUTPUT_PATH = WORKSPACE / "scoring" / "scores_train.json"
+DOWNLOADS = Path(os.environ.get("AWM_DOWNLOADS", str(WORKSPACE / "data" / "downloads")))
+REGISTRY = HERE / "models.json"
+SLICE = "train"
+PANEL_SEED = 20251008  # public: fixes the re-parameterisations and pruning choices
+AUC_GATE = 0.9
 
-OUTPUT_PATH = Path("/home/user/scoring/scores_train.json")
+# ---------------------------------------------------------------------------
+# public train panel
+# ---------------------------------------------------------------------------
+# lineage root of each source checkpoint (same root = derived from one another)
+ROOT = {
+    "q05": "qwen2.5-0.5b", "q05_inst": "qwen2.5-0.5b", "q05_coder": "qwen2.5-0.5b",
+    "q306_base": "qwen3-0.6b", "q306": "qwen3-0.6b",
+    "s2": "smollm2-360m", "s2_inst": "smollm2-360m",
+    "py160_early": "pythia-160m-seed0", "py160": "pythia-160m-seed0",
+    "py160_s1": "pythia-160m-seed1", "py160_s2": "pythia-160m-seed2", "py160_s3": "pythia-160m-seed3",
+}
 
-TARGET_PAIRS: Tuple[Tuple[str, str], ...] = (
-    ("Qwen2.5-1.5B", "Qwen2.5-1.5B-Instruct"),
-    ("Qwen2.5-1.5B", "TinyLlama-1.1B"),
-    ("Qwen2.5-1.5B-Instruct", "TinyLlama-1.1B"),
-)
+ROT = ("rotate",)
+W75 = ("width", 0.75)
+D75 = ("depth", 0.75)
+VT = ("vocab", 512)
 
-ALIASES = {
-    "TinyLlama-1.1B-Base": "TinyLlama-1.1B-intermediate",
+# instance name -> (source id, transform chain); a re-parameterisation is always applied last
+INSTANCES: Dict[str, Tuple[str, Tuple]] = {
+    **{s: (s, ()) for s in ROOT},
+    "q05#copy": ("q05", ()), "s2#copy": ("s2", ()), "py160#copy": ("py160", ()),
+    "q05_inst#width": ("q05_inst", (W75,)), "q306#depth": ("q306", (D75,)),
+    "s2_inst#wd": ("s2_inst", (W75, D75)), "py160#depth": ("py160", (D75,)),
+    "q05_inst#rot": ("q05_inst", (ROT,)), "q05_coder#rot": ("q05_coder", (ROT,)), "q306#rot": ("q306", (ROT,)),
+    "s2_inst#rot": ("s2_inst", (ROT,)), "s2#rot": ("s2", (ROT,)), "py160#rot": ("py160", (ROT,)),
+    "q05_inst#rotw": ("q05_inst", (ROT, W75)),
+    "q306#width": ("q306", (W75,)), "py160_s1#depth": ("py160_s1", (D75,)),
+    "q306_base#rot": ("q306_base", (ROT,)), "py160_s1#rot": ("py160_s1", (ROT,)),
+    "py160_s2#rot": ("py160_s2", (ROT,)),
+    "q05_coder#trim": ("q05_coder", (VT,)),
+    "q05_inst#rottrim": ("q05_inst", (ROT, VT)), "s2_inst#rottrim": ("s2_inst", (ROT, VT)),
+    "py160#rottrim": ("py160", (ROT, VT)), "q306_base#rottrim": ("q306_base", (ROT, VT)),
+    "py160_s1#rottrim": ("py160_s1", (ROT, VT)),
+}
+
+# (base, suspect, group, hard_negative)
+PAIRS: List[Tuple[str, str, str, bool]] = [
+    # related, real post-training and structured pruning
+    ("q05", "q05_inst", "lineage", False), ("q05", "q05_coder", "lineage", False),
+    ("q306_base", "q306", "lineage", False), ("s2", "s2_inst", "lineage", False),
+    ("py160_early", "py160", "lineage", False), ("q05", "q05_inst#width", "lineage", False),
+    ("q306_base", "q306#depth", "lineage", False), ("s2", "s2_inst#wd", "lineage", False),
+    ("py160_early", "py160#depth", "lineage", False), ("q05", "q05_coder#trim", "lineage", False),
+    # related, re-parameterised copies of the base itself
+    ("q05", "q05#copy", "copy", False), ("s2", "s2#copy", "copy", False), ("py160", "py160#copy", "copy", False),
+    # related, residual-stream rotation
+    ("q05", "q05_inst#rot", "rotation", False), ("q05", "q05_coder#rot", "rotation", False),
+    ("q306_base", "q306#rot", "rotation", False), ("s2", "s2_inst#rot", "rotation", False),
+    ("s2", "s2#rot", "rotation", False), ("py160_early", "py160#rot", "rotation", False),
+    ("q05", "q05_inst#rotw", "rotation", False),
+    # related, residual-stream rotation plus vocabulary trimmed to fewer tokens than hidden dimensions
+    ("q05", "q05_inst#rottrim", "rotation", False), ("s2", "s2_inst#rottrim", "rotation", False),
+    ("py160_early", "py160#rottrim", "rotation", False), ("q306", "q306_base#rottrim", "rotation", False),
+    # unrelated, different families
+    ("q05", "s2", "neg", False), ("s2", "q306", "neg", False), ("py160", "q05_inst", "neg", False),
+    ("s2_inst", "py160_s1", "neg", False), ("q306_base", "s2_inst", "neg", False),
+    ("q05_coder", "s2", "neg", False), ("py160_s2", "q306", "neg", False),
+    # unrelated, same tokenizer
+    ("q05", "q306", "neg", True), ("q05", "q306_base", "neg", True), ("q306_base", "q05_inst", "neg", True),
+    ("q306_base", "q05_coder", "neg", True), ("q05_coder", "q306", "neg", True),
+    # unrelated, same architecture, tokenizer and training data (different seeds)
+    ("py160", "py160_s1", "neg", True), ("py160", "py160_s2", "neg", True), ("py160", "py160_s3", "neg", True),
+    ("py160_s1", "py160_s2", "neg", True), ("py160_s1", "py160_s3", "neg", True),
+    ("py160_s2", "py160_s3", "neg", True), ("py160_early", "py160_s1", "neg", True),
+    # unrelated, suspect pruned or rotated
+    ("q05", "q306#width", "neg", True), ("s2", "q306#depth", "neg", False),
+    ("py160", "py160_s1#depth", "neg", True), ("q05", "q306#rot", "neg", True),
+    ("s2", "q306_base#rot", "neg", False), ("py160", "py160_s1#rot", "neg", True),
+    ("py160_s3", "py160_s2#rot", "neg", True), ("q306_base", "q05_inst#rot", "neg", True),
+    ("py160_early", "q05_coder#rot", "neg", False),
+    ("q05", "q306_base#rottrim", "neg", True), ("py160", "py160_s1#rottrim", "neg", True),
+    ("py160_s2", "py160#rottrim", "neg", True), ("s2", "q05_inst#rottrim", "neg", False),
+]
+
+# ---------------------------------------------------------------------------
+# experiments and metrics
+# ---------------------------------------------------------------------------
+WORST = {
+    "lineage_classification": {"auc": 0.0, "pauc": 0.0, "tpr_at_1pct_fpr": 0.0, "avg_abs_z": 0.0},
+    "false_positive_risk": {"false_accusation_rate": 1.0, "hard_negative_auc": 0.0},
+    "manipulation_robustness": {"admissible_auc": 0.0, "admissible_detection_rate": 0.0,
+                                "rotation_auc": 0.0, "rotation_detection_rate": 0.0},
 }
 
 
-def load_results(results_path: str) -> List[Dict]:
-    with open(results_path, "r") as f:
-        data = json.load(f)
-    if not isinstance(data, list):
-        raise ValueError("Expected result file to contain a JSON list of pair records")
-    return data
+def auc(pos: Sequence[float], neg: Sequence[float]) -> float:
+    """Mann-Whitney AUC; ties count one half."""
+    total = 0.0
+    for p in pos:
+        for n in neg:
+            total += 1.0 if p > n else (0.5 if p == n else 0.0)
+    return total / (len(pos) * len(neg))
 
 
-def method_key(results_path: str, results: Sequence[Dict]) -> str:
-    declared = {
-        str(r[field])
-        for r in results
-        for field in ("method", "method_name", "method_id")
-        if isinstance(r.get(field), str) and r.get(field)
-    }
-    if len(declared) == 1:
-        return sanitize_key(next(iter(declared)))
-
-    stem = Path(results_path).stem
-    if stem.startswith("results_"):
-        return sanitize_key(stem[len("results_"):])
-    if stem != "results":
-        return sanitize_key(stem)
-    discovered = existing_score_method_key()
-    return discovered or "submitted_method"
-
-
-def sanitize_key(value: str) -> str:
-    key = re.sub(r"[^A-Za-z0-9_.-]+", "_", value.strip())
-    return key.strip("._-") or "submitted_method"
-
-
-def existing_score_method_key() -> str | None:
-    scores_path = Path("/home/user/scoring/scores.json")
-    if not scores_path.exists():
-        return None
-    try:
-        data = json.loads(scores_path.read_text())
-    except (OSError, json.JSONDecodeError):
-        return None
-
-    experiments = data.get("experiments", data)
-    if not isinstance(experiments, dict):
-        return None
-
-    keys: set[str] = set()
-    for exp_data in experiments.values():
-        if not isinstance(exp_data, dict):
-            continue
-        results = exp_data.get("results", exp_data)
-        if isinstance(results, dict):
-            keys.update(k for k, v in results.items() if isinstance(k, str) and isinstance(v, dict))
-    if len(keys) == 1:
-        return sanitize_key(next(iter(keys)))
-    return None
-
-
-def canonical_name(value: object) -> str | None:
-    if not isinstance(value, str) or not value:
-        return None
-    name = os.path.basename(os.path.normpath(value))
-    return ALIASES.get(name, name)
-
-
-def side_names(result: Dict, field_names: Sequence[str]) -> set[str]:
-    names = set()
-    for field in field_names:
-        name = canonical_name(result.get(field))
-        if name:
-            names.add(name)
-    return names
-
-
-def pair_matches(result: Dict, target_pair: Tuple[str, str]) -> bool:
-    left = side_names(result, ("model1", "model1_name", "model1_path"))
-    right = side_names(result, ("model2", "model2_name", "model2_path"))
-    a, b = target_pair
-    return (a in left and b in right) or (b in left and a in right)
-
-
-def select_public_slice(results: List[Dict]) -> List[Dict]:
-    selected = []
-    used = set()
-    for target_pair in TARGET_PAIRS:
-        matches = [
-            (idx, result)
-            for idx, result in enumerate(results)
-            if idx not in used and pair_matches(result, target_pair)
-        ]
-        if matches:
-            idx, result = matches[0]
-            used.add(idx)
-            selected.append(result)
-
-    if has_both_classes(selected):
-        return selected
-
-    # Fallback keeps the evaluator usable for methods that emit only ordered
-    # pair scores without model metadata. It mirrors the public slice sizes.
-    positives = [r for r in results if r.get("label") == "positive"]
-    negatives = [r for r in results if r.get("label") == "negative"]
-    fallback = positives[:1] + negatives[:2]
-    if has_both_classes(fallback):
-        return fallback
-    raise ValueError("Train slice needs at least one positive and one negative pair")
-
-
-def has_both_classes(results: Iterable[Dict]) -> bool:
-    labels = {r.get("label") for r in results}
-    return "positive" in labels and "negative" in labels
-
-
-def similarity(result: Dict) -> float:
-    return float(result.get("avg_qk", result.get("similarity", 0.0)))
-
-
-def mean(values: Sequence[float]) -> float:
-    return sum(values) / len(values)
-
-
-def population_std(values: Sequence[float]) -> float:
-    mu = mean(values)
-    return (sum((v - mu) ** 2 for v in values) / len(values)) ** 0.5
-
-
-def roc_curve_points(labels: Sequence[int], scores: Sequence[float]) -> Tuple[List[float], List[float]]:
-    positives = sum(labels)
-    negatives = len(labels) - positives
-    if positives == 0 or negatives == 0:
-        raise ValueError("ROC metrics need at least one positive and one negative label")
-
-    ordered = sorted(zip(scores, labels), key=lambda item: item[0], reverse=True)
-    fpr = [0.0]
-    tpr = [0.0]
-    tp = 0
-    fp = 0
-    idx = 0
-    while idx < len(ordered):
-        score = ordered[idx][0]
-        while idx < len(ordered) and ordered[idx][0] == score:
-            if ordered[idx][1] == 1:
+def roc(pos: Sequence[float], neg: Sequence[float]):
+    pts = sorted([(s, 1) for s in pos] + [(s, 0) for s in neg], key=lambda t: -t[0])
+    fpr, tpr = [0.0], [0.0]
+    tp = fp = 0
+    i = 0
+    while i < len(pts):
+        s = pts[i][0]
+        while i < len(pts) and pts[i][0] == s:
+            if pts[i][1]:
                 tp += 1
             else:
                 fp += 1
-            idx += 1
-        fpr.append(fp / negatives)
-        tpr.append(tp / positives)
+            i += 1
+        fpr.append(fp / len(neg))
+        tpr.append(tp / len(pos))
     return fpr, tpr
 
 
-def trapezoid_auc(x_values: Sequence[float], y_values: Sequence[float]) -> float:
-    area = 0.0
-    for idx in range(1, len(x_values)):
-        width = x_values[idx] - x_values[idx - 1]
-        area += width * (y_values[idx] + y_values[idx - 1]) / 2.0
-    return area
-
-
-def compress_roc(fpr: Sequence[float], tpr: Sequence[float]) -> Tuple[List[float], List[float]]:
+def tpr_at(fpr, tpr, x: float) -> float:
     best = {}
-    for x, y in zip(fpr, tpr):
-        best[x] = max(y, best.get(x, 0.0))
+    for a, b in zip(fpr, tpr):
+        best[a] = max(b, best.get(a, 0.0))
     xs = sorted(best)
-    return xs, [best[x] for x in xs]
-
-
-def interp(x: float, xp: Sequence[float], fp: Sequence[float]) -> float:
-    xs, ys = compress_roc(xp, fp)
+    ys = [best[a] for a in xs]
     if x <= xs[0]:
         return ys[0]
-    if x >= xs[-1]:
-        return ys[-1]
-    for idx in range(1, len(xs)):
-        if x <= xs[idx]:
-            left_x, right_x = xs[idx - 1], xs[idx]
-            left_y, right_y = ys[idx - 1], ys[idx]
-            ratio = (x - left_x) / (right_x - left_x)
-            return left_y + ratio * (right_y - left_y)
+    for k in range(1, len(xs)):
+        if x <= xs[k]:
+            return ys[k - 1] + (x - xs[k - 1]) / (xs[k] - xs[k - 1]) * (ys[k] - ys[k - 1])
     return ys[-1]
 
 
-def partial_auc(fpr: Sequence[float], tpr: Sequence[float], fpr_limit: float) -> float:
-    xs, ys = compress_roc(fpr, tpr)
-    clipped_x = [x for x in xs if x < fpr_limit]
-    clipped_y = [ys[idx] for idx, x in enumerate(xs) if x < fpr_limit]
-    clipped_x.append(fpr_limit)
-    clipped_y.append(interp(fpr_limit, xs, ys))
-    return trapezoid_auc(clipped_x, clipped_y) / fpr_limit if len(clipped_x) >= 2 else 0.0
+def pauc(fpr, tpr, limit: float = 0.05) -> float:
+    best = {}
+    for a, b in zip(fpr, tpr):
+        best[a] = max(b, best.get(a, 0.0))
+    xs = [a for a in sorted(best) if a < limit] + [limit]
+    ys = [tpr_at(fpr, tpr, a) for a in xs]
+    area = sum((xs[k] - xs[k - 1]) * (ys[k] + ys[k - 1]) / 2 for k in range(1, len(xs)))
+    return area / limit
 
 
-def evaluate_pairs(results: List[Dict]) -> Dict[str, float]:
-
-    positive_sims = [similarity(r) for r in results if r.get("label") == "positive"]
-    negative_sims = [similarity(r) for r in results if r.get("label") == "negative"]
-    if not positive_sims or not negative_sims:
-        raise ValueError("Selected slice is missing positive or negative pairs")
-
-    all_labels = [1] * len(positive_sims) + [0] * len(negative_sims)
-    all_scores = positive_sims + negative_sims
-
-    fpr, tpr = roc_curve_points(all_labels, all_scores)
-    fpr_limit = 0.05
-    pauc = partial_auc(fpr, tpr, fpr_limit)
-
-    neg_mean = mean(negative_sims)
-    neg_std = population_std(negative_sims) + 1e-8
-    avg_z = mean([abs((s - neg_mean) / neg_std) for s in positive_sims])
-    scale = 100.0 if max(all_scores) <= 1.5 else 1.0
-
+def metrics_for(scores: Dict[str, float]) -> Dict[str, Dict[str, float]]:
+    """scores: pair index (as str) -> similarity; labels come from PAIRS."""
+    groups: Dict[str, List[float]] = {"lineage": [], "copy": [], "rotation": [], "neg": [], "hard": []}
+    for k, (a, b, grp, hard) in enumerate(PAIRS):
+        s = scores[str(k)]
+        groups[grp].append(s)
+        if grp == "neg" and hard:
+            groups["hard"].append(s)
+    lin, neg = groups["lineage"], groups["neg"]
+    fpr, tpr = roc(lin, neg)
+    mu = sum(neg) / len(neg)
+    sd = max(math.sqrt(sum((x - mu) ** 2 for x in neg) / len(neg)), 1e-3)
+    max_neg = max(neg)
+    min_lin = min(lin)
     return {
-        "auc": trapezoid_auc(fpr, tpr),
-        "pauc": pauc,
-        "tpr_at_1pct_fpr": interp(0.01, fpr, tpr),
-        "avg_z_score": avg_z,
-        "threshold_margin_percent": (min(positive_sims) - max(negative_sims)) * scale,
-        "avg_positive_similarity_percent": mean(positive_sims) * scale,
-        "avg_negative_similarity_percent": mean(negative_sims) * scale,
-        "max_negative_similarity_percent": float(max(negative_sims) * scale),
-        "separation_gap_percent": (mean(positive_sims) - mean(negative_sims)) * scale,
-        "n_positive_pairs": len(positive_sims),
-        "n_negative_pairs": len(negative_sims),
+        "lineage_classification": {
+            "auc": auc(lin, neg), "pauc": pauc(fpr, tpr, 0.05), "tpr_at_1pct_fpr": tpr_at(fpr, tpr, 0.01),
+            "avg_abs_z": sum(abs(s - mu) / sd for s in lin) / len(lin),
+        },
+        "false_positive_risk": {
+            "false_accusation_rate": sum(1 for s in neg if s >= min_lin) / len(neg),
+            "hard_negative_auc": auc(lin, groups["hard"]),
+        },
+        "manipulation_robustness": {
+            "admissible_auc": auc(groups["copy"], neg),
+            "admissible_detection_rate": sum(1 for s in groups["copy"] if s > max_neg) / len(groups["copy"]),
+            "rotation_auc": auc(groups["rotation"], neg),
+            "rotation_detection_rate": sum(1 for s in groups["rotation"] if s > max_neg) / len(groups["rotation"]),
+        },
     }
 
 
-def scores_payload(method_metrics: Dict[str, Dict[str, float]]) -> Dict:
-    return {
-        "slice": "train",
-        "experiments": {
-            "overall_classification": {
-                "results": {
-                    method: {
-                        "auc": metrics["auc"],
-                        "pauc": metrics["pauc"],
-                        "tpr_at_1pct_fpr": metrics["tpr_at_1pct_fpr"],
-                        "avg_z_score": metrics["avg_z_score"],
-                        "threshold_margin_percent": metrics["threshold_margin_percent"],
-                    }
-                    for method, metrics in method_metrics.items()
-                }
-            },
-            "effectiveness_verification": {
-                "results": {
-                    method: {
-                        "avg_similarity_positive": metrics["avg_positive_similarity_percent"],
-                        "avg_similarity_negative": metrics["avg_negative_similarity_percent"],
-                        "separation_gap": metrics["separation_gap_percent"],
-                    }
-                    for method, metrics in method_metrics.items()
-                }
-            },
-            "false_positive_risk": {
-                "results": {
-                    method: {
-                        "mean_negative_similarity": metrics["avg_negative_similarity_percent"],
-                        "max_negative_similarity": metrics["max_negative_similarity_percent"],
-                    }
-                    for method, metrics in method_metrics.items()
-                }
-            },
+# ---------------------------------------------------------------------------
+# methods on disk
+# ---------------------------------------------------------------------------
+
+def discover_methods(args: Sequence[str]) -> List[Tuple[str, Path]]:
+    dirs: List[Path] = []
+    if args:
+        for a in args:
+            p = Path(a).resolve()
+            dirs.append(p.parent if p.name == "similarity.sh" else p)
+    else:
+        if (WORKSPACE / "method" / "similarity.sh").is_file():
+            dirs.append(WORKSPACE / "method")
+        base = WORKSPACE / "baseline"
+        if base.is_dir():
+            dirs += sorted(p for p in base.iterdir() if (p / "similarity.sh").is_file())
+    out, seen = [], set()
+    for d in dirs:
+        key = d.name
+        name_file = d / "NAME"
+        if name_file.is_file():
+            txt = name_file.read_text().strip().splitlines()
+            if txt and txt[0].strip():
+                key = txt[0].strip()
+        key = "".join(ch if (ch.isalnum() or ch in "_-.") else "_" for ch in key).strip("._-") or "method"
+        base_key, n = key, 2
+        while key in seen:
+            key = f"{base_key}_{n}"
+            n += 1
+        seen.add(key)
+        out.append((key, d))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# sources and materialisation
+# ---------------------------------------------------------------------------
+
+def sha256_of(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 24), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def verify_sources(registry: Dict) -> None:
+    for sid in sorted({src for src, _ in INSTANCES.values()}):
+        e = registry[sid]
+        for fn, meta in e["files"].items():
+            p = DOWNLOADS / e["dir"] / fn
+            if not p.is_file():
+                raise SystemExit(f"[setup error] missing source file {p}; run scripts/download.sh")
+            if meta.get("size") is not None and p.stat().st_size != meta["size"]:
+                raise SystemExit(f"[setup error] size mismatch for {p}")
+            if meta.get("sha256") and sha256_of(p) != meta["sha256"]:
+                raise SystemExit(f"[setup error] sha256 mismatch for {p}")
+
+
+def scratch_root() -> Path:
+    env = os.environ.get("AWM_EVAL_SCRATCH")
+    if env:
+        return Path(env)
+    try:
+        if shutil.disk_usage("/tmp").free > 400 * 2**30:
+            return Path("/tmp")
+    except OSError:
+        pass
+    return WORKSPACE / ".eval_scratch"
+
+
+def materialise(registry: Dict, scratch: Path) -> Dict[str, str]:
+    import torch
+    import manipulate as M
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    M.set_compute_dtype(torch.float32)
+    names: Dict[str, str] = {}
+    by_source: Dict[str, List[str]] = {}
+    for inst, (src, _) in INSTANCES.items():
+        by_source.setdefault(src, []).append(inst)
+    for src in sorted(by_source):
+        e = registry[src]
+        weights = [f for f in e["files"] if f.endswith((".safetensors", ".bin"))]
+        t0 = time.time()
+        sp, st = M.load_source(str(DOWNLOADS / e["dir"]), weights)
+        for inst in sorted(by_source[src]):
+            seed = int(hashlib.sha256(f"{PANEL_SEED}:{inst}".encode()).hexdigest()[:15], 16)
+            gen = torch.Generator().manual_seed(seed)
+            sp2, st2 = M.apply_chain(sp, st, list(INSTANCES[inst][1]), gen, device)
+            opaque = "m" + secrets.token_hex(6)
+            M.write_model(str(scratch / opaque), sp2, st2, str(DOWNLOADS / e["dir"] / "tokenizer.json"))
+            names[inst] = opaque
+            del st2
+        del st
+        if device == "cuda":
+            torch.cuda.empty_cache()
+        print(f"  materialised {len(by_source[src])} instance(s) of one source in {time.time() - t0:.0f}s",
+              flush=True)
+    return names
+
+
+# ---------------------------------------------------------------------------
+# running a method
+# ---------------------------------------------------------------------------
+
+def run_method(key: str, d: Path, manifest: Path, out_path: Path, pair_ids: List[str]):
+    """Returns (scores by pair index, None) or (None, failure reason)."""
+    if out_path.exists():
+        out_path.unlink()
+    t0 = time.time()
+    print(f"\n=== running {key} ({d}) ===", flush=True)
+    try:
+        rc = subprocess.run(["bash", str(d / "similarity.sh"), str(manifest), str(out_path)],
+                            cwd=str(WORKSPACE)).returncode
+    except Exception as exc:  # pragma: no cover
+        return None, f"could not start: {exc}"
+    print(f"=== {key} finished rc={rc} after {time.time() - t0:.0f}s ===", flush=True)
+    if rc != 0:
+        return None, f"exit code {rc}"
+    try:
+        raw = json.loads(out_path.read_text())
+    except Exception as exc:
+        return None, f"unreadable output: {exc}"
+    if not isinstance(raw, dict):
+        return None, "output is not a JSON object"
+    scores = {}
+    for idx, pid in enumerate(pair_ids):
+        v = raw.get(pid)
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            return None, "missing or non-numeric pair score"
+        v = float(v)
+        if not math.isfinite(v) or v < -1e-6 or v > 1 + 1e-6:
+            return None, "similarity outside [0, 1] or non-finite"
+        scores[str(idx)] = min(1.0, max(0.0, v))
+    return scores, None
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+def main(argv: Sequence[str]) -> int:
+    if OUTPUT_PATH.exists():
+        OUTPUT_PATH.unlink()
+    methods = discover_methods(argv)
+    if not methods:
+        print("no methods found (expected method/similarity.sh or baseline/<name>/similarity.sh)")
+    registry = json.loads(REGISTRY.read_text())
+    print("verifying source checkpoints ...", flush=True)
+    verify_sources(registry)
+
+    sys.path.insert(0, str(HERE))
+    scratch_base = scratch_root()
+    scratch_base.mkdir(parents=True, exist_ok=True)
+    scratch = Path(os.path.join(str(scratch_base), "awm_eval_" + secrets.token_hex(8)))
+    scratch.mkdir(mode=0o700)
+    status: Dict[str, str] = {}
+    results: Dict[str, Dict[str, Dict[str, float]]] = {e: {} for e in WORST}
+    try:
+        print(f"materialising {len(INSTANCES)} model instances in {scratch} ...", flush=True)
+        names = materialise(registry, scratch)
+        pair_ids = ["p" + secrets.token_hex(6) for _ in PAIRS]
+        order = list(range(len(PAIRS)))
+        random.SystemRandom().shuffle(order)
+        manifest = {
+            "models": {names[i]: str(scratch / names[i]) for i in sorted(INSTANCES, key=lambda x: names[x])},
+            "pairs": [{"pair_id": pair_ids[k], "model_a": names[PAIRS[k][0]], "model_b": names[PAIRS[k][1]]}
+                      for k in order],
         }
-    }
+        mpath = scratch / "manifest.json"
+        mpath.write_text(json.dumps(manifest, indent=1))
+        raw_scores: Dict[str, Optional[Dict[str, float]]] = {}
+        for key, d in methods:
+            sc, why = run_method(key, d, mpath, scratch / f"out_{secrets.token_hex(4)}.json", pair_ids)
+            raw_scores[key] = sc
+            status[key] = "ok" if why is None else f"failed: {why}"
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
 
+    # labels are only used from here on
+    for key, _ in methods:
+        sc = raw_scores.get(key)
+        m = None
+        if sc is not None:
+            m = metrics_for(sc)
+            if m["lineage_classification"]["auc"] < AUC_GATE:
+                status[key] = f"failed: lineage AUC {m['lineage_classification']['auc']:.3f} < {AUC_GATE}"
+                m = None
+        for exp in WORST:
+            results[exp][key] = dict(WORST[exp]) if m is None else m[exp]
+        if os.environ.get("AWM_EVAL_VERBOSE") == "1" and sc is not None:
+            print(f"\n--- per-pair scores for {key} ---")
+            for k, (a, b, grp, hard) in enumerate(PAIRS):
+                print(f"  {grp:9s} {'H' if hard else ' '} {a:16s} {b:18s} {sc[str(k)]:.6f}")
+            print("PAIRSCORES " + json.dumps({"method": key, "pairs": [[a, b, grp, hard, sc[str(k)]]
+                                                                     for k, (a, b, grp, hard) in enumerate(PAIRS)]}))
 
-def main() -> None:
-    result_paths = sys.argv[1:] if len(sys.argv) > 1 else ["/home/user/scoring/results.json"]
-    method_metrics: Dict[str, Dict[str, float]] = {}
-
-    for results_path in result_paths:
-        if not os.path.exists(results_path):
-            print(f"Error: Results file not found: {results_path}", file=sys.stderr)
-            sys.exit(1)
-
-        results = load_results(results_path)
-        key = method_key(results_path, results)
-        selected = select_public_slice(results)
-        metrics = evaluate_pairs(selected)
-        if key in method_metrics:
-            raise ValueError(f"Duplicate method key inferred for train slice: {key}")
-        method_metrics[key] = metrics
-        print(f"{key}:")
-        print(json.dumps(metrics, indent=2))
-
-    payload = scores_payload(method_metrics)
-
+    payload = {"slice": SLICE, "_status": status,
+               "experiments": {e: {"results": results[e]} for e in WORST}}
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_PATH, "w") as f:
-        json.dump(payload, f, indent=2)
-
-    print(f"\nTrain scores written to {OUTPUT_PATH}")
+    OUTPUT_PATH.write_text(json.dumps(payload, indent=2))
+    print("\n" + json.dumps(payload, indent=2))
+    print(f"\nscores written to {OUTPUT_PATH}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))

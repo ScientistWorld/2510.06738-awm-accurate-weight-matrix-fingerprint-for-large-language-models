@@ -90,6 +90,8 @@ def load_vocab_from_dir(directory_path: str) -> Optional[Dict]:
             vocab = tokenizer_data.get('model', {}).get('vocab')
             if vocab and isinstance(vocab, dict):
                 return vocab
+            if vocab and isinstance(vocab, list):  # Unigram: [[piece, score], ...]
+                return {item[0]: i for i, item in enumerate(vocab)}
         except Exception:
             pass
 
@@ -127,8 +129,11 @@ def load_vocab_from_dir(directory_path: str) -> Optional[Dict]:
 
 
 def find_overlapping_vocab(vocab1: Dict, vocab2: Dict,
-                          max_tokens: int = 5000) -> Tuple[List, List, List]:
-    """Find overlapping tokens between two vocabularies, subsampled for memory efficiency."""
+                          max_tokens: Optional[int] = None) -> Tuple[List, List, List]:
+    """Find the tokens shared by two vocabularies (Algorithm 1, line 2).
+
+    The paper uses every shared token. ``max_tokens`` optionally subsamples
+    evenly spaced shared tokens (Appendix C.1 ablation)."""
     if not vocab1 or not vocab2:
         return [], [], []
 
@@ -136,7 +141,7 @@ def find_overlapping_vocab(vocab1: Dict, vocab2: Dict,
     tokens2 = set(vocab2.keys())
     overlapping_tokens = sorted(list(tokens1.intersection(tokens2)))
 
-    if len(overlapping_tokens) <= max_tokens:
+    if max_tokens is None or max_tokens <= 0 or len(overlapping_tokens) <= max_tokens:
         indices1 = [vocab1[token] for token in overlapping_tokens]
         indices2 = [vocab2[token] for token in overlapping_tokens]
         return overlapping_tokens, indices1, indices2
@@ -396,19 +401,18 @@ def compute_qk_cka_similarity(weights1: Dict, weights2: Dict,
         indices_t = torch.tensor(subselect_indices, dtype=torch.long, device=device)
         signs_t = torch.tensor(subselect_signs, dtype=torch.float32, device=device) if subselect_signs is not None else None
 
+    # Move every layer's Q/K to the compute device once (float32).
+    dev1 = {l: {n: t.float().to(device) for n, t in weights1[l].items() if n in ('q', 'k')} for l in layers1}
+    dev2 = {l: {n: t.float().to(device) for n, t in weights2[l].items() if n in ('q', 'k')} for l in layers2}
+
     def score_layer_pair(l1: int, l2: int) -> Optional[Tuple[float, float]]:
-        w1, w2 = weights1[l1], weights2[l2]
+        w1, w2 = dev1[l1], dev2[l2]
 
-        q1, k1 = w1.get('q'), w1.get('k')
-        q2, k2 = w2.get('q'), w2.get('k')
+        q1_f, k1_f = w1.get('q'), w1.get('k')
+        q2_f, k2_f = w2.get('q'), w2.get('k')
 
-        if not all([q1 is not None, k1 is not None, q2 is not None, k2 is not None]):
+        if not all([q1_f is not None, k1_f is not None, q2_f is not None, k2_f is not None]):
             return None
-
-        q1_f = q1.float().to(device)
-        k1_f = k1.float().to(device)
-        q2_f = q2.float().to(device)
-        k2_f = k2.float().to(device)
 
         if subselect_indices is not None and base_model_is_first is not None:
             # Apply alignment: permutation was computed assuming the LARGER embedding = base
@@ -642,7 +646,8 @@ def _alignment_from_model_data(data1: Dict, data2: Dict, device: str = 'cpu'):
     if emb1 is None or emb2 is None or not vocab1 or not vocab2:
         return None, None, None
 
-    max_tokens = int(os.environ.get('AWM_MAX_SHARED_TOKENS', '1000'))
+    # Paper setting: all shared tokens. AWM_MAX_SHARED_TOKENS > 0 subsamples (ablation only).
+    max_tokens = int(os.environ.get('AWM_MAX_SHARED_TOKENS', '0'))
     _, idx1, idx2 = find_overlapping_vocab(vocab1, vocab2, max_tokens=max_tokens)
     if not idx1 or not idx2:
         return None, None, None
@@ -733,3 +738,79 @@ def run_pairwise_evaluation(pairs: List[Tuple[str, str, str]],
         result['label'] = label
         results.append(result)
     return results
+
+
+# ---------------------------------------------------------------------------
+# Lazy loading: only the word embeddings and the Q/K matrices are read.
+# ---------------------------------------------------------------------------
+
+_EMB_KEYS = (
+    'model.embed_tokens.weight', 'gpt_neox.embed_in.weight', 'model.decoder.embed_tokens.weight',
+    'transformer.wte.weight', 'model.language_model.embed_tokens.weight',
+    'language_model.model.embed_tokens.weight', 'model.text_model.embed_tokens.weight',
+)
+
+
+def _tensor_index(directory_path: str) -> Dict[str, str]:
+    """Map tensor name -> safetensors file for a checkpoint directory."""
+    from safetensors import safe_open
+    index = {}
+    for fn in sorted(os.listdir(directory_path)):
+        if fn.endswith('.safetensors'):
+            with safe_open(os.path.join(directory_path, fn), framework='pt') as f:
+                for k in f.keys():
+                    index[k] = fn
+    return index
+
+
+def load_model_data_lazy(model_path: str, keep_dtype=torch.bfloat16) -> Optional[Dict]:
+    """Read only what Algorithm 1 needs: word embeddings, per-layer Q and K, vocab."""
+    from safetensors import safe_open
+    cfg_path = os.path.join(model_path, 'config.json')
+    cfg = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
+    index = _tensor_index(model_path)
+    if not index:  # .bin checkpoints: fall back to the full loader
+        data = load_model_data(model_path)
+        return data
+    handles = {}
+
+    def get(name):
+        fn = index[name]
+        if fn not in handles:
+            handles[fn] = safe_open(os.path.join(model_path, fn), framework='pt')
+        return handles[fn].get_tensor(name)
+
+    emb = None
+    for k in _EMB_KEYS:
+        if k in index:
+            emb = get(k).to(keep_dtype)
+            break
+    weights = collections.defaultdict(dict)
+    heads = cfg.get('num_attention_heads')
+    for name in index:
+        m = re.search(r'\.(layers|h|blocks)\.(\d+)\.', name)
+        if not m:
+            continue
+        layer = int(m.group(2))
+        if name.endswith('self_attn.q_proj.weight'):
+            weights[layer]['q'] = get(name).to(keep_dtype)
+        elif name.endswith('self_attn.k_proj.weight'):
+            weights[layer]['k'] = get(name).to(keep_dtype)
+        elif name.endswith('attention.query_key_value.weight') and heads:
+            # GPT-NeoX layout: rows grouped per head as [q(hd), k(hd), v(hd)]
+            w = get(name)
+            d_in = w.shape[1]
+            hd = w.shape[0] // (3 * heads)
+            w = w.reshape(heads, 3, hd, d_in)
+            weights[layer]['q'] = w[:, 0].reshape(heads * hd, d_in).to(keep_dtype).clone()
+            weights[layer]['k'] = w[:, 1].reshape(heads * hd, d_in).to(keep_dtype).clone()
+    handles.clear()
+    hidden_dim = emb.shape[1] if emb is not None else None
+    return {
+        'weights': dict(weights),
+        'vocab': load_vocab_from_dir(model_path),
+        'emb': emb,
+        'hidden_dim': hidden_dim,
+        'name': os.path.basename(os.path.normpath(model_path)),
+        'path': model_path,
+    }

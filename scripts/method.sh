@@ -1,18 +1,12 @@
 #!/bin/bash
-# Run the AWM method on model pairs.
+# Run the AWM similarity method on a manifest (the interface every method in
+# this gym implements):
 #
-# Loads each model ONCE into memory, then reuses cached data for all pair comparisons.
-# This avoids repeated loading which causes OOM.
-
-set -e
-
+#   bash scripts/method.sh MANIFEST.json OUT.json
+#
+# MANIFEST: {"models": {id: model_dir}, "pairs": [{"pair_id", "model_a", "model_b"}]}
+# OUT:      {pair_id: similarity in [0, 1]}
+# To score the method, use scripts/evaluate_train.sh (or evaluate_test.sh).
+set -euo pipefail
 cd /home/user
-
-export HF_HOME=/home/user/data/downloads/hf_cache
-export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
-export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
-export AWM_MAX_SHARED_TOKENS="${AWM_MAX_SHARED_TOKENS:-512}"
-
-mkdir -p /home/user/scoring
-
-python3 scripts/run_awm.py
+exec bash method/similarity.sh "$@"

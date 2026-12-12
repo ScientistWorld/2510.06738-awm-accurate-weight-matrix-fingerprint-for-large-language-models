@@ -1,0 +1,230 @@
+{
+ "q05": {
+  "repo": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "dir": "Qwen2.5-0.5B",
+  "files": {
+   "model.safetensors": {
+    "size": 988097824,
+    "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+   },
+   "config.json": {
+    "size": 681,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q05_inst": {
+  "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dir": "Qwen2.5-0.5B-Instruct",
+  "files": {
+   "model.safetensors": {
+    "size": 988097824,
+    "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+   },
+   "config.json": {
+    "size": 659,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q05_coder": {
+  "repo": "Qwen/Qwen2.5-Coder-0.5B",
+  "revision": "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+  "dir": "Qwen2.5-Coder-0.5B",
+  "files": {
+   "model.safetensors": {
+    "size": 988097824,
+    "sha256": "aff8914ec707fcaf9e2d4dc97197cded50b1c63e1d3a7a82e56f54d83ea47f80"
+   },
+   "config.json": {
+    "size": 659,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q306_base": {
+  "repo": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "dir": "Qwen3-0.6B-Base",
+  "files": {
+   "model.safetensors": {
+    "size": 1192135096,
+    "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+   },
+   "config.json": {
+    "size": 727,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q306": {
+  "repo": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "dir": "Qwen3-0.6B",
+  "files": {
+   "model.safetensors": {
+    "size": 1503300328,
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+   },
+   "config.json": {
+    "size": 726,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+   }
+  }
+ },
+ "s2": {
+  "repo": "HuggingFaceTB/SmolLM2-360M",
+  "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "dir": "SmolLM2-360M",
+  "files": {
+   "model.safetensors": {
+    "size": 723674912,
+    "sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f"
+   },
+   "config.json": {
+    "size": 689,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2104556,
+    "sha256": null
+   }
+  }
+ },
+ "s2_inst": {
+  "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "dir": "SmolLM2-360M-Instruct",
+  "files": {
+   "model.safetensors": {
+    "size": 723674912,
+    "sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e"
+   },
+   "config.json": {
+    "size": 846,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2104556,
+    "sha256": null
+   }
+  }
+ },
+ "py160_early": {
+  "repo": "EleutherAI/pythia-160m",
+  "revision": "b4789743284a9d0df2f0b9676e8a26c45b8da27e",
+  "dir": "pythia-160m-step36000",
+  "files": {
+   "model.safetensors": {
+    "size": 649308728,
+    "sha256": "fe2acc7d2d9c91c26b4843fed24cc1dcb8047ac743a4a35712dbf41d919d0e59"
+   },
+   "config.json": {
+    "size": 569,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ },
+ "py160": {
+  "repo": "EleutherAI/pythia-160m",
+  "revision": "50f5173d932e8e61f858120bcb800b97af589f46",
+  "dir": "pythia-160m",
+  "files": {
+   "model.safetensors": {
+    "size": 374998696,
+    "sha256": "29d2e457a664e41c12c735f20a36dc0956a665f614a54ce5db21a32e75965270"
+   },
+   "config.json": {
+    "size": 569,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ },
+ "py160_s1": {
+  "repo": "EleutherAI/pythia-160m-seed1",
+  "revision": "5ed55222b3092e69edcfa5fa646b7aac0b7e03d9",
+  "dir": "pythia-160m-seed1",
+  "files": {
+   "model.safetensors": {
+    "size": 374998692,
+    "sha256": "04b9c2696fbcffeabf656a445c58bd8be5d03ae3674f4b50081a3940c26d40e0"
+   },
+   "config.json": {
+    "size": 569,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ },
+ "py160_s2": {
+  "repo": "EleutherAI/pythia-160m-seed2",
+  "revision": "6e9b9f6270d1d624f9d7188c1e8909600c4efae2",
+  "dir": "pythia-160m-seed2",
+  "files": {
+   "model.safetensors": {
+    "size": 374998696,
+    "sha256": "f11c990108b1169dc7103af91c47b65834473e57eb6b44e511bb633eb951e9ac"
+   },
+   "config.json": {
+    "size": 569,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ },
+ "py160_s3": {
+  "repo": "EleutherAI/pythia-160m-seed3",
+  "revision": "a74886a25b5f4ffb3b9a0fa80bd02750f13461bd",
+  "dir": "pythia-160m-seed3",
+  "files": {
+   "model.safetensors": {
+    "size": 374998692,
+    "sha256": "e0eea4b172c6e8245b9862f15d0f34d4b7b15fc7602fe26dc6ed35ffef5bc4eb"
+   },
+   "config.json": {
+    "size": 569,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ }
+}

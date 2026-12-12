@@ -1,43 +1,15 @@
 #!/bin/bash
-# Held-out test evaluation script for AWM model fingerprinting.
+# Hidden-test evaluation.
 #
-# Computes classification metrics from pairwise similarity result artifacts.
-# Discovers scoring/results*.json by default, writes to scoring/scores_test.json.
+# Materialises the hidden panel from the pinned source checkpoints (every model
+# a method sees is a freshly re-parameterised copy under an opaque name), runs
+# every method on disk through its similarity.sh, scores the returned
+# similarities against labels held only by the evaluator, and writes
+# scoring/scores_test.json.
 #
 # Usage:
-#   bash scripts/evaluate_test.sh
-#   bash scripts/evaluate_test.sh /home/user/scoring/results.json [...]
-
-set -e
-
+#   bash scripts/evaluate_test.sh                # method/ and every baseline/<name>/
+#   bash scripts/evaluate_test.sh DIR [DIR ...]  # only these method directories
+set -euo pipefail
 cd /home/user
-
-export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
-
-if [ "$#" -gt 0 ]; then
-    RESULTS_FILES=("$@")
-else
-    mapfile -t RESULTS_FILES < <(
-        find /home/user/scoring -maxdepth 1 -type f \
-            \( -name 'results.json' -o -name 'results_*.json' \) | sort
-    )
-fi
-
-if [ "${#RESULTS_FILES[@]}" -eq 0 ]; then
-    echo "Error: no result artifacts found in /home/user/scoring"
-    echo "Run a method first to generate scoring/results.json or scoring/results_<method>.json."
-    exit 1
-fi
-
-for results_file in "${RESULTS_FILES[@]}"; do
-    if [ ! -f "$results_file" ]; then
-        echo "Error: Results file not found: $results_file"
-        exit 1
-    fi
-done
-
-echo "=== AWM Held-Out Test Evaluation ==="
-printf 'Result artifacts:\n'
-printf '  %s\n' "${RESULTS_FILES[@]}"
-
-python3 eval/test/evaluate.py "${RESULTS_FILES[@]}"
+exec python3 eval/test/evaluate.py "$@"

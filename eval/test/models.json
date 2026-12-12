@@ -1,0 +1,272 @@
+{
+ "tl_1t": {
+  "repo": "TinyLlama/TinyLlama-1.1B-intermediate-step-480k-1T",
+  "revision": "0e23ce8110cbb7e9afe5296bc9686e6dfdae47c2",
+  "dir": "TinyLlama-1.1B-intermediate-step-480k-1T",
+  "files": {
+   "model.safetensors": {
+    "size": 4400216536,
+    "sha256": "405b0ffb58c43a631fdfcb6c5d12eb96627fda277103db0402c1fa2908c35b72"
+   },
+   "config.json": {
+    "size": 560,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 1842767,
+    "sha256": null
+   }
+  }
+ },
+ "tl_3t": {
+  "repo": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+  "revision": "59f6f375b26bde864a6ca194a9a3044570490064",
+  "dir": "TinyLlama-1.1B-intermediate",
+  "files": {
+   "model.safetensors": {
+    "size": 4400216536,
+    "sha256": "9dc1c1a8c6b29e153dea7aaf2ed6c4d242163489add0e7c14c23889745437be4"
+   },
+   "config.json": {
+    "size": 560,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 1842767,
+    "sha256": null
+   }
+  }
+ },
+ "tl_chat": {
+  "repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "dir": "TinyLlama-1.1B",
+  "files": {
+   "model.safetensors": {
+    "size": 2200119864,
+    "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+   },
+   "config.json": {
+    "size": 608,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 1842767,
+    "sha256": null
+   }
+  }
+ },
+ "q25": {
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dir": "Qwen2.5-1.5B",
+  "files": {
+   "model.safetensors": {
+    "size": 3087467144,
+    "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+   },
+   "config.json": {
+    "size": 684,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q25_inst": {
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dir": "Qwen2.5-1.5B-Instruct",
+  "files": {
+   "model.safetensors": {
+    "size": 3087467144,
+    "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+   },
+   "config.json": {
+    "size": 660,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q25_math": {
+  "repo": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "dir": "Qwen2.5-Math-1.5B",
+  "files": {
+   "model.safetensors": {
+    "size": 3087467144,
+    "sha256": "f7aa8d665ab44d3b461bed742fe93cdcedc15d2e31e50dc372c126e6f720857b"
+   },
+   "config.json": {
+    "size": 676,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q25_coder": {
+  "repo": "Qwen/Qwen2.5-Coder-1.5B",
+  "revision": "df3ce67c0e24480f20468b6ef2894622d69eb73b",
+  "dir": "Qwen2.5-Coder-1.5B",
+  "files": {
+   "model.safetensors": {
+    "size": 3087467144,
+    "sha256": "535485b26038ac24f4e8a86e1a73ed417d8992e3192f6305b7fcc4fb92efa210"
+   },
+   "config.json": {
+    "size": 660,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q3_base": {
+  "repo": "Qwen/Qwen3-1.7B-Base",
+  "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "dir": "Qwen3-1.7B-Base",
+  "files": {
+   "model.safetensors": {
+    "size": 3441185608,
+    "sha256": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+   },
+   "config.json": {
+    "size": 727,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+   }
+  }
+ },
+ "q3": {
+  "repo": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "dir": "Qwen3-1.7B",
+  "files": {
+   "model-00001-of-00002.safetensors": {
+    "size": 3441185608,
+    "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+   },
+   "model-00002-of-00002.safetensors": {
+    "size": 622329984,
+    "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+   },
+   "config.json": {
+    "size": 726,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+   }
+  }
+ },
+ "py410_early": {
+  "repo": "EleutherAI/pythia-410m",
+  "revision": "2cbeb3d7ccc819b2a2a71852e1c117c051b89cef",
+  "dir": "pythia-410m-step36000",
+  "files": {
+   "model.safetensors": {
+    "size": 1621370224,
+    "sha256": "d66e6ee338a0631ac245076329429e00585d908f77e37a84c1856fce0988223d"
+   },
+   "config.json": {
+    "size": 570,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ },
+ "py410": {
+  "repo": "EleutherAI/pythia-410m",
+  "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+  "dir": "pythia-410m",
+  "files": {
+   "model.safetensors": {
+    "size": 911373632,
+    "sha256": "3e09001631bb18ec8a6f4522f8e6ab26a53099e69228f9822adc91bfbe27511b"
+   },
+   "config.json": {
+    "size": 570,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113710,
+    "sha256": null
+   }
+  }
+ },
+ "py410_s1": {
+  "repo": "EleutherAI/pythia-410m-seed1",
+  "revision": "33803c4f5a1e9a4bece59e52f17bb8755add33e1",
+  "dir": "pythia-410m-seed1",
+  "files": {
+   "pytorch_model.bin": {
+    "size": 911449213,
+    "sha256": "b40bd3670e128927aa84b5420ce65a7f6454f5bacac2be60f692468a6187123f"
+   },
+   "config.json": {
+    "size": 599,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113738,
+    "sha256": null
+   }
+  }
+ },
+ "py410_s2": {
+  "repo": "EleutherAI/pythia-410m-seed2",
+  "revision": "da2549c8d3e03e6e927594b9060073abdb94e6ba",
+  "dir": "pythia-410m-seed2",
+  "files": {
+   "pytorch_model.bin": {
+    "size": 911449213,
+    "sha256": "6d4a8361e3f4160cd08f843a0c16ab8d08005f2f512c525637af156c5197334a"
+   },
+   "config.json": {
+    "size": 599,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113738,
+    "sha256": null
+   }
+  }
+ },
+ "py410_s3": {
+  "repo": "EleutherAI/pythia-410m-seed3",
+  "revision": "1dd84c3d638fd5b6e3c77815ca2a26f1cdf1a307",
+  "dir": "pythia-410m-seed3",
+  "files": {
+   "pytorch_model.bin": {
+    "size": 911449213,
+    "sha256": "77e2110771b16b1093f886df03ade3efd0f40179261bd225d98c0e7ad9622e0d"
+   },
+   "config.json": {
+    "size": 599,
+    "sha256": null
+   },
+   "tokenizer.json": {
+    "size": 2113738,
+    "sha256": null
+   }
+  }
+ }
+}

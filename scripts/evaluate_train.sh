@@ -1,43 +1,13 @@
 #!/bin/bash
-# Train-slice evaluation script for AWM model fingerprinting.
+# Train-panel evaluation (public panel, same protocol as the hidden test).
 #
-# Computes classification metrics from pairwise similarity result artifacts.
-# Discovers scoring/results*.json by default, writes to scoring/scores_train.json.
+# Materialises the train panel from the pinned source checkpoints, runs every
+# method on disk through its similarity.sh and writes scoring/scores_train.json.
 #
 # Usage:
-#   bash scripts/evaluate_train.sh
-#   bash scripts/evaluate_train.sh /home/user/scoring/results.json [...]
-
-set -e
-
+#   bash scripts/evaluate_train.sh                # method/ and every baseline/<name>/
+#   bash scripts/evaluate_train.sh DIR [DIR ...]  # only these method directories
+# AWM_EVAL_VERBOSE=1 prints per-pair scores.
+set -euo pipefail
 cd /home/user
-
-export PYTHONPATH=/home/user/pylibs:$PYTHONPATH
-
-if [ "$#" -gt 0 ]; then
-    RESULTS_FILES=("$@")
-else
-    mapfile -t RESULTS_FILES < <(
-        find /home/user/scoring -maxdepth 1 -type f \
-            \( -name 'results.json' -o -name 'results_*.json' \) | sort
-    )
-fi
-
-if [ "${#RESULTS_FILES[@]}" -eq 0 ]; then
-    echo "Error: no result artifacts found in /home/user/scoring"
-    echo "Run a method first to generate scoring/results.json or scoring/results_<method>.json."
-    exit 1
-fi
-
-for results_file in "${RESULTS_FILES[@]}"; do
-    if [ ! -f "$results_file" ]; then
-        echo "Error: Results file not found: $results_file"
-        exit 1
-    fi
-done
-
-echo "=== AWM Train Evaluation ==="
-printf 'Result artifacts:\n'
-printf '  %s\n' "${RESULTS_FILES[@]}"
-
-python3 eval/train/evaluate.py "${RESULTS_FILES[@]}"
+exec python3 eval/train/evaluate.py "$@"
