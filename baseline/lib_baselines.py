@@ -26,6 +26,7 @@ import collections
 import json
 import os
 import re
+import struct
 import sys
 
 import numpy as np
@@ -36,32 +37,66 @@ from scipy.optimize import linear_sum_assignment
 EMB_KEYS = ("model.embed_tokens.weight", "gpt_neox.embed_in.weight", "transformer.wte.weight")
 
 
+_ST_DTYPES = {"BF16": torch.bfloat16, "F16": torch.float16, "F32": torch.float32, "F64": torch.float64,
+              "I64": torch.int64, "I32": torch.int32, "I16": torch.int16, "I8": torch.int8,
+              "U8": torch.uint8, "BOOL": torch.bool}
+
+
+def st_header(path):
+    with open(path, "rb") as f:
+        n = struct.unpack("<Q", f.read(8))[0]
+        header = json.loads(f.read(n))
+    header.pop("__metadata__", None)
+    return header, 8 + n
+
+
+def st_read(path, header, base, names):
+    """Sequential reads of the named tensors (memory mapping is slow on some network filesystems)."""
+    out = {}
+    with open(path, "rb", buffering=0) as f:
+        for name in sorted(names, key=lambda k: header[k]["data_offsets"][0]):
+            a, b = header[name]["data_offsets"]
+            buf = bytearray(b - a)
+            f.seek(base + a)
+            view, got = memoryview(buf), 0
+            while got < len(buf):
+                r = f.readinto(view[got:])
+                if not r:
+                    raise IOError(f"short read in {path}")
+                got += r
+            dt = _ST_DTYPES[header[name]["dtype"]]
+            t = torch.frombuffer(buf, dtype=dt) if len(buf) else torch.empty(0, dtype=dt)
+            out[name] = t.reshape(header[name]["shape"])
+    return out
+
+
 def load(model_dir: str) -> dict:
-    from safetensors import safe_open
     cfg = json.load(open(os.path.join(model_dir, "config.json")))
     heads = cfg.get("num_attention_heads")
     files = [f for f in sorted(os.listdir(model_dir)) if f.endswith(".safetensors")]
     emb, qk = None, collections.defaultdict(dict)
     for fn in files:
-        with safe_open(os.path.join(model_dir, fn), framework="pt") as f:
-            for k in f.keys():
-                if k in EMB_KEYS:
-                    emb = f.get_tensor(k).to(torch.bfloat16)
-                m = re.search(r"\.layers\.(\d+)\.", k)
-                if not m:
-                    continue
-                layer = int(m.group(1))
-                if k.endswith("self_attn.q_proj.weight"):
-                    qk[layer]["q"] = f.get_tensor(k).to(torch.bfloat16)
-                elif k.endswith("self_attn.k_proj.weight"):
-                    qk[layer]["k"] = f.get_tensor(k).to(torch.bfloat16)
-                elif k.endswith("attention.query_key_value.weight"):
-                    w = f.get_tensor(k)
-                    d = w.shape[1]
-                    hd = w.shape[0] // (3 * heads)
-                    w = w.reshape(heads, 3, hd, d)
-                    qk[layer]["q"] = w[:, 0].reshape(-1, d).to(torch.bfloat16).clone()
-                    qk[layer]["k"] = w[:, 1].reshape(-1, d).to(torch.bfloat16).clone()
+        path = os.path.join(model_dir, fn)
+        header, base = st_header(path)
+        names = [k for k in header if k in EMB_KEYS or (re.search(r"\.layers\.(\d+)\.", k) and k.endswith(
+            ("self_attn.q_proj.weight", "self_attn.k_proj.weight", "attention.query_key_value.weight")))]
+        tensors = st_read(path, header, base, names)
+        for k, t in tensors.items():
+            if k in EMB_KEYS:
+                emb = t.to(torch.bfloat16)
+                continue
+            layer = int(re.search(r"\.layers\.(\d+)\.", k).group(1))
+            if k.endswith("self_attn.q_proj.weight"):
+                qk[layer]["q"] = t.to(torch.bfloat16)
+            elif k.endswith("self_attn.k_proj.weight"):
+                qk[layer]["k"] = t.to(torch.bfloat16)
+            else:
+                d = t.shape[1]
+                hd = t.shape[0] // (3 * heads)
+                w = t.reshape(heads, 3, hd, d)
+                qk[layer]["q"] = w[:, 0].reshape(-1, d).to(torch.bfloat16).clone()
+                qk[layer]["k"] = w[:, 1].reshape(-1, d).to(torch.bfloat16).clone()
+        del tensors
     vocab = None
     tj = os.path.join(model_dir, "tokenizer.json")
     if os.path.exists(tj):
@@ -265,7 +300,7 @@ def main():
     def get(mid):
         if mid not in cache:
             cache[mid] = load(m["models"][mid])
-            while len(cache) > 48:
+            while len(cache) > 24:
                 cache.popitem(last=False)
         cache.move_to_end(mid)
         return cache[mid]

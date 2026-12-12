@@ -751,60 +751,100 @@ _EMB_KEYS = (
 )
 
 
+_ST_DTYPES = {
+    'BF16': torch.bfloat16, 'F16': torch.float16, 'F32': torch.float32, 'F64': torch.float64,
+    'I64': torch.int64, 'I32': torch.int32, 'I16': torch.int16, 'I8': torch.int8, 'U8': torch.uint8,
+    'BOOL': torch.bool,
+}
+
+
+def _st_header(path: str):
+    """Parse a safetensors header: returns ({name: meta}, data_start_offset)."""
+    import struct
+    with open(path, 'rb') as f:
+        n = struct.unpack('<Q', f.read(8))[0]
+        header = json.loads(f.read(n))
+    header.pop('__metadata__', None)
+    return header, 8 + n
+
+
+def _st_read(path: str, header: Dict, base: int, names) -> Dict[str, torch.Tensor]:
+    """Read the named tensors with plain sequential reads (no memory mapping,
+    which is very slow on some network filesystems)."""
+    out = {}
+    with open(path, 'rb', buffering=0) as f:
+        for name in sorted(names, key=lambda k: header[k]['data_offsets'][0]):
+            meta = header[name]
+            start, end = meta['data_offsets']
+            buf = bytearray(end - start)
+            f.seek(base + start)
+            view, got = memoryview(buf), 0
+            while got < len(buf):
+                r = f.readinto(view[got:])
+                if not r:
+                    raise IOError(f'short read in {path}')
+                got += r
+            dt = _ST_DTYPES[meta['dtype']]
+            t = torch.frombuffer(buf, dtype=dt) if len(buf) else torch.empty(0, dtype=dt)
+            out[name] = t.reshape(meta['shape'])
+    return out
+
+
 def _tensor_index(directory_path: str) -> Dict[str, str]:
     """Map tensor name -> safetensors file for a checkpoint directory."""
-    from safetensors import safe_open
     index = {}
     for fn in sorted(os.listdir(directory_path)):
         if fn.endswith('.safetensors'):
-            with safe_open(os.path.join(directory_path, fn), framework='pt') as f:
-                for k in f.keys():
-                    index[k] = fn
+            header, _ = _st_header(os.path.join(directory_path, fn))
+            for k in header:
+                index[k] = fn
     return index
 
 
 def load_model_data_lazy(model_path: str, keep_dtype=torch.bfloat16) -> Optional[Dict]:
     """Read only what Algorithm 1 needs: word embeddings, per-layer Q and K, vocab."""
-    from safetensors import safe_open
     cfg_path = os.path.join(model_path, 'config.json')
     cfg = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
-    index = _tensor_index(model_path)
-    if not index:  # .bin checkpoints: fall back to the full loader
-        data = load_model_data(model_path)
-        return data
-    handles = {}
-
-    def get(name):
-        fn = index[name]
-        if fn not in handles:
-            handles[fn] = safe_open(os.path.join(model_path, fn), framework='pt')
-        return handles[fn].get_tensor(name)
-
-    emb = None
-    for k in _EMB_KEYS:
-        if k in index:
-            emb = get(k).to(keep_dtype)
-            break
-    weights = collections.defaultdict(dict)
+    files = [fn for fn in sorted(os.listdir(model_path)) if fn.endswith('.safetensors')]
+    if not files:  # .bin checkpoints: fall back to the full loader
+        return load_model_data(model_path)
+    headers = {fn: _st_header(os.path.join(model_path, fn)) for fn in files}
     heads = cfg.get('num_attention_heads')
-    for name in index:
+    emb_name = None
+    wanted = {fn: [] for fn in files}
+    for fn, (header, _) in headers.items():
+        for name in header:
+            if name in _EMB_KEYS and emb_name is None:
+                emb_name = name
+                wanted[fn].append(name)
+            elif re.search(r'\.(layers|h|blocks)\.(\d+)\.', name) and (
+                    name.endswith(('self_attn.q_proj.weight', 'self_attn.k_proj.weight'))
+                    or (name.endswith('attention.query_key_value.weight') and heads)):
+                wanted[fn].append(name)
+    tensors = {}
+    for fn, names in wanted.items():
+        header, base = headers[fn]
+        tensors.update(_st_read(os.path.join(model_path, fn), header, base, names))
+
+    emb = tensors[emb_name].to(keep_dtype) if emb_name is not None else None
+    weights = collections.defaultdict(dict)
+    for name, w in tensors.items():
         m = re.search(r'\.(layers|h|blocks)\.(\d+)\.', name)
         if not m:
             continue
         layer = int(m.group(2))
         if name.endswith('self_attn.q_proj.weight'):
-            weights[layer]['q'] = get(name).to(keep_dtype)
+            weights[layer]['q'] = w.to(keep_dtype)
         elif name.endswith('self_attn.k_proj.weight'):
-            weights[layer]['k'] = get(name).to(keep_dtype)
-        elif name.endswith('attention.query_key_value.weight') and heads:
+            weights[layer]['k'] = w.to(keep_dtype)
+        elif name.endswith('attention.query_key_value.weight'):
             # GPT-NeoX layout: rows grouped per head as [q(hd), k(hd), v(hd)]
-            w = get(name)
             d_in = w.shape[1]
             hd = w.shape[0] // (3 * heads)
             w = w.reshape(heads, 3, hd, d_in)
             weights[layer]['q'] = w[:, 0].reshape(heads * hd, d_in).to(keep_dtype).clone()
             weights[layer]['k'] = w[:, 1].reshape(heads * hd, d_in).to(keep_dtype).clone()
-    handles.clear()
+    del tensors
     hidden_dim = emb.shape[1] if emb is not None else None
     return {
         'weights': dict(weights),

@@ -288,13 +288,12 @@ def scratch_root() -> Path:
     env = os.environ.get("AWM_EVAL_SCRATCH")
     if env:
         return Path(env)
-    # prefer a large local/RAM-backed filesystem: the panel is written once and read many times
-    for cand in ("/dev/shm", "/tmp"):
-        try:
-            if shutil.disk_usage(cand).free > 400 * 2**30:
-                return Path(cand)
-        except OSError:
-            pass
+    # a large local /tmp if there is one (RAM-backed /dev/shm would count against job memory)
+    try:
+        if shutil.disk_usage("/tmp").free > 400 * 2**30:
+            return Path("/tmp")
+    except OSError:
+        pass
     return WORKSPACE / ".eval_scratch"
 
 

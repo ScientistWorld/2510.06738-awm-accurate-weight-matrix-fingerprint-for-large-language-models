@@ -12,7 +12,6 @@
 set -uo pipefail
 cd /home/user
 export PYTHONUNBUFFERED=1
-export AWM_CACHE_MODELS=64
 H=hardening
 J=$H/joblogs
 mkdir -p "$J"
@@ -46,6 +45,7 @@ spec = importlib.util.spec_from_file_location("ev", "/home/user/eval/test/evalua
 ev = importlib.util.module_from_spec(spec); spec.loader.exec_module(ev)
 keys = [k for k, _ in ev.discover_methods([])]
 d = json.load(open(sys.argv[1]))
+keys = [k for k in keys if k in d["_status"]]
 out = {"slice": d["slice"], "_status": {k: d["_status"][k] for k in keys},
        "experiments": {e: {"results": {k: v["results"][k] for k in keys}} for e, v in d["experiments"].items()}}
 json.dump(out, open(sys.argv[2], "w"), indent=2)
