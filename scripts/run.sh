@@ -3,14 +3,16 @@
 # under hardening/ as it finishes; a failing step does not stop later steps.
 #
 #   1. output-preservation self-test of the evaluator's weight transforms
-#   2. official train scores   (scripts/evaluate_train.sh, no arguments)
-#   3. official test scores    (scripts/evaluate_test.sh,  no arguments)
-#   4. hidden test: reference, baselines, variants and shortcut probes (verbose)
-#   5. hidden test re-drawn with a second panel seed (noise check, subset)
-#   6. train panel: same set as step 4 (verbose)
+#   2. hidden test: reference, baselines, variants and shortcut probes (verbose);
+#      scoring/scores_test.json = the rows of the methods on disk (method/ and
+#      baseline/*), i.e. what `bash scripts/evaluate_test.sh` with no arguments
+#      writes (the panel is deterministic, so the rows are identical)
+#   3. train panel: same set; scoring/scores_train.json likewise
+#   4. hidden test re-drawn with a second panel seed (noise check, subset)
 set -uo pipefail
 cd /home/user
 export PYTHONUNBUFFERED=1
+export AWM_CACHE_MODELS=64
 H=hardening
 J=$H/joblogs
 mkdir -p "$J"
@@ -19,20 +21,10 @@ step() { echo; echo "=== [$(date '+%F %T')] $*"; }
 step "0. environment"
 nvidia-smi || true
 python3 -c "import torch, safetensors, scipy, numpy; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
-df -h /tmp /home/user | cat
-free -g || true
+nproc; df -h /tmp /home/user | cat
 
 step "1. manipulation self-test"
 python3 $H/verify_manipulations.py 2>&1 | tee $J/verify_manipulations.log
-
-step "2. official train scores"
-bash scripts/evaluate_train.sh 2>&1 | tee $J/train_official.log
-cp scoring/scores_train.json $H/scores_train_official.json
-
-step "3. official test scores"
-bash scripts/evaluate_test.sh 2>&1 | tee $J/test_official.log
-cp scoring/scores_test.json $H/scores_test_official.json
-cp scoring/scores_test.json scoring/scores.json
 
 ALL=(method)
 for d in baseline/*/ $H/methods/awm_diag/ $H/methods/*/; do
@@ -43,13 +35,37 @@ for d in baseline/*/ $H/methods/awm_diag/ $H/methods/*/; do
 done
 echo "method set: ${ALL[*]}"
 
-step "4. hidden test, all methods"
+# keep only the methods on disk that the no-argument evaluator would score
+official() {  # $1 = all-method scores file, $2 = output
+python3 - "$1" "$2" <<'PY'
+import json, sys
+sys.path.insert(0, "/home/user/eval/test")
+import importlib.util
+spec = importlib.util.spec_from_file_location("ev", "/home/user/eval/test/evaluate.py")
+ev = importlib.util.module_from_spec(spec); spec.loader.exec_module(ev)
+keys = [k for k, _ in ev.discover_methods([])]
+d = json.load(open(sys.argv[1]))
+out = {"slice": d["slice"], "_status": {k: d["_status"][k] for k in keys},
+       "experiments": {e: {"results": {k: v["results"][k] for k in keys}} for e, v in d["experiments"].items()}}
+json.dump(out, open(sys.argv[2], "w"), indent=2)
+print("official keys:", keys, "->", sys.argv[2])
+PY
+}
+
+step "2. hidden test, all methods"
 AWM_EVAL_VERBOSE=1 python3 eval/test/evaluate.py "${ALL[@]}" 2>&1 | tee $J/test_all.log
 cp scoring/scores_test.json $H/scores_test_all.json
 grep '^PAIRSCORES ' $J/test_all.log | sed 's/^PAIRSCORES //' > $H/pairs_test_all.jsonl
-cp $H/scores_test_official.json scoring/scores_test.json
+official $H/scores_test_all.json scoring/scores_test.json
+cp scoring/scores_test.json scoring/scores.json
 
-step "5. hidden test with a second panel seed (noise check)"
+step "3. train panel, all methods"
+AWM_EVAL_VERBOSE=1 python3 eval/train/evaluate.py "${ALL[@]}" 2>&1 | tee $J/train_all.log
+cp scoring/scores_train.json $H/scores_train_all.json
+grep '^PAIRSCORES ' $J/train_all.log | sed 's/^PAIRSCORES //' > $H/pairs_train_all.jsonl
+official $H/scores_train_all.json scoring/scores_train.json
+
+step "4. hidden test with a second panel seed (noise check)"
 S=$H/.seed_eval
 rm -rf "$S"; mkdir -p "$S"
 cp eval/test/evaluate.py eval/test/manipulate.py eval/test/models.json "$S/"
@@ -62,12 +78,6 @@ SUB=(method baseline/biased_cka baseline/biased_rbf baseline/huref baseline/no_l
 AWM_EVAL_VERBOSE=1 python3 "$S/evaluate.py" "${SUB[@]}" 2>&1 | tee $J/test_seed2.log
 grep '^PAIRSCORES ' $J/test_seed2.log | sed 's/^PAIRSCORES //' > $H/pairs_test_seed2.jsonl
 rm -rf "$S"
-
-step "6. train panel, all methods"
-AWM_EVAL_VERBOSE=1 python3 eval/train/evaluate.py "${ALL[@]}" 2>&1 | tee $J/train_all.log
-cp scoring/scores_train.json $H/scores_train_all.json
-grep '^PAIRSCORES ' $J/train_all.log | sed 's/^PAIRSCORES //' > $H/pairs_train_all.jsonl
-cp $H/scores_train_official.json scoring/scores_train.json
 
 step "done"
 ls -la $H scoring

@@ -265,7 +265,7 @@ def main():
     def get(mid):
         if mid not in cache:
             cache[mid] = load(m["models"][mid])
-            while len(cache) > 16:
+            while len(cache) > 48:
                 cache.popitem(last=False)
         cache.move_to_end(mid)
         return cache[mid]
