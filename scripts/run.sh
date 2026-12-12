@@ -21,7 +21,8 @@ step() { echo; echo "=== [$(date '+%F %T')] $*"; }
 step "0. environment"
 nvidia-smi || true
 python3 -c "import torch, safetensors, scipy, numpy; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
-nproc; df -h /tmp /home/user | cat
+nproc; df -h /tmp /dev/shm /home/user | cat
+free -g || true
 
 step "1. manipulation self-test"
 python3 $H/verify_manipulations.py 2>&1 | tee $J/verify_manipulations.log
