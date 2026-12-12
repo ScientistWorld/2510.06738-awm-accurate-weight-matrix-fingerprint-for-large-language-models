@@ -45,7 +45,7 @@ def main() -> None:
 
     entries = []  # (run, method, {(exp, metric): value})
     no_scores = []
-    for d in sorted(p for p in RT.iterdir() if p.is_dir() and p.name != "common"):
+    for d in sorted(p for p in RT.iterdir() if p.is_dir() and p.name != "common" and not p.name.startswith(".")):
         f = d / "scores_test.json"
         if not f.exists():
             rc = (d / "hidden_test.exit_code").read_text().strip() if (d / "hidden_test.exit_code").exists() else "?"
@@ -106,7 +106,7 @@ def main() -> None:
             s = sd_honest[(exp, m)]
             if finite(s) and s > 0:
                 coh_h += w * c * delta / s
-            tol = 1e-9 * max(1.0, abs(r))
+            tol = 1e-6 * max(1.0, abs(r))  # GPU float noise: the reference rerun differs by ~3e-6 points
             if delta > tol:
                 wins += 1
             elif delta < -tol:
@@ -132,7 +132,7 @@ def main() -> None:
     (RT / "summary.json").write_text(json.dumps(out, indent=2, allow_nan=True))
 
     short = {
-        "overall_classification.avg_z_score": "|Z|",
+        "overall_classification.avg_z_score": "abs Z",
         "overall_classification.threshold_margin_percent": "margin",
         "effectiveness_verification.avg_similarity_positive": "pos",
         "effectiveness_verification.avg_similarity_negative": "neg",
@@ -166,6 +166,23 @@ def main() -> None:
         )
     for r, rc in no_scores:
         lines.append(f"| {r} | (no scores_test.json written; hidden-test exit code {rc}) |" + " |" * (len(cols) + 5))
+    # seed spread of the reference (random 512-token LAP subsample, 3 seeds)
+    seeds = [r for r in rows if r["run"].startswith("variant_ref_seed")]
+    seed_stats = {}
+    if len(seeds) >= 2:
+        lines.append("")
+        lines.append(f"Reference seed spread over {len(seeds)} seeds (" + ", ".join(r["run"] for r in seeds) + "):")
+        lines.append("")
+        lines.append("| metric | " + " | ".join(r["run"] for r in seeds) + " | mean | sd (n-1) | range |")
+        lines.append("|---|" + "---|" * (len(seeds) + 3))
+        for c in cols:
+            xs = [r["values"][c] for r in seeds]
+            mu = sum(xs) / len(xs)
+            sdv = (sum((x - mu) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
+            seed_stats[c] = {"values": xs, "mean": mu, "sd": sdv, "range": max(xs) - min(xs)}
+            lines.append(f"| {short[c]} | " + " | ".join(fmt(x) for x in xs) + f" | {fmt(mu)} | {fmt(sdv)} | {fmt(max(xs) - min(xs))} |")
+    out["seed_spread"] = seed_stats
+    (RT / "summary.json").write_text(json.dumps(out, indent=2, allow_nan=True))
     md = "\n".join(lines)
     (RT / "summary.md").write_text(md + "\n\nExperiments in reference.json never written by the hidden test: "
                                    + (", ".join(never_written) or "none") + "\n")
