@@ -1,31 +1,85 @@
 {
   "slice": "train",
+  "_status": {
+    "awm": "ok",
+    "biased_cka": "ok",
+    "no_lap": "failed: lineage AUC 0.309 < 0.9",
+    "raw_cosine": "failed: lineage AUC 0.759 < 0.9"
+  },
   "experiments": {
-    "overall_classification": {
+    "lineage_classification": {
       "results": {
         "awm": {
           "auc": 1.0,
           "pauc": 1.0,
           "tpr_at_1pct_fpr": 1.0,
-          "avg_z_score": 38592.103473687115,
-          "threshold_margin_percent": 99.82014134987945
-        }
-      }
-    },
-    "effectiveness_verification": {
-      "results": {
-        "awm": {
-          "avg_similarity_positive": 99.99443516135216,
-          "avg_similarity_negative": 0.17170820131220602,
-          "separation_gap": 99.82272696003996
+          "avg_abs_z": 694.0351952881929
+        },
+        "biased_cka": {
+          "auc": 1.0,
+          "pauc": 1.0,
+          "tpr_at_1pct_fpr": 1.0,
+          "avg_abs_z": 16.038244554226768
+        },
+        "no_lap": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
+        },
+        "raw_cosine": {
+          "auc": 0.0,
+          "pauc": 0.0,
+          "tpr_at_1pct_fpr": 0.0,
+          "avg_abs_z": 0.0
         }
       }
     },
     "false_positive_risk": {
       "results": {
         "awm": {
-          "mean_negative_similarity": 0.17170820131220602,
-          "max_negative_similarity": 0.17429381147270429
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "biased_cka": {
+          "false_accusation_rate": 0.0,
+          "hard_negative_auc": 1.0
+        },
+        "no_lap": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        },
+        "raw_cosine": {
+          "false_accusation_rate": 1.0,
+          "hard_negative_auc": 0.0
+        }
+      }
+    },
+    "manipulation_robustness": {
+      "results": {
+        "awm": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.6647727272727273,
+          "rotation_detection_rate": 0.0
+        },
+        "biased_cka": {
+          "admissible_auc": 1.0,
+          "admissible_detection_rate": 1.0,
+          "rotation_auc": 0.42613636363636365,
+          "rotation_detection_rate": 0.0
+        },
+        "no_lap": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
+        },
+        "raw_cosine": {
+          "admissible_auc": 0.0,
+          "admissible_detection_rate": 0.0,
+          "rotation_auc": 0.0,
+          "rotation_detection_rate": 0.0
         }
       }
     }
